@@ -1,0 +1,207 @@
+openapi: 3.0.3
+info:
+  title: Save Draft Submission API
+  version: 1.0.0
+paths:
+  /drafts:
+    get:
+      summary: List drafts for submitting author
+      responses:
+        '200':
+          description: Draft list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Draft'
+        '403':
+          description: Not authorized
+    post:
+      summary: Create a new draft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DraftUpsert'
+      responses:
+        '201':
+          description: Draft created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Draft'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '403':
+          description: Not authorized
+  /drafts/{draftId}:
+    get:
+      summary: Retrieve a draft by id
+      parameters:
+        - name: draftId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Draft
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Draft'
+        '403':
+          description: Not authorized
+        '404':
+          description: Not found
+        '410':
+          description: Draft expired
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpiredNotice'
+    patch:
+      summary: Save draft updates
+      parameters:
+        - name: draftId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DraftUpsert'
+      responses:
+        '200':
+          description: Draft saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Draft'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '403':
+          description: Not authorized
+        '404':
+          description: Not found
+        '409':
+          description: Draft modified elsewhere; overwrite confirmation required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConcurrencyConflict'
+        '410':
+          description: Draft expired
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpiredNotice'
+components:
+  schemas:
+    Draft:
+      type: object
+      required: [draftId, submittingAuthorId, status, lastSavedAt]
+      properties:
+        draftId:
+          type: string
+        submittingAuthorId:
+          type: string
+        title:
+          type: string
+          nullable: true
+        abstract:
+          type: string
+          nullable: true
+        authorDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              email:
+                type: string
+        metadataFields:
+          type: object
+          additionalProperties: true
+        status:
+          type: string
+          enum: [active, expired]
+        lastSavedAt:
+          type: string
+          format: date-time
+        lastLoadedAt:
+          type: string
+          format: date-time
+          nullable: true
+        expiresAt:
+          type: string
+          format: date-time
+    DraftUpsert:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+        abstract:
+          type: string
+          nullable: true
+        authorDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              email:
+                type: string
+        metadataFields:
+          type: object
+          additionalProperties: true
+        lastLoadedAt:
+          type: string
+          format: date-time
+          description: Timestamp of last load for concurrency detection
+    ValidationError:
+      type: object
+      properties:
+        message:
+          type: string
+        fieldErrors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+    ConcurrencyConflict:
+      type: object
+      properties:
+        message:
+          type: string
+        serverLastSavedAt:
+          type: string
+          format: date-time
+    ExpiredNotice:
+      type: object
+      properties:
+        message:
+          type: string
+        expiredAt:
+          type: string
+          format: date-time
