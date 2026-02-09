@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Submit Review (Paper Evaluation)
+# Specification Quality Checklist: Make Decision
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-02-09
@@ -31,4 +31,4 @@
 
 ## Notes
 
-- All checklist items passed on first validation.
+- Items marked incomplete require spec updates before `/speckit.clarify` or `/speckit.plan`

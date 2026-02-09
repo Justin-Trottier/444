@@ -27,9 +27,9 @@ npm test && npm run lint
 JavaScript (ES2020) + HTML5 + CSS3: Follow standard conventions
 
 ## Recent Changes
+- 001-make-decision: Added JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack)
 - 001-submit-review: Added JavaScript (ES2020) + None (vanilla web stack)
 - 001-uc-07-docs: Added JavaScript (ES2020) + None (vanilla web stack)
-- 001-assign-referee: Added JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack)
 
 
 <!-- MANUAL ADDITIONS START -->
