@@ -1,0 +1,180 @@
+openapi: 3.0.3
+info:
+  title: Submit Review API
+  version: 1.0.0
+paths:
+  /papers/{paperId}/review-form:
+    get:
+      summary: Get review form for an assigned paper
+      parameters:
+        - in: path
+          name: paperId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Review form and submission status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewFormResponse'
+        '403':
+          description: Referee not assigned to paper
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '410':
+          description: Review deadline has passed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /papers/{paperId}/reviews:
+    post:
+      summary: Submit a completed review
+      parameters:
+        - in: path
+          name: paperId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewSubmission'
+      responses:
+        '201':
+          description: Review submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewSubmitted'
+        '400':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Referee not assigned to paper
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Review already submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '410':
+          description: Review deadline has passed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /papers/{paperId}/review-status:
+    get:
+      summary: Get review submission status for a paper
+      parameters:
+        - in: path
+          name: paperId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Review status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewStatus'
+        '403':
+          description: Referee not assigned to paper
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    ReviewFormResponse:
+      type: object
+      properties:
+        paperId:
+          type: string
+        deadline:
+          type: string
+          format: date-time
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewQuestion'
+        status:
+          $ref: '#/components/schemas/ReviewStatus'
+      required: [paperId, deadline, questions, status]
+    ReviewQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [rating, text]
+        prompt:
+          type: string
+        required:
+          type: boolean
+        ratingScale:
+          type: object
+          properties:
+            min:
+              type: integer
+            max:
+              type: integer
+      required: [id, type, prompt, required]
+    ReviewSubmission:
+      type: object
+      properties:
+        ratings:
+          type: object
+          additionalProperties:
+            type: integer
+        commentsToAuthor:
+          type: string
+        commentsToEditor:
+          type: string
+      required: [ratings, commentsToAuthor]
+    ReviewSubmitted:
+      type: object
+      properties:
+        reviewId:
+          type: string
+        status:
+          type: string
+          enum: [submitted]
+        submittedAt:
+          type: string
+          format: date-time
+      required: [reviewId, status, submittedAt]
+    ReviewStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [not_submitted, submitted]
+        submittedAt:
+          type: string
+          format: date-time
+      required: [status]
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required: [code, message]
