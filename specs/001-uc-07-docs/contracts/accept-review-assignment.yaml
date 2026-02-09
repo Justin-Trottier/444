@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: Accept Review Assignment
+  version: 1.0.0
+paths:
+  /review-invitations/{invitationId}/accept:
+    post:
+      summary: Accept a review invitation
+      parameters:
+        - in: path
+          name: invitationId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+              required:
+                - token
+      responses:
+        "200":
+          description: Acceptance succeeded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  assignmentId:
+                    type: string
+                  paperId:
+                    type: string
+                  refereeId:
+                    type: string
+        "400":
+          description: Invalid or expired invitation
+        "409":
+          description: Reviewer limit exceeded; acceptance blocked
+  /referees/{refereeId}/assignments:
+    get:
+      summary: List a referee's assigned papers
+      parameters:
+        - in: path
+          name: refereeId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of assignments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    assignmentId:
+                      type: string
+                    paperId:
+                      type: string
+                    paperTitle:
+                      type: string
+  /editors/{editorId}/notifications:
+    get:
+      summary: List editor notifications
+      parameters:
+        - in: path
+          name: editorId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    notificationId:
+                      type: string
+                    paperId:
+                      type: string
+                    paperTitle:
+                      type: string
+                    reviewerCount:
+                      type: integer
+                    channel:
+                      type: string
+                      enum: [in_app, email]
