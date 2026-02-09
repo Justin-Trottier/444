@@ -24,10 +24,10 @@ npm test && npm run lint
 JavaScript (ES2020) + HTML5 + CSS3: Follow standard conventions
 
 ## Recent Changes
+- 001-assign-referee: Added JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack)
 - 001-save-draft-submission: Added JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack)
 - 002-submit-manuscript: Added JavaScript (ES2020) + HTML5 + CSS3 + None (vanilla web stack only); Supabase REST/Storage APIs accessed via `fetch`
 
-- 001-submit-manuscript: Added JavaScript (ES2020) + HTML5 + CSS3 + None (vanilla web stack only); Supabase REST/Storage APIs accessed via `fetch`
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->
