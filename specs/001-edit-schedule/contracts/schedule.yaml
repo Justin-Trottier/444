@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: Edit Schedule API
+  version: 1.0.0
+paths:
+  /schedules/draft:
+    get:
+      summary: Get current draft schedule
+      responses:
+        "200":
+          description: Draft schedule
+  /schedules/draft/lock:
+    post:
+      summary: Acquire edit lock for draft schedule
+      responses:
+        "200":
+          description: Lock acquired
+        "409":
+          description: Lock already held by another editor
+    delete:
+      summary: Release edit lock for draft schedule
+      responses:
+        "200":
+          description: Lock released
+  /schedules/draft/sessions/{sessionId}:
+    patch:
+      summary: Update session time/room/title
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                room:
+                  type: string
+                start_time:
+                  type: string
+                  format: date-time
+                end_time:
+                  type: string
+                  format: date-time
+      responses:
+        "200":
+          description: Session updated
+  /schedules/draft/discard:
+    post:
+      summary: Discard unsaved draft edits
+      responses:
+        "200":
+          description: Draft reverted to last saved state
+  /schedules/finalize:
+    post:
+      summary: Finalize and publish schedule
+      responses:
+        "200":
+          description: Schedule finalized and published
+        "400":
+          description: Missing required fields
+        "409":
+          description: Conflicts detected (time/room overlaps)
+  /schedules/final:
+    get:
+      summary: Get final published schedule
+      responses:
+        "200":
+          description: Final schedule

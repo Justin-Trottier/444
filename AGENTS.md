@@ -8,6 +8,8 @@ Auto-generated from all feature plans. Last updated: 2026-02-09
 - JavaScript (ES2020) + None (vanilla web stack) (001-uc-07-docs)
 - Supabase Postgres (CMS metadata) (001-uc-07-docs)
 - Supabase Postgres (review metadata) (001-submit-review)
+- JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack); Supabase Postgres (metadata), Supabase Storage (manuscript file if needed) (001-edit-schedule)
+- Supabase Postgres (schedule/session/attendee metadata) (001-edit-schedule)
 
 - JavaScript (ES2020) + HTML5 + CSS3 + None (vanilla web stack only); Supabase REST/Storage APIs accessed via `fetch` (001-submit-manuscript)
 
@@ -27,9 +29,9 @@ npm test && npm run lint
 JavaScript (ES2020) + HTML5 + CSS3: Follow standard conventions
 
 ## Recent Changes
+- 001-edit-schedule: Added JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack); Supabase Postgres (metadata), Supabase Storage (manuscript file if needed)
 - 001-make-decision: Added JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack)
 - 001-submit-review: Added JavaScript (ES2020) + None (vanilla web stack)
-- 001-uc-07-docs: Added JavaScript (ES2020) + None (vanilla web stack)
 
 
 <!-- MANUAL ADDITIONS START -->
