@@ -1,5 +1,14 @@
 const { STORAGE_KEYS, getStorage } = require('../lib/storage');
 
+// Task: T013
+function getAssignmentStatus(entry) {
+  if (entry.assignmentStatus) {
+    return entry.assignmentStatus;
+  }
+
+  return entry.refereeId ? 'assigned' : null;
+}
+
 class ManuscriptModel {
   // Task: T005
   constructor(storage = getStorage()) {
@@ -34,6 +43,7 @@ class ManuscriptModel {
       keywords: data.keywords,
       status: data.status || 'draft',
       refereeId: data.refereeId || null,
+      assignmentStatus: data.assignmentStatus || null,
       createdAt: data.createdAt || new Date(now).toISOString()
     };
 
@@ -127,7 +137,67 @@ class ManuscriptModel {
     const updatedEntry = {
       ...entry,
       refereeId,
+      assignmentStatus: 'assigned',
       refereeAssignedAt: new Date().toISOString()
+    };
+    submissions[entryIndex] = updatedEntry;
+    this.saveAll(submissions);
+
+    return {
+      ok: true,
+      manuscript: updatedEntry
+    };
+  }
+
+  // Task: T013
+  listAssignedToReferee(refereeUserId) {
+    return this.getAll().filter((entry) => (
+      entry.refereeId === refereeUserId && getAssignmentStatus(entry) === 'assigned'
+    ));
+  }
+
+  // Task: T013
+  respondToAssignment({ submissionId, refereeUserId, decision }) {
+    const normalizedDecision = String(decision || '').toLowerCase();
+    if (normalizedDecision !== 'accepted' && normalizedDecision !== 'declined') {
+      return {
+        ok: false,
+        error: 'invalid_decision'
+      };
+    }
+
+    const submissions = this.getAll();
+    const entryIndex = submissions.findIndex((entry) => entry.submissionId === submissionId);
+    if (entryIndex === -1) {
+      return {
+        ok: false,
+        error: 'manuscript_not_found'
+      };
+    }
+
+    const entry = submissions[entryIndex];
+    if (entry.refereeId !== refereeUserId) {
+      return {
+        ok: false,
+        error: 'assignment_not_owned'
+      };
+    }
+
+    const currentStatus = getAssignmentStatus(entry);
+    if (currentStatus !== 'assigned') {
+      return {
+        ok: false,
+        error: 'assignment_not_pending'
+      };
+    }
+
+    const nowIso = new Date().toISOString();
+    const updatedEntry = {
+      ...entry,
+      assignmentStatus: normalizedDecision,
+      assignmentRespondedAt: nowIso,
+      acceptedAt: normalizedDecision === 'accepted' ? nowIso : entry.acceptedAt || null,
+      declinedAt: normalizedDecision === 'declined' ? nowIso : entry.declinedAt || null
     };
     submissions[entryIndex] = updatedEntry;
     this.saveAll(submissions);

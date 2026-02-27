@@ -1685,3 +1685,290 @@
 2026-02-27T12:14:39.813168Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::codex: close time.busy=404ms time.idle=245s
 2026-02-27T12:14:39.814454Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]
 >>>>>>> feature/006-assign-referee
+2026-02-27T12:15:56.775103Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:15:56.775134Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:15:56.775331Z ERROR codex_core::models_manager::cache: failed to load models cache: key must be a string at line 2 column 1
+2026-02-27T12:15:56.775356Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:15:56.775536Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:15:56.775560Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:15:56.775691Z ERROR codex_core::models_manager::cache: failed to load models cache: key must be a string at line 2 column 1
+2026-02-27T12:15:56.775714Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:15:56.778936Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:15:56.778953Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:15:56.779167Z ERROR codex_core::models_manager::cache: failed to load models cache: key must be a string at line 2 column 1
+2026-02-27T12:15:56.779182Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:15:56.779188Z  INFO codex_core::models_manager::manager: models cache: cache miss, fetching remote models
+2026-02-27T12:15:57.727873Z  INFO session_init: codex_core::codex: new
+2026-02-27T12:15:57.729587Z  INFO session_init:shell_snapshot{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::shell_snapshot: new
+2026-02-27T12:15:57.731043Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::codex: new
+2026-02-27T12:15:57.743462Z  INFO session_init:shell_snapshot{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::shell_snapshot: Shell snapshot successfully created: /home/just7/444/444/.codex/shell_snapshots/019c9f06-ef1f-7eb0-aa30-be94628cbf2d.tmp-1772194557729652858
+2026-02-27T12:15:57.745345Z  WARN session_init:shell_snapshot{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::shell_snapshot: Failed to delete shell snapshot at "/home/just7/444/444/.codex/shell_snapshots/019c9f06-ef1f-7eb0-aa30-be94628cbf2d.tmp-1772194557729652858": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-02-27T12:15:57.745446Z  INFO session_init:shell_snapshot{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::shell_snapshot: close time.busy=2.11ms time.idle=13.7ms
+2026-02-27T12:15:57.745460Z  INFO session_init: codex_core::codex: close time.busy=2.68ms time.idle=14.9ms
+2026-02-27T12:16:05.775898Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:05.776545Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg --files"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:05.832725Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg -n \"REFEREE|role|localStorage|assignment|assigned|accepted|declined|manuscript|view|html\" src tests specs -S"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:11.443114Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/models/manuscript-model.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:11.447213Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' src/models/user-model.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:11.494492Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/services/assign-referee-service.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:11.494620Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/controllers/assign-referee-controller.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:11.497424Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' src/views/assign-referee.html"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:11.497501Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/lib/storage.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:17.059388Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/007-accept-review-assignment/tasks.md"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:17.112359Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/007-accept-review-assignment/data-model.md"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:17.112612Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/007-accept-review-assignment/spec.md"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:17.113411Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/007-accept-review-assignment/quickstart.md"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:23.911435Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat package.json"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:23.956793Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' tests/acceptance/uc-06-assign-referee.test.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:23.957024Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' tests/integration/referee-assignment-flow.test.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:23.957300Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/services/auth-service.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:23.957628Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/controllers/login-controller.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:45.225305Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' scripts/lint.js"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:45.273212Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' UC-07-AT.md"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:45.273406Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' UC-07.md"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:16:56.414534Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/models/manuscript-model.js
+@@
+ const { STORAGE_KEYS, getStorage } = require('../lib/storage');
+ 
++// Task: T013
++function getAssignmentStatus(entry) {
++  if (entry.assignmentStatus) {
++    return entry.assignmentStatus;
++  }
++
++  return entry.refereeId ? 'assigned' : null;
++}
++
+ class ManuscriptModel {
+@@
+   assignReferee(submissionId, refereeId) {
+@@
+     const updatedEntry = {
+       ...entry,
+       refereeId,
++      assignmentStatus: 'assigned',
+       refereeAssignedAt: new Date().toISOString()
+     };
+@@
+       manuscript: updatedEntry
+     };
+   }
++
++  // Task: T013
++  listAssignedToReferee(refereeUserId) {
++    return this.getAll().filter((entry) => (
++      entry.refereeId === refereeUserId && getAssignmentStatus(entry) === 'assigned'
++    ));
++  }
++
++  // Task: T013
++  respondToAssignment({ submissionId, refereeUserId, decision }) {
++    const normalizedDecision = String(decision || '').toLowerCase();
++    if (normalizedDecision !== 'accepted' && normalizedDecision !== 'declined') {
++      return {
++        ok: false,
++        error: 'invalid_decision'
++      };
++    }
++
++    const submissions = this.getAll();
++    const entryIndex = submissions.findIndex((entry) => entry.submissionId === submissionId);
++    if (entryIndex === -1) {
++      return {
++        ok: false,
++        error: 'manuscript_not_found'
++      };
++    }
++
++    const entry = submissions[entryIndex];
++    if (entry.refereeId !== refereeUserId) {
++      return {
++        ok: false,
++        error: 'assignment_not_owned'
++      };
++    }
++
++    const currentStatus = getAssignmentStatus(entry);
++    if (currentStatus !== 'assigned') {
++      return {
++        ok: false,
++        error: 'assignment_not_pending'
++      };
++    }
++
++    const nowIso = new Date().toISOString();
++    const updatedEntry = {
++      ...entry,
++      assignmentStatus: normalizedDecision,
++      assignmentRespondedAt: nowIso,
++      acceptedAt: normalizedDecision === 'accepted' ? nowIso : entry.acceptedAt || null,
++      declinedAt: normalizedDecision === 'declined' ? nowIso : entry.declinedAt || null
++    };
++    submissions[entryIndex] = updatedEntry;
++    this.saveAll(submissions);
++
++    return {
++      ok: true,
++      manuscript: updatedEntry
++    };
++  }
+ }
+*** End Patch
+ thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:01.564714Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > src/services/review-assignment-service.js <<'EOF'\nconst { ManuscriptModel } = require('../models/manuscript-model');\nconst { UserModel } = require('../models/user-model');\n\nclass ReviewAssignmentService {\n  // Task: T006\n  constructor({ manuscriptModel, userModel } = {}) {\n    this.manuscriptModel = manuscriptModel || new ManuscriptModel();\n    this.userModel = userModel || new UserModel();\n  }\n\n  // Task: T014\n  getPendingAssignments(refereeUserId) {\n    const assignments = this.manuscriptModel.listAssignedToReferee(refereeUserId).map((entry) => ({\n      submissionId: entry.submissionId,\n      title: entry.title,\n      status: entry.assignmentStatus || 'assigned'\n    }));\n\n    return {\n      ok: true,\n      statusCode: 200,\n      body: {\n        assignments\n      }\n    };\n  }\n\n  // Task: T014\n  respondToAssignment({ submissionId, decision, refereeUserId }) {\n    const result = this.manuscriptModel.respondToAssignment({\n      submissionId,\n      refereeUserId,\n      decision\n    });\n\n    if (!result.ok) {\n      if (result.error === 'invalid_decision') {\n        return {\n          ok: false,\n          statusCode: 422,\n          body: {\n            error: result.error,\n            message: 'Decision must be accepted or declined.'\n          }\n        };\n      }\n\n      if (result.error === 'manuscript_not_found') {\n        return {\n          ok: false,\n          statusCode: 404,\n          body: {\n            error: result.error,\n            message: 'Assignment not found.'\n          }\n        };\n      }\n\n      if (result.error === 'assignment_not_owned') {\n        return {\n          ok: false,\n          statusCode: 403,\n          body: {\n            error: result.error,\n            message: 'You can only respond to your own assignments.'\n          }\n        };\n      }\n\n      return {\n        ok: false,\n        statusCode: 409,\n        body: {\n          error: result.error,\n          message: 'Assignment is no longer pending.'\n        }\n      };\n    }\n\n    return {\n      ok: true,\n      statusCode: 200,\n      body: {\n        status: 'success',\n        message: `Assignment ${result.manuscript.assignmentStatus}.`,\n        submissionId: result.manuscript.submissionId,\n        assignmentStatus: result.manuscript.assignmentStatus\n      }\n    };\n  }\n}\n\nmodule.exports = {\n  ReviewAssignmentService\n};\nEOF"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:01.659196Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > src/controllers/review-assignment-controller.js <<'EOF'\nconst { ReviewAssignmentService } = require('../services/review-assignment-service');\nconst { UserModel, USER_ROLES } = require('../models/user-model');\n\nclass ReviewAssignmentController {\n  // Task: T007\n  constructor({ service, userModel } = {}) {\n    this.service = service || new ReviewAssignmentService();\n    this.userModel = userModel || new UserModel();\n  }\n\n  // Task: T015\n  get() {\n    const auth = this.ensureRefereeSession();\n    if (auth) {\n      return auth;\n    }\n\n    const result = this.service.getPendingAssignments(auth.session.userId);\n    return {\n      statusCode: result.statusCode,\n      body: result.body\n    };\n  }\n\n  // Task: T015\n  post(request = {}) {\n    const auth = this.ensureRefereeSession();\n    if (auth) {\n      return auth;\n    }\n\n    const body = request.body || {};\n    const result = this.service.respondToAssignment({\n      submissionId: body.submissionId,\n      decision: body.decision,\n      refereeUserId: auth.session.userId\n    });\n\n    return {\n      statusCode: result.statusCode,\n      body: result.body\n    };\n  }\n\n  // Task: T023\n  ensureRefereeSession() {\n    const session = this.userModel.getCurrentSession();\n    if (!session) {\n      return {\n        statusCode: 401,\n        body: {\n          error: 'unauthorized',\n          message: 'Login is required.'\n        }\n      };\n    }\n\n    if (String(session.role || '').toUpperCase() !== USER_ROLES.REFEREE) {\n      return {\n        statusCode: 403,\n        body: {\n          error: 'forbidden',\n          message: 'Only referees can accept or decline assignments.'\n        }\n      };\n    }\n\n    return { session };\n  }\n}\n\nmodule.exports = {\n  ReviewAssignmentController\n};\nEOF"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:01.785468Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > src/views/accept-review.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Accept Review Assignment</title>\n    <style>\n      /* Task: T017 */\n      body {\n        margin: 0;\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n        background: linear-gradient(155deg, #f2f6fb 0%, #d8e5f2 100%);\n        color: #1f2933;\n      }\n\n      main {\n        max-width: 900px;\n        margin: 0 auto;\n        padding: 24px 16px 40px;\n      }\n\n      h1 {\n        margin-bottom: 20px;\n      }\n\n      .assignment {\n        background: #ffffff;\n        border: 1px solid #cbd2d9;\n        border-radius: 10px;\n        padding: 14px;\n        margin-bottom: 12px;\n        display: grid;\n        gap: 10px;\n      }\n\n      .meta {\n        display: flex;\n        justify-content: space-between;\n        gap: 12px;\n        align-items: center;\n      }\n\n      .actions {\n        display: flex;\n        gap: 10px;\n      }\n\n      button {\n        border: none;\n        border-radius: 8px;\n        padding: 9px 14px;\n        cursor: pointer;\n        color: #ffffff;\n      }\n\n      button[data-decision=\"accepted\"] {\n        background: #0f766e;\n      }\n\n      button[data-decision=\"declined\"] {\n        background: #b42318;\n      }\n\n      #empty {\n        color: #52606d;\n      }\n    </style>\n  </head>\n  <body>\n    <main>\n      <h1>Pending Review Assignments</h1>\n      <div id=\"assignments\"></div>\n      <p id=\"empty\" hidden>No pending assignments.</p>\n    </main>\n\n    <script>\n      // Task: T016\n      const STORAGE_KEY = 'cms_manuscripts';\n      const bootstrap = window.__ACCEPT_REVIEW_DATA__ || {};\n      const currentUserId = bootstrap.userId || null;\n\n      const assignmentsEl = document.getElementById('assignments');\n      const emptyEl = document.getElementById('empty');\n\n      // Task: T018\n      function readManuscripts() {\n        try {\n          const raw = globalThis.localStorage.getItem(STORAGE_KEY);\n          return raw ? JSON.parse(raw) : [];\n        } catch (_error) {\n          return [];\n        }\n      }\n\n      // Task: T018\n      function writeManuscripts(manuscripts) {\n        globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(manuscripts));\n      }\n\n      // Task: T016\n      function listPendingAssignments() {\n        return readManuscripts().filter((entry) => {\n          const status = entry.assignmentStatus || (entry.refereeId ? 'assigned' : null);\n          return entry.refereeId === currentUserId && status === 'assigned';\n        });\n      }\n\n      // Task: T018\n      function respondToAssignment(submissionId, decision) {\n        const manuscripts = readManuscripts();\n        const index = manuscripts.findIndex((entry) => entry.submissionId === submissionId);\n\n        if (index === -1) {\n          return;\n        }\n\n        const current = manuscripts[index];\n        const status = current.assignmentStatus || (current.refereeId ? 'assigned' : null);\n        if (current.refereeId !== currentUserId || status !== 'assigned') {\n          return;\n        }\n\n        const nowIso = new Date().toISOString();\n        manuscripts[index] = {\n          ...current,\n          assignmentStatus: decision,\n          assignmentRespondedAt: nowIso,\n          acceptedAt: decision === 'accepted' ? nowIso : current.acceptedAt || null,\n          declinedAt: decision === 'declined' ? nowIso : current.declinedAt || null\n        };\n\n        writeManuscripts(manuscripts);\n        render();\n      }\n\n      // Task: T016\n      function render() {\n        const assignments = listPendingAssignments();\n        assignmentsEl.innerHTML = '';\n        emptyEl.hidden = assignments.length !== 0;\n\n        assignments.forEach((assignment) => {\n          const card = document.createElement('article');\n          card.className = 'assignment';\n\n          const meta = document.createElement('div');\n          meta.className = 'meta';\n          meta.textContent = `${assignment.title} (${assignment.submissionId})`;\n\n          const actions = document.createElement('div');\n          actions.className = 'actions';\n\n          ['accepted', 'declined'].forEach((decision) => {\n            const button = document.createElement('button');\n            button.type = 'button';\n            button.dataset.decision = decision;\n            button.textContent = decision === 'accepted' ? 'Accept' : 'Decline';\n            button.addEventListener('click', () => {\n              respondToAssignment(assignment.submissionId, decision);\n            });\n            actions.appendChild(button);\n          });\n\n          card.appendChild(meta);\n          card.appendChild(actions);\n          assignmentsEl.appendChild(card);\n        });\n      }\n\n      render();\n    </script>\n  </body>\n</html>\nEOF"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:01.818156Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > tests/acceptance/uc-07-accept-review-assignment.test.js <<'EOF'\nconst test = require('node:test');\nconst assert = require('node:assert/strict');\n\nconst { Storage } = require('../../src/lib/storage');\nconst { UserModel } = require('../../src/models/user-model');\nconst { ManuscriptModel } = require('../../src/models/manuscript-model');\nconst { ReviewAssignmentService } = require('../../src/services/review-assignment-service');\nconst { ReviewAssignmentController } = require('../../src/controllers/review-assignment-controller');\n\nfunction createStorage() {\n  const map = new Map();\n  return new Storage({\n    getItem(key) {\n      return map.has(key) ? map.get(key) : null;\n    },\n    setItem(key, value) {\n      map.set(key, String(value));\n    },\n    removeItem(key) {\n      map.delete(key);\n    }\n  });\n}\n\nfunction setupRefereeController() {\n  const storage = createStorage();\n  const userModel = new UserModel(storage);\n  const manuscriptModel = new ManuscriptModel(storage);\n\n  userModel.createUser({ userId: 'editor-1', username: 'editor', passwordHash: 'pw', role: 'EDITOR', status: 'active' });\n  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });\n  userModel.createUser({ userId: 'ref-2', username: 'ref2@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-1',\n    authorUserId: 'author-1',\n    title: 'Assigned To Ref-1',\n    authors: 'Author A',\n    affiliation: 'CMS',\n    contactEmail: 'a@test.com',\n    abstract: 'A',\n    keywords: 'A',\n    status: 'submitted'\n  });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-2',\n    authorUserId: 'author-2',\n    title: 'Assigned To Ref-2',\n    authors: 'Author B',\n    affiliation: 'CMS',\n    contactEmail: 'b@test.com',\n    abstract: 'B',\n    keywords: 'B',\n    status: 'submitted'\n  });\n\n  manuscriptModel.assignReferee('sub-1', 'ref-1');\n  manuscriptModel.assignReferee('sub-2', 'ref-2');\n\n  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });\n\n  const service = new ReviewAssignmentService({ manuscriptModel, userModel });\n  const controller = new ReviewAssignmentController({ service, userModel });\n\n  return { controller, userModel };\n}\n\ntest('TC-18: referee accepts assigned manuscript', () => {\n  const { controller } = setupRefereeController();\n\n  const listResponse = controller.get();\n  assert.equal(listResponse.statusCode, 200);\n  assert.equal(listResponse.body.assignments.length, 1);\n  assert.equal(listResponse.body.assignments[0].submissionId, 'sub-1');\n\n  const acceptResponse = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      decision: 'accepted'\n    }\n  });\n\n  assert.equal(acceptResponse.statusCode, 200);\n  assert.equal(acceptResponse.body.assignmentStatus, 'accepted');\n});\n\ntest('TC-19: non-referee cannot access acceptance flow', () => {\n  const { controller, userModel } = setupRefereeController();\n  userModel.createSession({ userId: 'editor-1', role: 'EDITOR' });\n\n  const response = controller.get();\n  assert.equal(response.statusCode, 403);\n  assert.equal(response.body.error, 'forbidden');\n});\nEOF"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:01.819006Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > tests/integration/review-assignment-acceptance-flow.test.js <<'EOF'\nconst test = require('node:test');\nconst assert = require('node:assert/strict');\n\nconst { Storage, STORAGE_KEYS } = require('../../src/lib/storage');\nconst { UserModel } = require('../../src/models/user-model');\nconst { ManuscriptModel } = require('../../src/models/manuscript-model');\nconst { ReviewAssignmentService } = require('../../src/services/review-assignment-service');\nconst { ReviewAssignmentController } = require('../../src/controllers/review-assignment-controller');\n\nfunction createStorage() {\n  const map = new Map();\n  return new Storage({\n    getItem(key) {\n      return map.has(key) ? map.get(key) : null;\n    },\n    setItem(key, value) {\n      map.set(key, String(value));\n    },\n    removeItem(key) {\n      map.delete(key);\n    }\n  });\n}\n\ntest('T011: accept and decline decisions persist to manuscript records in localStorage', () => {\n  const storage = createStorage();\n  const userModel = new UserModel(storage);\n  const manuscriptModel = new ManuscriptModel(storage);\n\n  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });\n  userModel.createUser({ userId: 'ref-2', username: 'ref2@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });\n  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-1',\n    authorUserId: 'author-1',\n    title: 'Paper One',\n    authors: 'Author',\n    affiliation: 'CMS',\n    contactEmail: 'a@test.com',\n    abstract: 'Abstract',\n    keywords: 'Keywords',\n    status: 'submitted'\n  });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-2',\n    authorUserId: 'author-2',\n    title: 'Paper Two',\n    authors: 'Author',\n    affiliation: 'CMS',\n    contactEmail: 'b@test.com',\n    abstract: 'Abstract',\n    keywords: 'Keywords',\n    status: 'submitted'\n  });\n\n  manuscriptModel.assignReferee('sub-1', 'ref-1');\n  manuscriptModel.assignReferee('sub-2', 'ref-2');\n\n  const controller = new ReviewAssignmentController({\n    userModel,\n    service: new ReviewAssignmentService({ manuscriptModel, userModel })\n  });\n\n  const acceptResponse = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      decision: 'accepted'\n    }\n  });\n\n  assert.equal(acceptResponse.statusCode, 200);\n\n  const deniedResponse = controller.post({\n    body: {\n      submissionId: 'sub-2',\n      decision: 'declined'\n    }\n  });\n\n  assert.equal(deniedResponse.statusCode, 403);\n\n  const manuscripts = storage.readJson(STORAGE_KEYS.MANUSCRIPTS, []);\n  const first = manuscripts.find((entry) => entry.submissionId === 'sub-1');\n  const second = manuscripts.find((entry) => entry.submissionId === 'sub-2');\n\n  assert.equal(first.assignmentStatus, 'accepted');\n  assert.ok(first.assignmentRespondedAt);\n  assert.equal(second.assignmentStatus, 'assigned');\n});\nEOF"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:15.926017Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/controllers/review-assignment-controller.js
+@@
+   // Task: T015
+   get() {
+-    const auth = this.ensureRefereeSession();
+-    if (auth) {
+-      return auth;
++    const session = this.ensureRefereeSession();
++    if (!session) {
++      return this.forbiddenResponse();
+     }
+ 
+-    const result = this.service.getPendingAssignments(auth.session.userId);
++    const result = this.service.getPendingAssignments(session.userId);
+     return {
+       statusCode: result.statusCode,
+       body: result.body
+     };
+   }
+@@
+   post(request = {}) {
+-    const auth = this.ensureRefereeSession();
+-    if (auth) {
+-      return auth;
++    const session = this.ensureRefereeSession();
++    if (!session) {
++      return this.forbiddenResponse();
+     }
+ 
+     const body = request.body || {};
+     const result = this.service.respondToAssignment({
+       submissionId: body.submissionId,
+       decision: body.decision,
+-      refereeUserId: auth.session.userId
++      refereeUserId: session.userId
+     });
+@@
+   ensureRefereeSession() {
+     const session = this.userModel.getCurrentSession();
+     if (!session) {
+-      return {
+-        statusCode: 401,
+-        body: {
+-          error: 'unauthorized',
+-          message: 'Login is required.'
+-        }
+-      };
++      return null;
+     }
+ 
+     if (String(session.role || '').toUpperCase() !== USER_ROLES.REFEREE) {
+-      return {
+-        statusCode: 403,
+-        body: {
+-          error: 'forbidden',
+-          message: 'Only referees can accept or decline assignments.'
+-        }
+-      };
++      return null;
+     }
+ 
+-    return { session };
++    return session;
++  }
++
++  // Task: T023
++  forbiddenResponse() {
++    const session = this.userModel.getCurrentSession();
++    if (!session) {
++      return {
++        statusCode: 401,
++        body: {
++          error: 'unauthorized',
++          message: 'Login is required.'
++        }
++      };
++    }
++
++    return {
++      statusCode: 403,
++      body: {
++        error: 'forbidden',
++        message: 'Only referees can accept or decline assignments.'
++      }
++    };
+   }
+ }
+*** End Patch
+ thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:20.464202Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: tests/acceptance/uc-07-accept-review-assignment.test.js
+@@
+ const { ReviewAssignmentService } = require('../../src/services/review-assignment-service');
+ const { ReviewAssignmentController } = require('../../src/controllers/review-assignment-controller');
+ 
++// Task: T009
+ function createStorage() {
+@@
+ }
+ 
++// Task: T010
+ function setupRefereeController() {
+@@
+ }
+ 
++// Task: T010
+ test('TC-18: referee accepts assigned manuscript', () => {
+@@
+ });
+ 
++// Task: T019
+ test('TC-19: non-referee cannot access acceptance flow', () => {
+*** End Patch
+ thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:23.264083Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: tests/integration/review-assignment-acceptance-flow.test.js
+@@
+ const { ReviewAssignmentService } = require('../../src/services/review-assignment-service');
+ const { ReviewAssignmentController } = require('../../src/controllers/review-assignment-controller');
+ 
++// Task: T009
+ function createStorage() {
+@@
+ }
+ 
++// Task: T011
+ test('T011: accept and decline decisions persist to manuscript records in localStorage', () => {
+*** End Patch
+ thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:27.816427Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/models/manuscript-model.js
+@@
+       status: data.status || 'draft',
+       refereeId: data.refereeId || null,
++      assignmentStatus: data.assignmentStatus || null,
+       createdAt: data.createdAt || new Date(now).toISOString()
+     };
+*** End Patch
+ thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:30.392594Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm test && npm run lint","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:35.126947Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"git status --short"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:40.481332Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/models/manuscript-model.js | sed -n '1,280p'"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:40.534469Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/services/review-assignment-service.js | sed -n '1,260p'"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:40.534812Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/controllers/review-assignment-controller.js | sed -n '1,280p'"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:40.535032Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/views/accept-review.html | sed -n '1,340p'"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:40.535182Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/acceptance/uc-07-accept-review-assignment.test.js | sed -n '1,320p'"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:18:40.536844Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/integration/review-assignment-acceptance-flow.test.js | sed -n '1,320p'"} thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d
+2026-02-27T12:19:44.482594Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::codex::handlers: Shutting down Codex instance
+2026-02-27T12:19:44.483624Z  INFO session_loop{thread_id=019c9f06-ef1f-7eb0-aa30-be94628cbf2d}: codex_core::codex: close time.busy=383ms time.idle=226s
+2026-02-27T12:19:44.485775Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]
