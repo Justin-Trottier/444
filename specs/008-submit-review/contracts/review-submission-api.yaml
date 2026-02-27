@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: CMS Review Submission API
+  version: 1.0.0
+  description: Contract for UC-08 submit review.
+paths:
+  /api/reviews/submissions:
+    post:
+      summary: Submit a completed paper review from an assigned referee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - assignmentId
+                - paperId
+                - scores
+                - commentsForAuthor
+              properties:
+                assignmentId:
+                  type: string
+                paperId:
+                  type: string
+                scores:
+                  type: object
+                  additionalProperties:
+                    type: number
+                commentsForAuthor:
+                  type: string
+                commentsForEditor:
+                  type: string
+      responses:
+        "201":
+          description: Review submitted successfully and made available to editor
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - reviewSubmissionId
+                  - paperId
+                  - editorDeliveryStatus
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  reviewSubmissionId:
+                    type: string
+                  paperId:
+                    type: string
+                  editorDeliveryStatus:
+                    type: string
+                    enum: [queued, visible]
+                  submittedAt:
+                    type: string
+                    format: date-time
+        "400":
+          description: Submission rejected because required fields are missing or blank
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [validation_failed]
+                  message:
+                    type: string
+                  missingFields:
+                    type: array
+                    items:
+                      type: string
+        "401":
+          description: User is not authenticated as the assigned referee
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+                    enum: [unauthorized]
+        "409":
+          description: Duplicate finalized review submission for the assignment
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [duplicate_submission]
+                  message:
+                    type: string
