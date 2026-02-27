@@ -32,9 +32,9 @@ npm test && npm run lint
 JavaScript (ES2020) + HTML5 + CSS3: Follow standard conventions
 
 ## Recent Changes
+- 003-change-password: Added JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST API via `fetch`
 - 002-login-user: Added JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST API via `fetch`
 - 001-register-account: Added JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST API via `fetch`
-- 001-edit-schedule: Added JavaScript (ES2020), HTML5, CSS3 + None (vanilla web stack); Supabase Postgres (metadata), Supabase Storage (manuscript file if needed)
 
 
 <!-- MANUAL ADDITIONS START -->
