@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit Manuscript</title>
+  <link rel="stylesheet" href="./submit-manuscript.css">
+</head>
+<body>
+  <main class="submission-shell">
+    <h1>New Submission</h1>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+
+    <form id="submission-form" novalidate>
+      <label for="title">Title</label>
+      <input id="title" name="title" required maxlength="200">
+
+      <label for="authors">Authors</label>
+      <input id="authors" name="authors" required placeholder="Comma-separated names">
+
+      <label for="affiliation">Affiliation</label>
+      <input id="affiliation" name="affiliation" required>
+
+      <label for="contactEmail">Contact Email</label>
+      <input id="contactEmail" name="contactEmail" type="email" required>
+
+      <label for="abstract">Abstract</label>
+      <textarea id="abstract" name="abstract" required></textarea>
+
+      <label for="keywords">Keywords</label>
+      <input id="keywords" name="keywords" required placeholder="Comma-separated keywords">
+
+      <label for="manuscriptFile">Manuscript File</label>
+      <input id="manuscriptFile" name="manuscriptFile" type="file" required accept=".pdf,.doc,.docx,.tex,.latex">
+
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+
+  <script>
+    // Task: T018
+    (function () {
+      const form = document.getElementById('submission-form');
+      const feedback = document.getElementById('feedback');
+
+      // Task: T014
+      const session = localStorage.getItem('cms_active_session');
+      if (!session) {
+        window.location.href = '/login';
+        return;
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        feedback.textContent = '';
+        feedback.className = 'feedback';
+
+        const data = new FormData(form);
+
+        try {
+          const response = await fetch('/api/manuscripts', {
+            method: 'POST',
+            body: data
+          });
+
+          const payload = await response.json();
+
+          if (!response.ok) {
+            feedback.textContent = payload.message || 'Submission failed.';
+            feedback.classList.add('is-error');
+            return;
+          }
+
+          feedback.textContent = payload.message;
+          feedback.classList.add('is-success');
+          window.location.assign(payload.redirectTo || '/home');
+        } catch (_error) {
+          feedback.textContent = 'Submission failed. Please try again.';
+          feedback.classList.add('is-error');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
