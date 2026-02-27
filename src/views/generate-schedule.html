@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate Schedule</title>
+  <link rel="stylesheet" href="./generate-schedule.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Generate Draft Schedule</h1>
+    <p>Accepted manuscripts are assigned to room/time slots and rendered as a draft timetable.</p>
+
+    <p id="status-message" class="message" role="alert"></p>
+    <button id="generate-btn" type="button">Generate Schedule</button>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Room</th>
+            <th>Submission</th>
+            <th>Title</th>
+            <th>Authors</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    // Task: T016
+    const storageKeys = {
+      manuscripts: 'cms_manuscripts',
+      activeSession: 'cms_active_session',
+      generatedSchedules: 'cms_generated_schedules'
+    };
+
+    // Task: T016
+    function readJson(key, fallbackValue) {
+      const raw = globalThis.localStorage.getItem(key);
+      if (!raw) {
+        return fallbackValue;
+      }
+
+      try {
+        return JSON.parse(raw);
+      } catch (_error) {
+        return fallbackValue;
+      }
+    }
+
+    // Task: T016
+    function writeJson(key, value) {
+      globalThis.localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // Task: T024
+    function showMessage(text, type) {
+      const node = document.getElementById('status-message');
+      node.className = `message visible ${type}`;
+      node.textContent = text;
+    }
+
+    // Task: T016
+    function isAuthorizedRole(session) {
+      const role = String(session?.role || '').toUpperCase();
+      return role === 'EDITOR' || role === 'ADMIN';
+    }
+
+    // Task: T013
+    class ScheduleModel {
+      constructor() {
+        this.rooms = ['Room A', 'Room B', 'Room C'];
+        this.timeslots = ['09:00-09:30', '09:30-10:00', '10:15-10:45', '10:45-11:15'];
+      }
+
+      listAcceptedManuscripts() {
+        const manuscripts = readJson(storageKeys.manuscripts, []);
+        return manuscripts.filter((entry) => entry.status === 'accepted');
+      }
+
+      assign(acceptedManuscripts) {
+        return acceptedManuscripts.map((entry, index) => ({
+          timeslot: this.timeslots[Math.floor(index / this.rooms.length)],
+          room: this.rooms[index % this.rooms.length],
+          submissionId: entry.submissionId,
+          title: entry.title,
+          authors: entry.authors
+        }));
+      }
+
+      persist(assignments) {
+        const generated = readJson(storageKeys.generatedSchedules, []);
+        generated.push({
+          scheduleId: `schedule_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`,
+          assignments,
+          generatedAt: new Date().toISOString()
+        });
+
+        writeJson(storageKeys.generatedSchedules, generated);
+      }
+    }
+
+    // Task: T016
+    function renderTable(assignments) {
+      const tbody = document.getElementById('schedule-body');
+      tbody.innerHTML = '';
+
+      assignments.forEach((entry) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${entry.timeslot}</td><td>${entry.room}</td><td>${entry.submissionId}</td><td>${entry.title}</td><td>${entry.authors}</td>`;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Task: T018
+    function generateSchedule() {
+      const session = readJson(storageKeys.activeSession, null);
+      if (!session) {
+        showMessage('Login is required.', 'error');
+        return;
+      }
+
+      if (!isAuthorizedRole(session)) {
+        showMessage('Only editors or administrators can generate schedules.', 'error');
+        return;
+      }
+
+      const scheduleModel = new ScheduleModel();
+      const accepted = scheduleModel.listAcceptedManuscripts();
+      if (!accepted.length) {
+        showMessage('No accepted papers are available for scheduling.', 'error');
+        renderTable([]);
+        return;
+      }
+
+      const assignments = scheduleModel.assign(accepted);
+      scheduleModel.persist(assignments);
+      renderTable(assignments);
+      showMessage('Draft schedule generated successfully.', 'success');
+    }
+
+    // Task: T016
+    (function init() {
+      document.getElementById('generate-btn').addEventListener('click', generateSchedule);
+    }());
+  </script>
+</body>
+</html>

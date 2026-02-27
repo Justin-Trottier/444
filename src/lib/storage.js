@@ -4,7 +4,13 @@ const STORAGE_KEYS = {
   ACTIVE_SESSION: 'cms_active_session',
   MANUSCRIPTS: 'cms_manuscripts',
   // Task: T005
-  REVIEWS: 'cms_reviews'
+  REVIEWS: 'cms_reviews',
+  // Task: T005
+  SCHEDULE_REQUESTS: 'cms_schedule_requests',
+  // Task: T005
+  GENERATED_SCHEDULES: 'cms_generated_schedules',
+  // Task: T005
+  SCHEDULE_DISPATCHES: 'cms_schedule_dispatches'
 };
 
 function createMemoryStorage() {

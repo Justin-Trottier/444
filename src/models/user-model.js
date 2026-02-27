@@ -4,6 +4,7 @@ const { STORAGE_KEYS, getStorage } = require('../lib/storage');
 const USER_ROLES = Object.freeze({
   AUTHOR: 'AUTHOR',
   EDITOR: 'EDITOR',
+  ADMIN: 'ADMIN',
   REFEREE: 'REFEREE'
 });
 

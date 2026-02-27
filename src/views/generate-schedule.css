@@ -1,0 +1,102 @@
+/* Task: T008 */
+:root {
+  --page-bg: linear-gradient(145deg, #f4f8ff 0%, #eefcf4 100%);
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --border: #d0d5dd;
+  --accent: #106f50;
+  --danger-bg: #fef3f2;
+  --danger-border: #fecdca;
+  --danger-text: #b42318;
+}
+
+/* Task: T017 */
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: var(--page-bg);
+  color: var(--text-main);
+}
+
+/* Task: T017 */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+}
+
+/* Task: T017 */
+.message {
+  display: none;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* Task: T017 */
+.message.visible {
+  display: block;
+}
+
+/* Task: T033 */
+.message.error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+/* Task: T017 */
+.message.success {
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+  color: #067647;
+}
+
+/* Task: T017 */
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Task: T017 */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Task: T017 */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+/* Task: T017 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Task: T017 */
+th,
+/* Task: T017 */
+td {
+  border: 1px solid var(--border);
+  text-align: left;
+  padding: 10px;
+}
+
+/* Task: T017 */
+th {
+  background: #f8fafc;
+}
