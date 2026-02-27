@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: Edit Schedule API
+  version: 1.0.0
+paths:
+  /api/schedule/final:
+    patch:
+      summary: Edit draft schedule, save as final version, publish, and notify audience
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scheduleId, changes]
+              properties:
+                scheduleId:
+                  type: string
+                changes:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [sessionId]
+                    properties:
+                      sessionId:
+                        type: string
+                      newRoomId:
+                        type: string
+                      newStartTime:
+                        type: string
+                        format: date-time
+                      newEndTime:
+                        type: string
+                        format: date-time
+                publish:
+                  type: boolean
+                  default: true
+      responses:
+        '200':
+          description: Final schedule saved, published, and audience notification dispatch started
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [finalScheduleId, status, published]
+                properties:
+                  finalScheduleId:
+                    type: string
+                  status:
+                    type: string
+                    enum: [success]
+                  published:
+                    type: boolean
+                  notificationSummary:
+                    type: object
+                    properties:
+                      totalRecipients:
+                        type: integer
+                      sentCount:
+                        type: integer
+                      failedCount:
+                        type: integer
+        '400':
+          description: Invalid request payload
+        '403':
+          description: User not authorized to edit/finalize schedule
+        '404':
+          description: Draft schedule not found
+        '409':
+          description: Edit conflicts detected; final save rejected
+        '422':
+          description: Finalization could not complete due to publish/notification invariants
