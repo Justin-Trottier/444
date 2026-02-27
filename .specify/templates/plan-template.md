@@ -3,7 +3,7 @@
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
 
 ## Summary
 
@@ -22,7 +22,7 @@
 **Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
 **Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
 **Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
+**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
 **Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
@@ -31,19 +31,13 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-- Spec and plan exist in `specs/[###-feature-name]/` and match current scope.
-- User stories are prioritized and independently testable with acceptance
-  scenarios.
-- Requirements and tasks reference story/requirement IDs and include exact file
-  paths.
-- Use cases are documented in `UC-XX.md` and acceptance tests in `UC-XX-AT.md`,
-  and both are referenced from the spec and plan.
-- CMS architecture and stack constraints are captured: MVC with vanilla HTML,
-  CSS, and JavaScript only (or explicitly justified exceptions).
-- Testing commitment is explicit; if tests are required, test-first strategy is
-  planned and tasked.
-- Complexity additions are justified (or recorded) in the Complexity Tracking
-  table.
+- [ ] `UC-XX.md` source use cases are identified for this feature.
+- [ ] `UC-XX-AT.md` acceptance tests are identified and mapped to user stories.
+- [ ] Architecture is MVC using vanilla HTML/CSS/JavaScript (ES2020) only.
+- [ ] Source and test paths are rooted in `src/` and `tests/`.
+- [ ] Data/storage access follows explicit service/model boundaries (no direct
+      DB or storage calls from views/controllers).
+- [ ] Validation command `npm test && npm run lint` is defined and runnable.
 
 ## Project Structure
 
@@ -70,13 +64,14 @@ specs/[###-feature]/
 ```text
 # [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
+├── controllers/
 ├── models/
+├── views/
 ├── services/
-├── cli/
 └── lib/
 
 tests/
-├── contract/
+├── acceptance/
 ├── integration/
 └── unit/
 

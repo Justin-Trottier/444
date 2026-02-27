@@ -1,0 +1,78 @@
+openapi: 3.0.3
+info:
+  title: CMS Registration Contract
+  version: 1.0.0
+  description: Contract for UC-01 account registration behavior.
+paths:
+  /api/register:
+    post:
+      summary: Register a new CMS user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+            examples:
+              valid:
+                value:
+                  email: new.user@ualberta.ca
+                  password: pass1234
+      responses:
+        '201':
+          description: Registration successful; login redirect target returned.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, redirectTo]
+                properties:
+                  message:
+                    type: string
+                    example: Registration successful
+                  redirectTo:
+                    type: string
+                    example: /login
+        '400':
+          description: Invalid input (email format, missing fields, weak password).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, errors]
+                properties:
+                  message:
+                    type: string
+                    example: Registration failed
+                  errors:
+                    type: array
+                    items:
+                      type: string
+              examples:
+                invalidEmail:
+                  value:
+                    message: Registration failed
+                    errors: [Invalid email format]
+                weakPassword:
+                  value:
+                    message: Registration failed
+                    errors: [Password does not meet security requirements]
+        '409':
+          description: Email is already registered.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties:
+                  message:
+                    type: string
+                    example: Email already registered

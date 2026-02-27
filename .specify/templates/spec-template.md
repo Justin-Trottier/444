@@ -5,15 +5,19 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
-## Use Cases *(mandatory)*
+## Use Case Traceability *(mandatory)*
 
-<!--
-  ACTION REQUIRED: Use cases must be documented in UC-XX.md and their acceptance
-  tests in UC-XX-AT.md. List or link them here.
--->
+- Source use case files: [e.g., `UC-01.md`, `UC-07.md`]
+- Source acceptance test files: [e.g., `UC-01-AT.md`, `UC-07-AT.md`]
+- Traceability notes: Map each user story and requirement in this spec to at
+  least one listed use case and acceptance test file.
 
-- **Use Cases**: [e.g., UC-01.md, UC-02.md]
-- **Acceptance Tests**: [e.g., UC-01-AT.md, UC-02-AT.md]
+## Architecture Constraints *(mandatory)*
+
+- Implementation MUST use MVC architecture.
+- UI stack MUST be vanilla HTML5, CSS3, and JavaScript (ES2020).
+- Production code MUST be placed under `src/`; tests MUST be placed under
+  `tests/`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -104,28 +108,6 @@
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
-
-## Testing Commitment *(mandatory)*
-
-<!--
-  ACTION REQUIRED: Explicitly declare whether tests are required for this
-  feature. If required, specify the types and scope.
--->
-
-- **Testing Required**: [Yes/No/Needs Clarification]
-- **Required Test Types** (if Yes): [e.g., unit, integration, contract]
-- **Test Scope Notes**: [e.g., critical flows, edge cases, performance]
-
-## Architecture & Stack Constraints *(mandatory)*
-
-<!--
-  ACTION REQUIRED: The CMS app must follow MVC and use vanilla HTML/CSS/JS only.
-  Exceptions require explicit justification.
--->
-
-- **Architecture**: MVC
-- **Frontend Stack**: Vanilla HTML, CSS, JavaScript
-- **Exceptions/Justifications**: [None or explain]
 
 ### Key Entities *(include if feature involves data)*
 
