@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Schedule</title>
+  <link rel="stylesheet" href="./edit-schedule.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Edit and Finalize Schedule</h1>
+    <p>Editors and administrators can reassign room/time slots or swap sessions before publishing the final timetable.</p>
+
+    <section class="panel controls">
+      <button id="load-btn" type="button" class="secondary">Load Draft</button>
+      <button id="save-btn" type="button">Save Final Version</button>
+      <span id="draft-meta"></span>
+    </section>
+
+    <p id="status-message" class="message" role="alert"></p>
+
+    <section class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Submission</th>
+            <th>Title</th>
+            <th>Room</th>
+            <th>Timeslot</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-body"></tbody>
+      </table>
+
+      <div class="swap-row">
+        <label for="swap-a">Swap session</label>
+        <select id="swap-a"></select>
+        <span>with</span>
+        <select id="swap-b"></select>
+        <button id="swap-btn" type="button" class="secondary">Swap</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Task: T008
+    const storageKeys = {
+      activeSession: 'cms_active_session',
+      generatedSchedules: 'cms_generated_schedules',
+      finalSchedules: 'cms_final_schedule_versions',
+      publishedSchedule: 'cms_published_schedule'
+    };
+
+    // Task: T016
+    const roomOptions = ['Room 101', 'Room 102', 'Room 201', 'Room 202'];
+    // Task: T016
+    const timeslotOptions = ['09:00-09:30', '09:30-10:00', '10:15-10:45', '10:45-11:15'];
+
+    // Task: T016
+    const state = {
+      schedule: null,
+      draftAssignments: [],
+      editedAssignments: []
+    };
+
+    // Task: T016
+    function readJson(key, fallbackValue) {
+      const raw = globalThis.localStorage.getItem(key);
+      if (!raw) {
+        return fallbackValue;
+      }
+
+      try {
+        return JSON.parse(raw);
+      } catch (_error) {
+        return fallbackValue;
+      }
+    }
+
+    // Task: T016
+    function writeJson(key, value) {
+      globalThis.localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // Task: T024
+    function showMessage(text, type) {
+      const node = document.getElementById('status-message');
+      node.className = `message visible ${type}`;
+      node.textContent = text;
+    }
+
+    // Task: T023
+    function ensureAuthorizedSession() {
+      const session = readJson(storageKeys.activeSession, null);
+      if (!session) {
+        showMessage('Login is required.', 'error');
+        return null;
+      }
+
+      const role = String(session.role || '').toUpperCase();
+      if (role !== 'EDITOR' && role !== 'ADMIN') {
+        showMessage('Only editors or administrators can edit schedules.', 'error');
+        return null;
+      }
+
+      return session;
+    }
+
+    // Task: T016
+    function listLatestDraftSchedule() {
+      const schedules = readJson(storageKeys.generatedSchedules, []);
+      return schedules[schedules.length - 1] || null;
+    }
+
+    // Task: T016
+    function createOptions(options, selected) {
+      return options.map((value) => (
+        `<option value="${value}" ${value === selected ? 'selected' : ''}>${value}</option>`
+      )).join('');
+    }
+
+    // Task: T016
+    function renderScheduleRows() {
+      const tbody = document.getElementById('schedule-body');
+      tbody.innerHTML = '';
+
+      state.editedAssignments.forEach((entry, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${entry.scheduleItemId}</td>
+          <td>${entry.submissionId}</td>
+          <td>${entry.title}</td>
+          <td>
+            <select data-index="${index}" data-field="room">${createOptions(roomOptions, entry.room)}</select>
+          </td>
+          <td>
+            <select data-index="${index}" data-field="timeslot">${createOptions(timeslotOptions, entry.timeslot)}</select>
+          </td>
+        `;
+
+        tbody.appendChild(row);
+      });
+
+      document.querySelectorAll('#schedule-body select').forEach((node) => {
+        node.addEventListener('change', (event) => {
+          const idx = Number(event.target.dataset.index);
+          const field = event.target.dataset.field;
+          state.editedAssignments[idx] = {
+            ...state.editedAssignments[idx],
+            [field]: event.target.value
+          };
+        });
+      });
+
+      renderSwapSelectors();
+    }
+
+    // Task: T016
+    function renderSwapSelectors() {
+      const swapA = document.getElementById('swap-a');
+      const swapB = document.getElementById('swap-b');
+      const options = state.editedAssignments.map((entry) => (
+        `<option value="${entry.scheduleItemId}">${entry.scheduleItemId} · ${entry.title}</option>`
+      )).join('');
+
+      swapA.innerHTML = options;
+      swapB.innerHTML = options;
+      if (state.editedAssignments.length > 1) {
+        swapB.selectedIndex = 1;
+      }
+    }
+
+    // Task: T016
+    function swapAssignments() {
+      const firstId = document.getElementById('swap-a').value;
+      const secondId = document.getElementById('swap-b').value;
+
+      if (!firstId || !secondId || firstId === secondId) {
+        showMessage('Pick two different sessions to swap.', 'error');
+        return;
+      }
+
+      const firstIndex = state.editedAssignments.findIndex((entry) => entry.scheduleItemId === firstId);
+      const secondIndex = state.editedAssignments.findIndex((entry) => entry.scheduleItemId === secondId);
+      if (firstIndex < 0 || secondIndex < 0) {
+        showMessage('Selected sessions were not found in the draft.', 'error');
+        return;
+      }
+
+      const first = state.editedAssignments[firstIndex];
+      const second = state.editedAssignments[secondIndex];
+
+      state.editedAssignments[firstIndex] = {
+        ...first,
+        room: second.room,
+        timeslot: second.timeslot
+      };
+
+      state.editedAssignments[secondIndex] = {
+        ...second,
+        room: first.room,
+        timeslot: first.timeslot
+      };
+
+      renderScheduleRows();
+      showMessage('Session assignments swapped in the draft view.', 'success');
+    }
+
+    // Task: T018
+    function buildChangesPayload() {
+      const changes = [];
+
+      state.editedAssignments.forEach((edited, index) => {
+        const original = state.draftAssignments[index];
+        if (!original) {
+          return;
+        }
+
+        const change = { sessionId: edited.scheduleItemId };
+        let dirty = false;
+
+        if (edited.room !== original.room) {
+          change.newRoomId = edited.room;
+          dirty = true;
+        }
+
+        if (edited.timeslot !== original.timeslot) {
+          change.newTimeslot = edited.timeslot;
+          dirty = true;
+        }
+
+        if (dirty) {
+          changes.push(change);
+        }
+      });
+
+      return changes;
+    }
+
+    // Task: T018
+    async function submitFinalScheduleRequest(payload) {
+      const response = await fetch('/api/schedule/final', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      let body = {};
+      try {
+        body = await response.json();
+      } catch (_error) {
+        body = {};
+      }
+
+      return {
+        ok: response.ok,
+        status: response.status,
+        body
+      };
+    }
+
+    // Task: T025
+    function persistLocalFinalSchedule(payload) {
+      const finals = readJson(storageKeys.finalSchedules, []);
+      const now = Date.now();
+      const finalSchedule = {
+        finalScheduleId: `final_schedule_${now}_${Math.random().toString(16).slice(2, 10)}`,
+        scheduleId: payload.scheduleId,
+        versionNumber: finals.filter((entry) => entry.scheduleId === payload.scheduleId).length + 1,
+        assignments: state.editedAssignments,
+        isPublished: true,
+        publishedAt: new Date(now).toISOString(),
+        createdAt: new Date(now).toISOString()
+      };
+
+      finals.push(finalSchedule);
+      writeJson(storageKeys.finalSchedules, finals);
+      writeJson(storageKeys.publishedSchedule, {
+        finalScheduleId: finalSchedule.finalScheduleId,
+        scheduleId: finalSchedule.scheduleId,
+        publishedAt: finalSchedule.publishedAt,
+        assignments: finalSchedule.assignments
+      });
+
+      const schedules = readJson(storageKeys.generatedSchedules, []);
+      const scheduleIndex = schedules.findIndex((entry) => entry.scheduleId === payload.scheduleId);
+      if (scheduleIndex >= 0) {
+        schedules[scheduleIndex] = {
+          ...schedules[scheduleIndex],
+          assignments: state.editedAssignments,
+          updatedAt: new Date(now).toISOString()
+        };
+        writeJson(storageKeys.generatedSchedules, schedules);
+      }
+
+      return finalSchedule;
+    }
+
+    // Task: T018
+    async function saveFinalSchedule() {
+      const session = ensureAuthorizedSession();
+      if (!session || !state.schedule) {
+        return;
+      }
+
+      const changes = buildChangesPayload();
+      if (changes.length === 0) {
+        showMessage('No draft changes detected to save.', 'error');
+        return;
+      }
+
+      const payload = {
+        scheduleId: state.schedule.scheduleId,
+        changes,
+        publish: true
+      };
+
+      try {
+        const result = await submitFinalScheduleRequest(payload);
+        if (!result.ok) {
+          const reason = result.body?.message || `Request failed with status ${result.status}.`;
+          showMessage(reason, 'error');
+          return;
+        }
+
+        showMessage('Final schedule saved and published.', 'success');
+      } catch (_error) {
+        persistLocalFinalSchedule(payload);
+        showMessage('Final schedule saved locally. API endpoint unavailable in this view context.', 'success');
+      }
+    }
+
+    // Task: T016
+    function loadDraftSchedule() {
+      const session = ensureAuthorizedSession();
+      if (!session) {
+        return;
+      }
+
+      const schedule = listLatestDraftSchedule();
+      if (!schedule) {
+        showMessage('No generated draft schedule found. Run UC-10 first.', 'error');
+        return;
+      }
+
+      state.schedule = schedule;
+      state.draftAssignments = Array.isArray(schedule.assignments)
+        ? schedule.assignments.map((entry) => ({ ...entry }))
+        : [];
+      state.editedAssignments = state.draftAssignments.map((entry) => ({ ...entry }));
+
+      renderScheduleRows();
+      document.getElementById('draft-meta').textContent = `Draft: ${schedule.scheduleId}`;
+      showMessage('Draft schedule loaded. You can now reassign or swap sessions.', 'success');
+    }
+
+    // Task: T016
+    (function init() {
+      document.getElementById('load-btn').addEventListener('click', loadDraftSchedule);
+      document.getElementById('save-btn').addEventListener('click', saveFinalSchedule);
+      document.getElementById('swap-btn').addEventListener('click', swapAssignments);
+    }());
+  </script>
+</body>
+</html>

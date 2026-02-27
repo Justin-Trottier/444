@@ -1,5 +1,15 @@
 const { STORAGE_KEYS, getStorage } = require('../lib/storage');
 
+// Task: T013
+function renderScheduleHtml(assignments) {
+  const safeAssignments = Array.isArray(assignments) ? assignments : [];
+  const rows = safeAssignments.map((entry) => (
+    `<tr><td>${entry.timeslot}</td><td>${entry.room}</td><td>${entry.submissionId}</td><td>${entry.title}</td><td>${entry.authors}</td></tr>`
+  )).join('');
+
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Final Schedule</title></head><body><table><thead><tr><th>Time</th><th>Room</th><th>Submission</th><th>Title</th><th>Authors</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+}
+
 class ScheduleModel {
   // Task: T005
   constructor(storage = getStorage()) {
@@ -91,6 +101,93 @@ class ScheduleModel {
   listLatestGeneratedSchedule() {
     const schedules = this.storage.readJson(STORAGE_KEYS.GENERATED_SCHEDULES, []);
     return schedules[schedules.length - 1] || null;
+  }
+
+  // Task: T013
+  loadDraftSchedule({ scheduleId } = {}) {
+    const schedules = this.storage.readJson(STORAGE_KEYS.GENERATED_SCHEDULES, []);
+    if (!schedules.length) {
+      return null;
+    }
+
+    if (!scheduleId) {
+      return schedules[schedules.length - 1];
+    }
+
+    return schedules.find((entry) => entry.scheduleId === scheduleId) || null;
+  }
+
+  // Task: T013
+  createScheduleEditRequest({ editorId, scheduleId, proposedChanges, validationStatus, validationMessage }) {
+    const now = Date.now();
+    const requests = this.storage.readJson(STORAGE_KEYS.SCHEDULE_EDIT_REQUESTS, []);
+    const request = {
+      editRequestId: `sched_edit_${now}_${Math.random().toString(16).slice(2, 10)}`,
+      editorId,
+      scheduleId,
+      submittedAt: new Date(now).toISOString(),
+      proposedChanges: Array.isArray(proposedChanges) ? proposedChanges : [],
+      validationStatus,
+      validationMessage: validationMessage || null
+    };
+
+    requests.push(request);
+    this.storage.writeJson(STORAGE_KEYS.SCHEDULE_EDIT_REQUESTS, requests);
+    return request;
+  }
+
+  // Task: T013
+  updateDraftAssignments({ scheduleId, assignments }) {
+    const schedules = this.storage.readJson(STORAGE_KEYS.GENERATED_SCHEDULES, []);
+    const index = schedules.findIndex((entry) => entry.scheduleId === scheduleId);
+
+    if (index === -1) {
+      return null;
+    }
+
+    const updated = {
+      ...schedules[index],
+      assignments,
+      htmlContent: renderScheduleHtml(assignments),
+      updatedAt: new Date().toISOString()
+    };
+
+    schedules[index] = updated;
+    this.storage.writeJson(STORAGE_KEYS.GENERATED_SCHEDULES, schedules);
+    return updated;
+  }
+
+  // Task: T022
+  saveFinalScheduleVersion({ scheduleId, assignments, editorId, publish = true }) {
+    const now = Date.now();
+    const finals = this.storage.readJson(STORAGE_KEYS.FINAL_SCHEDULE_VERSIONS, []);
+    const existingCount = finals.filter((entry) => entry.scheduleId === scheduleId).length;
+    const version = {
+      finalScheduleId: `final_schedule_${now}_${Math.random().toString(16).slice(2, 10)}`,
+      scheduleId,
+      versionNumber: existingCount + 1,
+      htmlContent: renderScheduleHtml(assignments),
+      assignments,
+      isPublished: Boolean(publish),
+      publishedAt: publish ? new Date(now).toISOString() : null,
+      createdBy: editorId,
+      createdAt: new Date(now).toISOString()
+    };
+
+    finals.push(version);
+    this.storage.writeJson(STORAGE_KEYS.FINAL_SCHEDULE_VERSIONS, finals);
+    this.updateDraftAssignments({ scheduleId, assignments });
+
+    if (publish) {
+      this.storage.writeJson(STORAGE_KEYS.PUBLISHED_SCHEDULE, {
+        finalScheduleId: version.finalScheduleId,
+        scheduleId: version.scheduleId,
+        htmlContent: version.htmlContent,
+        publishedAt: version.publishedAt
+      });
+    }
+
+    return version;
   }
 }
 

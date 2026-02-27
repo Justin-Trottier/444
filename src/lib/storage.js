@@ -10,7 +10,13 @@ const STORAGE_KEYS = {
   // Task: T005
   GENERATED_SCHEDULES: 'cms_generated_schedules',
   // Task: T005
-  SCHEDULE_DISPATCHES: 'cms_schedule_dispatches'
+  SCHEDULE_DISPATCHES: 'cms_schedule_dispatches',
+  // Task: T005
+  SCHEDULE_EDIT_REQUESTS: 'cms_schedule_edit_requests',
+  // Task: T005
+  FINAL_SCHEDULE_VERSIONS: 'cms_final_schedule_versions',
+  // Task: T005
+  PUBLISHED_SCHEDULE: 'cms_published_schedule'
 };
 
 function createMemoryStorage() {
