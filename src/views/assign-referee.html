@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assign Referee</title>
+    <style>
+      /* Task: T008 */
+      body {
+        margin: 0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color: #1f2933;
+        background: linear-gradient(140deg, #f8fafc 0%, #dbe4ee 100%);
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+
+      h1 {
+        margin: 0 0 16px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #cad5e2;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      .manuscript-list {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      label {
+        font-weight: 600;
+      }
+
+      select,
+      button {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #9fb3c8;
+        border-radius: 8px;
+        font-size: 1rem;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        color: #ffffff;
+        background: #0a5ab8;
+      }
+
+      #status {
+        min-height: 24px;
+        font-weight: 600;
+      }
+
+      .ok {
+        color: #0b6d44;
+      }
+
+      .error {
+        color: #9f1c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Assign Referee</h1>
+
+      <section class="card" aria-labelledby="submitted-heading">
+        <h2 id="submitted-heading">Submitted Manuscripts</h2>
+        <ul id="manuscriptList" class="manuscript-list"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="assign-heading">
+        <h2 id="assign-heading">Assignment</h2>
+
+        <!-- Task: T016 -->
+        <form id="assignForm">
+          <label for="submissionId">Manuscript</label>
+          <select id="submissionId" name="submissionId" required></select>
+
+          <label for="refereeId">Referee</label>
+          <select id="refereeId" name="refereeId" required></select>
+
+          <button type="submit">Assign Referee</button>
+        </form>
+
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script>
+      // Task: T018
+      const bootstrapData = window.__ASSIGN_REFEREE_DATA__ || { manuscripts: [], referees: [] };
+
+      const manuscriptList = document.getElementById('manuscriptList');
+      const submissionSelect = document.getElementById('submissionId');
+      const refereeSelect = document.getElementById('refereeId');
+      const statusEl = document.getElementById('status');
+      const assignForm = document.getElementById('assignForm');
+
+      function renderManuscripts(manuscripts) {
+        manuscriptList.innerHTML = '';
+        submissionSelect.innerHTML = '';
+
+        manuscripts.forEach((manuscript) => {
+          const listItem = document.createElement('li');
+          listItem.textContent = `${manuscript.title} (${manuscript.submissionId})`;
+          manuscriptList.appendChild(listItem);
+
+          const option = document.createElement('option');
+          option.value = manuscript.submissionId;
+          option.textContent = `${manuscript.title} (${manuscript.submissionId})`;
+          submissionSelect.appendChild(option);
+        });
+      }
+
+      function renderReferees(referees) {
+        refereeSelect.innerHTML = '';
+
+        referees
+          .filter((referee) => String(referee.role || 'REFEREE').toUpperCase() === 'REFEREE')
+          .forEach((referee) => {
+            const option = document.createElement('option');
+            option.value = referee.userId;
+            option.textContent = referee.username;
+            refereeSelect.appendChild(option);
+          });
+      }
+
+      renderManuscripts(bootstrapData.manuscripts || []);
+      renderReferees(bootstrapData.referees || []);
+
+      assignForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        statusEl.textContent = 'Assigning referee...';
+        statusEl.className = '';
+
+        const submissionId = submissionSelect.value;
+        const refereeId = refereeSelect.value;
+
+        try {
+          const response = await fetch(`/api/papers/${encodeURIComponent(submissionId)}/referees/assign`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ submissionId, refereeId })
+          });
+          const payload = await response.json();
+
+          if (!response.ok) {
+            statusEl.textContent = payload.message || 'Assignment failed.';
+            statusEl.className = 'error';
+            return;
+          }
+
+          statusEl.textContent = payload.message || 'Referee assigned.';
+          statusEl.className = 'ok';
+        } catch (_error) {
+          statusEl.textContent = 'Assignment failed due to a network error.';
+          statusEl.className = 'error';
+        }
+      });
+    </script>
+  </body>
+</html>

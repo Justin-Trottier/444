@@ -1408,3 +1408,218 @@
 2026-02-27T10:26:31.475858Z  INFO session_loop{thread_id=019c9e9f-f000-7ba0-9dec-d18c44e7d96e}: codex_core::codex::handlers: Shutting down Codex instance
 2026-02-27T10:26:31.476219Z  INFO session_loop{thread_id=019c9e9f-f000-7ba0-9dec-d18c44e7d96e}: codex_core::codex: close time.busy=293ms time.idle=183s
 2026-02-27T10:26:31.478699Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]
+2026-02-27T12:10:33.786554Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:10:33.786587Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:10:33.787043Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:26:14.238366337 UTC
+2026-02-27T12:10:33.787077Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:26:14.238366337 UTC
+2026-02-27T12:10:33.787138Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:10:33.787307Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:10:33.787329Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:10:33.787696Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:26:14.238366337 UTC
+2026-02-27T12:10:33.787725Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:26:14.238366337 UTC
+2026-02-27T12:10:33.787785Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:10:33.791291Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:10:33.791311Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:10:33.792035Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:26:14.238366337 UTC
+2026-02-27T12:10:33.792069Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:26:14.238366337 UTC
+2026-02-27T12:10:33.792123Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:10:33.792141Z  INFO codex_core::models_manager::manager: models cache: cache miss, fetching remote models
+2026-02-27T12:10:34.505025Z  INFO session_init: codex_core::codex: new
+2026-02-27T12:10:34.507571Z  INFO session_init:shell_snapshot{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::shell_snapshot: new
+2026-02-27T12:10:34.509205Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::codex: new
+2026-02-27T12:10:34.521256Z  INFO session_init:shell_snapshot{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::shell_snapshot: Shell snapshot successfully created: /home/just7/444/444/.codex/shell_snapshots/019c9f02-0089-7d72-8b3a-2d2e05afe74b.tmp-1772194234507642959
+2026-02-27T12:10:34.522995Z  WARN session_init:shell_snapshot{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::shell_snapshot: Failed to delete shell snapshot at "/home/just7/444/444/.codex/shell_snapshots/019c9f02-0089-7d72-8b3a-2d2e05afe74b.tmp-1772194234507642959": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-02-27T12:10:34.523096Z  INFO session_init:shell_snapshot{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::shell_snapshot: close time.busy=2.09ms time.idle=13.4ms
+2026-02-27T12:10:34.523110Z  INFO session_init: codex_core::codex: close time.busy=3.46ms time.idle=14.6ms
+2026-02-27T12:10:44.502089Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg --files","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:44.543992Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:53.098546Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat specs/006-assign-referee/tasks.md","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:53.100552Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat specs/006-assign-referee/spec.md","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:53.151665Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat specs/006-assign-referee/data-model.md","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:53.151822Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat specs/006-assign-referee/quickstart.md","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:57.663863Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat src/models/user-model.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:57.676125Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat src/models/manuscript-model.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:57.728865Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat src/controllers/manuscript-controller.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:57.729134Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat src/controllers/login-controller.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:57.729186Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat src/services/auth-service.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:10:57.729235Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat src/services/manuscript-service.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:02.944182Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat src/lib/storage.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:03.005842Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat tests/acceptance/uc-05-save-draft-submission.test.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:03.006095Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat tests/acceptance/uc-04-submit-manuscript.test.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:03.006339Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat tests/integration/manuscript-submission-flow.test.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:03.006434Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat tests/integration/draft-submission-flow.test.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:06.622507Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg \"role\" -n src tests | head -n 200","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:11.076041Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la src/controllers src/models src/services src/views tests/acceptance tests/integration tests/unit","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:11.076377Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg \"createUser\\(|register|signup|UserModel\\(\" -n src tests","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:11.077266Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat package.json","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:13.562861Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat UC-06.md","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:13.612553Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat UC-06-AT.md","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:16.581311Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat scripts/lint.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:11:56.620778Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/models/user-model.js
+@@
+ const { STORAGE_KEYS, getStorage } = require('../lib/storage');
+ 
++// Task: T004
++const USER_ROLES = Object.freeze({
++  AUTHOR: 'AUTHOR',
++  EDITOR: 'EDITOR',
++  REFEREE: 'REFEREE'
++});
++
++// Task: T004
++function normalizeRole(role) {
++  const normalized = String(role || '').trim().toUpperCase();
++  return USER_ROLES[normalized] || USER_ROLES.AUTHOR;
++}
++
+ class UserModel {
+   // Task: T005
+   constructor(storage = getStorage()) {
+     this.storage = storage;
+   }
+ 
+   // Task: T013
+   getUsers() {
+-    return this.storage.readJson(STORAGE_KEYS.USERS, []);
++    const users = this.storage.readJson(STORAGE_KEYS.USERS, []);
++    return users.map((user) => ({
++      ...user,
++      role: normalizeRole(user.role)
++    }));
+   }
+@@
+   // Task: T013
+   createUser(user) {
+     const users = this.getUsers();
+-    users.push(user);
++    const nextUser = {
++      ...user,
++      role: normalizeRole(user.role)
++    };
++    users.push(nextUser);
+     this.saveUsers(users);
+-    return user;
++    return nextUser;
+   }
+@@
+   findById(userId) {
+     return this.getUsers().find((user) => user.userId === userId) || null;
+   }
+ 
++  // Task: T005
++  findByRole(role) {
++    const normalizedRole = normalizeRole(role);
++    return this.getUsers().filter((user) => normalizeRole(user.role) === normalizedRole);
++  }
++
+   // Task: T013
+   verifyCredentials(username, password) {
+@@
+   // Task: T014
+   createSession(user) {
+     const now = Date.now();
+     const session = {
+       sessionId: `sess_${now}_${Math.random().toString(16).slice(2, 10)}`,
+       userId: user.userId,
+-      role: user.role,
++      role: normalizeRole(user.role),
+       createdAt: new Date(now).toISOString(),
+       expiresAt: new Date(now + 4 * 60 * 60 * 1000).toISOString(),
+       homePath: '/home'
+@@
+ module.exports = {
+-  UserModel
++  UserModel,
++  USER_ROLES
+ };
+*** End Patch
+ thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:12:04.516742Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/models/manuscript-model.js
+@@
+     const submission = {
+       submissionId,
+       authorUserId: data.authorUserId,
+       title: data.title,
+@@
+       abstract: data.abstract,
+       keywords: data.keywords,
+       status: data.status || 'draft',
++      refereeId: data.refereeId || null,
+       createdAt: data.createdAt || new Date(now).toISOString()
+     };
+@@
+     const nextSubmission = {
+       ...existing,
+       ...data,
+       submissionId: existing.submissionId,
+       authorUserId: existing.authorUserId,
++      refereeId: existing.refereeId || null,
+       status: 'draft',
+       updatedAt: nowIso
+     };
+@@
+   listByAuthor(authorUserId) {
+     return this.getAll().filter((entry) => entry.authorUserId === authorUserId);
+   }
++
++  // Task: T013
++  listSubmitted() {
++    return this.getAll().filter((entry) => entry.status === 'submitted');
++  }
++
++  // Task: T013
++  assignReferee(submissionId, refereeId) {
++    const submissions = this.getAll();
++    const entryIndex = submissions.findIndex((entry) => entry.submissionId === submissionId);
++
++    if (entryIndex === -1) {
++      return {
++        ok: false,
++        error: 'manuscript_not_found'
++      };
++    }
++
++    const entry = submissions[entryIndex];
++    if (entry.status !== 'submitted') {
++      return {
++        ok: false,
++        error: 'manuscript_not_submitted'
++      };
++    }
++
++    const updatedEntry = {
++      ...entry,
++      refereeId,
++      refereeAssignedAt: new Date().toISOString()
++    };
++    submissions[entryIndex] = updatedEntry;
++    this.saveAll(submissions);
++
++    return {
++      ok: true,
++      manuscript: updatedEntry
++    };
++  }
+ }
+*** End Patch
+ thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:12:43.701880Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > src/services/assign-referee-service.js <<'EOF'\nconst { ManuscriptModel } = require('../models/manuscript-model');\nconst { UserModel, USER_ROLES } = require('../models/user-model');\n\nclass AssignRefereeService {\n  // Task: T006\n  constructor({ manuscriptModel, userModel } = {}) {\n    this.manuscriptModel = manuscriptModel || new ManuscriptModel();\n    this.userModel = userModel || new UserModel();\n  }\n\n  // Task: T014\n  getViewModel() {\n    const manuscripts = this.manuscriptModel.listSubmitted().map((entry) => ({\n      submissionId: entry.submissionId,\n      title: entry.title,\n      status: entry.status,\n      refereeId: entry.refereeId || null\n    }));\n\n    const referees = this.userModel.findByRole(USER_ROLES.REFEREE).map((user) => ({\n      userId: user.userId,\n      username: user.username\n    }));\n\n    return {\n      ok: true,\n      statusCode: 200,\n      body: {\n        manuscripts,\n        referees\n      }\n    };\n  }\n\n  // Task: T014\n  assign({ submissionId, refereeId }) {\n    const referee = this.userModel.findById(refereeId);\n\n    if (!referee || referee.role !== USER_ROLES.REFEREE) {\n      return {\n        ok: false,\n        statusCode: 422,\n        body: {\n          error: 'invalid_referee',\n          message: 'Selected user is not a referee.'\n        }\n      };\n    }\n\n    const assignment = this.manuscriptModel.assignReferee(submissionId, refereeId);\n\n    if (!assignment.ok) {\n      const statusCode = assignment.error === 'manuscript_not_found' ? 404 : 409;\n      return {\n        ok: false,\n        statusCode,\n        body: {\n          error: assignment.error,\n          message: assignment.error === 'manuscript_not_found'\n            ? 'Manuscript not found.'\n            : 'Referee assignment is only allowed for submitted manuscripts.'\n        }\n      };\n    }\n\n    return {\n      ok: true,\n      statusCode: 200,\n      body: {\n        status: 'success',\n        message: 'Referee assigned.',\n        submissionId: assignment.manuscript.submissionId,\n        refereeId: assignment.manuscript.refereeId\n      }\n    };\n  }\n}\n\nmodule.exports = {\n  AssignRefereeService\n};\nEOF","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:12:43.785715Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > src/controllers/assign-referee-controller.js <<'EOF'\nconst { AssignRefereeService } = require('../services/assign-referee-service');\nconst { UserModel, USER_ROLES } = require('../models/user-model');\n\nclass AssignRefereeController {\n  // Task: T007\n  constructor({ service, userModel } = {}) {\n    this.service = service || new AssignRefereeService();\n    this.userModel = userModel || new UserModel();\n  }\n\n  // Task: T015\n  get() {\n    const auth = this.ensureEditorSession();\n    if (auth) {\n      return auth;\n    }\n\n    const result = this.service.getViewModel();\n    return {\n      statusCode: result.statusCode,\n      body: result.body\n    };\n  }\n\n  // Task: T015\n  post(request = {}) {\n    const auth = this.ensureEditorSession();\n    if (auth) {\n      return auth;\n    }\n\n    const body = request.body || {};\n    const result = this.service.assign({\n      submissionId: body.submissionId,\n      refereeId: body.refereeId\n    });\n\n    return {\n      statusCode: result.statusCode,\n      body: result.body\n    };\n  }\n\n  // Task: T023\n  ensureEditorSession() {\n    const session = this.userModel.getCurrentSession();\n\n    if (!session) {\n      return {\n        statusCode: 401,\n        body: {\n          error: 'unauthorized',\n          message: 'Login is required.'\n        }\n      };\n    }\n\n    if (String(session.role || '').toUpperCase() !== USER_ROLES.EDITOR) {\n      return {\n        statusCode: 403,\n        body: {\n          error: 'forbidden',\n          message: 'Only editors can assign referees.'\n        }\n      };\n    }\n\n    return null;\n  }\n}\n\nmodule.exports = {\n  AssignRefereeController\n};\nEOF","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:12:43.909271Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > src/views/assign-referee.html <<'EOF'\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Assign Referee</title>\n    <style>\n      /* Task: T008 */\n      body {\n        margin: 0;\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n        color: #1f2933;\n        background: linear-gradient(140deg, #f8fafc 0%, #dbe4ee 100%);\n      }\n\n      main {\n        max-width: 960px;\n        margin: 0 auto;\n        padding: 24px 16px 48px;\n      }\n\n      h1 {\n        margin: 0 0 16px;\n      }\n\n      .card {\n        background: #ffffff;\n        border: 1px solid #cad5e2;\n        border-radius: 12px;\n        padding: 16px;\n        margin-bottom: 16px;\n      }\n\n      .manuscript-list {\n        margin: 0;\n        padding-left: 18px;\n      }\n\n      form {\n        display: grid;\n        gap: 12px;\n      }\n\n      label {\n        font-weight: 600;\n      }\n\n      select,\n      button {\n        width: 100%;\n        padding: 10px;\n        border: 1px solid #9fb3c8;\n        border-radius: 8px;\n        font-size: 1rem;\n      }\n\n      button {\n        cursor: pointer;\n        border: none;\n        color: #ffffff;\n        background: #0a5ab8;\n      }\n\n      #status {\n        min-height: 24px;\n        font-weight: 600;\n      }\n\n      .ok {\n        color: #0b6d44;\n      }\n\n      .error {\n        color: #9f1c1c;\n      }\n    </style>\n  </head>\n  <body>\n    <main>\n      <h1>Assign Referee</h1>\n\n      <section class=\"card\" aria-labelledby=\"submitted-heading\">\n        <h2 id=\"submitted-heading\">Submitted Manuscripts</h2>\n        <ul id=\"manuscriptList\" class=\"manuscript-list\"></ul>\n      </section>\n\n      <section class=\"card\" aria-labelledby=\"assign-heading\">\n        <h2 id=\"assign-heading\">Assignment</h2>\n\n        <!-- Task: T016 -->\n        <form id=\"assignForm\">\n          <label for=\"submissionId\">Manuscript</label>\n          <select id=\"submissionId\" name=\"submissionId\" required></select>\n\n          <label for=\"refereeId\">Referee</label>\n          <select id=\"refereeId\" name=\"refereeId\" required></select>\n\n          <button type=\"submit\">Assign Referee</button>\n        </form>\n\n        <p id=\"status\" role=\"status\" aria-live=\"polite\"></p>\n      </section>\n    </main>\n\n    <script>\n      // Task: T018\n      const bootstrapData = window.__ASSIGN_REFEREE_DATA__ || { manuscripts: [], referees: [] };\n\n      const manuscriptList = document.getElementById('manuscriptList');\n      const submissionSelect = document.getElementById('submissionId');\n      const refereeSelect = document.getElementById('refereeId');\n      const statusEl = document.getElementById('status');\n      const assignForm = document.getElementById('assignForm');\n\n      function renderManuscripts(manuscripts) {\n        manuscriptList.innerHTML = '';\n        submissionSelect.innerHTML = '';\n\n        manuscripts.forEach((manuscript) => {\n          const listItem = document.createElement('li');\n          listItem.textContent = `${manuscript.title} (${manuscript.submissionId})`;\n          manuscriptList.appendChild(listItem);\n\n          const option = document.createElement('option');\n          option.value = manuscript.submissionId;\n          option.textContent = `${manuscript.title} (${manuscript.submissionId})`;\n          submissionSelect.appendChild(option);\n        });\n      }\n\n      function renderReferees(referees) {\n        refereeSelect.innerHTML = '';\n\n        referees\n          .filter((referee) => String(referee.role || 'REFEREE').toUpperCase() === 'REFEREE')\n          .forEach((referee) => {\n            const option = document.createElement('option');\n            option.value = referee.userId;\n            option.textContent = referee.username;\n            refereeSelect.appendChild(option);\n          });\n      }\n\n      renderManuscripts(bootstrapData.manuscripts || []);\n      renderReferees(bootstrapData.referees || []);\n\n      assignForm.addEventListener('submit', async (event) => {\n        event.preventDefault();\n        statusEl.textContent = 'Assigning referee...';\n        statusEl.className = '';\n\n        const submissionId = submissionSelect.value;\n        const refereeId = refereeSelect.value;\n\n        try {\n          const response = await fetch(`/api/papers/${encodeURIComponent(submissionId)}/referees/assign`, {\n            method: 'POST',\n            headers: {\n              'Content-Type': 'application/json'\n            },\n            body: JSON.stringify({ submissionId, refereeId })\n          });\n          const payload = await response.json();\n\n          if (!response.ok) {\n            statusEl.textContent = payload.message || 'Assignment failed.';\n            statusEl.className = 'error';\n            return;\n          }\n\n          statusEl.textContent = payload.message || 'Referee assigned.';\n          statusEl.className = 'ok';\n        } catch (_error) {\n          statusEl.textContent = 'Assignment failed due to a network error.';\n          statusEl.className = 'error';\n        }\n      });\n    </script>\n  </body>\n</html>\nEOF","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:12.999725Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > tests/acceptance/uc-06-assign-referee.test.js <<'EOF'\nconst test = require('node:test');\nconst assert = require('node:assert/strict');\n\nconst { Storage } = require('../../src/lib/storage');\nconst { UserModel } = require('../../src/models/user-model');\nconst { ManuscriptModel } = require('../../src/models/manuscript-model');\nconst { AssignRefereeService } = require('../../src/services/assign-referee-service');\nconst { AssignRefereeController } = require('../../src/controllers/assign-referee-controller');\n\nfunction createStorage() {\n  const map = new Map();\n  return new Storage({\n    getItem(key) {\n      return map.has(key) ? map.get(key) : null;\n    },\n    setItem(key, value) {\n      map.set(key, String(value));\n    },\n    removeItem(key) {\n      map.delete(key);\n    }\n  });\n}\n\nfunction createControllerWithEditorSession() {\n  const storage = createStorage();\n  const userModel = new UserModel(storage);\n  const manuscriptModel = new ManuscriptModel(storage);\n\n  userModel.createUser({ userId: 'editor-1', username: 'editor', passwordHash: 'pw', role: 'EDITOR', status: 'active' });\n  userModel.createUser({ userId: 'ref-1', username: 'reviewerA@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });\n  userModel.createSession({ userId: 'editor-1', role: 'EDITOR' });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-1',\n    authorUserId: 'author-1',\n    title: 'Submitted Paper',\n    authors: 'Alice',\n    affiliation: 'CMS',\n    contactEmail: 'alice@example.com',\n    abstract: 'Abstract',\n    keywords: 'AI',\n    status: 'submitted'\n  });\n\n  const service = new AssignRefereeService({ manuscriptModel, userModel });\n  return new AssignRefereeController({ service, userModel });\n}\n\ntest('TC-16: successful referee assignment for submitted manuscript', () => {\n  const controller = createControllerWithEditorSession();\n  const response = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      refereeId: 'ref-1'\n    }\n  });\n\n  assert.equal(response.statusCode, 200);\n  assert.equal(response.body.status, 'success');\n  assert.equal(response.body.refereeId, 'ref-1');\n});\n\ntest('TC-17: assignment blocked when manuscript is not submitted', () => {\n  const storage = createStorage();\n  const userModel = new UserModel(storage);\n  const manuscriptModel = new ManuscriptModel(storage);\n\n  userModel.createUser({ userId: 'editor-1', username: 'editor', passwordHash: 'pw', role: 'EDITOR', status: 'active' });\n  userModel.createUser({ userId: 'ref-1', username: 'busy@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });\n  userModel.createSession({ userId: 'editor-1', role: 'EDITOR' });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'draft-1',\n    authorUserId: 'author-1',\n    title: 'Draft Paper',\n    authors: 'Alice',\n    affiliation: 'CMS',\n    contactEmail: 'alice@example.com',\n    abstract: 'Abstract',\n    keywords: 'AI',\n    status: 'draft'\n  });\n\n  const service = new AssignRefereeService({ manuscriptModel, userModel });\n  const controller = new AssignRefereeController({ service, userModel });\n\n  const response = controller.post({\n    body: {\n      submissionId: 'draft-1',\n      refereeId: 'ref-1'\n    }\n  });\n\n  assert.equal(response.statusCode, 409);\n  assert.equal(response.body.error, 'manuscript_not_submitted');\n});\nEOF","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:13.082968Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > tests/integration/referee-assignment-flow.test.js <<'EOF'\nconst test = require('node:test');\nconst assert = require('node:assert/strict');\n\nconst { Storage, STORAGE_KEYS } = require('../../src/lib/storage');\nconst { UserModel } = require('../../src/models/user-model');\nconst { ManuscriptModel } = require('../../src/models/manuscript-model');\nconst { AssignRefereeService } = require('../../src/services/assign-referee-service');\nconst { AssignRefereeController } = require('../../src/controllers/assign-referee-controller');\n\nfunction createStorage() {\n  const map = new Map();\n  return new Storage({\n    getItem(key) {\n      return map.has(key) ? map.get(key) : null;\n    },\n    setItem(key, value) {\n      map.set(key, String(value));\n    },\n    removeItem(key) {\n      map.delete(key);\n    }\n  });\n}\n\nfunction seedCommonRecords(storage) {\n  const userModel = new UserModel(storage);\n  const manuscriptModel = new ManuscriptModel(storage);\n\n  userModel.createUser({ userId: 'editor-1', username: 'editor', passwordHash: 'pw', role: 'EDITOR', status: 'active' });\n  userModel.createUser({ userId: 'author-1', username: 'author', passwordHash: 'pw', role: 'AUTHOR', status: 'active' });\n  userModel.createUser({ userId: 'ref-1', username: 'referee@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-1',\n    authorUserId: 'author-1',\n    title: 'Paper A',\n    authors: 'Author A',\n    affiliation: 'CMS',\n    contactEmail: 'author@example.com',\n    abstract: 'Abstract',\n    keywords: 'Systems',\n    status: 'submitted'\n  });\n\n  return { userModel, manuscriptModel };\n}\n\ntest('T011: editor assigns referee and manuscript record is updated', () => {\n  const storage = createStorage();\n  const { userModel, manuscriptModel } = seedCommonRecords(storage);\n  userModel.createSession({ userId: 'editor-1', role: 'EDITOR' });\n\n  const controller = new AssignRefereeController({\n    userModel,\n    service: new AssignRefereeService({ manuscriptModel, userModel })\n  });\n\n  const response = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      refereeId: 'ref-1'\n    }\n  });\n\n  assert.equal(response.statusCode, 200);\n\n  const manuscripts = storage.readJson(STORAGE_KEYS.MANUSCRIPTS, []);\n  assert.equal(manuscripts[0].refereeId, 'ref-1');\n});\n\ntest('T020: non-editor session is rejected from referee assignment', () => {\n  const storage = createStorage();\n  const { userModel, manuscriptModel } = seedCommonRecords(storage);\n  userModel.createSession({ userId: 'author-1', role: 'AUTHOR' });\n\n  const controller = new AssignRefereeController({\n    userModel,\n    service: new AssignRefereeService({ manuscriptModel, userModel })\n  });\n\n  const response = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      refereeId: 'ref-1'\n    }\n  });\n\n  assert.equal(response.statusCode, 403);\n  assert.equal(response.body.error, 'forbidden');\n});\nEOF","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:16.563225Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm test","workdir":"/home/just7/444/444","yield_time_ms":120000} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:18.437433Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm run lint","workdir":"/home/just7/444/444","yield_time_ms":120000} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:23.811908Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"git status --short","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:23.864308Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/models/user-model.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:23.864428Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/models/manuscript-model.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:23.864569Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/services/assign-referee-service.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:28.732779Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/controllers/assign-referee-controller.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:28.789375Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/views/assign-referee.html | sed -n '1,240p'","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:28.789491Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/acceptance/uc-06-assign-referee.test.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:13:28.789535Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/integration/referee-assignment-flow.test.js","workdir":"/home/just7/444/444"} thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b
+2026-02-27T12:14:39.812929Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::codex::handlers: Shutting down Codex instance
+2026-02-27T12:14:39.813168Z  INFO session_loop{thread_id=019c9f02-0089-7d72-8b3a-2d2e05afe74b}: codex_core::codex: close time.busy=404ms time.idle=245s
+2026-02-27T12:14:39.814454Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]

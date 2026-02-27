@@ -33,6 +33,7 @@ class ManuscriptModel {
       abstract: data.abstract,
       keywords: data.keywords,
       status: data.status || 'draft',
+      refereeId: data.refereeId || null,
       createdAt: data.createdAt || new Date(now).toISOString()
     };
 
@@ -74,6 +75,7 @@ class ManuscriptModel {
       ...data,
       submissionId: existing.submissionId,
       authorUserId: existing.authorUserId,
+      refereeId: existing.refereeId || null,
       status: 'draft',
       updatedAt: nowIso
     };
@@ -95,6 +97,45 @@ class ManuscriptModel {
   // Task: T013
   listByAuthor(authorUserId) {
     return this.getAll().filter((entry) => entry.authorUserId === authorUserId);
+  }
+
+  // Task: T013
+  listSubmitted() {
+    return this.getAll().filter((entry) => entry.status === 'submitted');
+  }
+
+  // Task: T013
+  assignReferee(submissionId, refereeId) {
+    const submissions = this.getAll();
+    const entryIndex = submissions.findIndex((entry) => entry.submissionId === submissionId);
+
+    if (entryIndex === -1) {
+      return {
+        ok: false,
+        error: 'manuscript_not_found'
+      };
+    }
+
+    const entry = submissions[entryIndex];
+    if (entry.status !== 'submitted') {
+      return {
+        ok: false,
+        error: 'manuscript_not_submitted'
+      };
+    }
+
+    const updatedEntry = {
+      ...entry,
+      refereeId,
+      refereeAssignedAt: new Date().toISOString()
+    };
+    submissions[entryIndex] = updatedEntry;
+    this.saveAll(submissions);
+
+    return {
+      ok: true,
+      manuscript: updatedEntry
+    };
   }
 }
 

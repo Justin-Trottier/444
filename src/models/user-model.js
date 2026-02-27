@@ -1,5 +1,18 @@
 const { STORAGE_KEYS, getStorage } = require('../lib/storage');
 
+// Task: T004
+const USER_ROLES = Object.freeze({
+  AUTHOR: 'AUTHOR',
+  EDITOR: 'EDITOR',
+  REFEREE: 'REFEREE'
+});
+
+// Task: T004
+function normalizeRole(role) {
+  const normalized = String(role || '').trim().toUpperCase();
+  return USER_ROLES[normalized] || USER_ROLES.AUTHOR;
+}
+
 class UserModel {
   // Task: T005
   constructor(storage = getStorage()) {
@@ -8,7 +21,11 @@ class UserModel {
 
   // Task: T013
   getUsers() {
-    return this.storage.readJson(STORAGE_KEYS.USERS, []);
+    const users = this.storage.readJson(STORAGE_KEYS.USERS, []);
+    return users.map((user) => ({
+      ...user,
+      role: normalizeRole(user.role)
+    }));
   }
 
   // Task: T013
@@ -19,9 +36,13 @@ class UserModel {
   // Task: T013
   createUser(user) {
     const users = this.getUsers();
-    users.push(user);
+    const nextUser = {
+      ...user,
+      role: normalizeRole(user.role)
+    };
+    users.push(nextUser);
     this.saveUsers(users);
-    return user;
+    return nextUser;
   }
 
   // Task: T013
@@ -37,6 +58,12 @@ class UserModel {
   // Task: T013
   findById(userId) {
     return this.getUsers().find((user) => user.userId === userId) || null;
+  }
+
+  // Task: T005
+  findByRole(role) {
+    const normalizedRole = normalizeRole(role);
+    return this.getUsers().filter((user) => normalizeRole(user.role) === normalizedRole);
   }
 
   // Task: T013
@@ -63,7 +90,7 @@ class UserModel {
     const session = {
       sessionId: `sess_${now}_${Math.random().toString(16).slice(2, 10)}`,
       userId: user.userId,
-      role: user.role,
+      role: normalizeRole(user.role),
       createdAt: new Date(now).toISOString(),
       expiresAt: new Date(now + 4 * 60 * 60 * 1000).toISOString(),
       homePath: '/home'
@@ -100,5 +127,6 @@ class UserModel {
 }
 
 module.exports = {
-  UserModel
+  UserModel,
+  USER_ROLES
 };
