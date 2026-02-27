@@ -169,6 +169,120 @@ function validateManuscriptSubmission(input) {
   };
 }
 
+// Task: T004
+function validateDraftSubmission(input) {
+  const errors = [];
+  const normalized = {};
+
+  const hasOwn = (key) => Object.prototype.hasOwnProperty.call(input, key);
+  const rawValue = (key) => (hasOwn(key) ? input[key] : undefined);
+  const hasEnteredText = (value) => typeof value === 'string' && value.length > 0;
+  const addWhitespaceError = (fieldLabel) => {
+    errors.push(`${fieldLabel} cannot be blank.`);
+  };
+
+  if (hasOwn('title')) {
+    const value = rawValue('title');
+    if (hasEnteredText(value)) {
+      if (value.trim().length === 0) {
+        addWhitespaceError('Title');
+      } else {
+        const titleValidation = validateTitleLength(value);
+        if (!titleValidation.isValid) {
+          errors.push(titleValidation.message);
+        } else {
+          normalized.title = value.trim();
+        }
+      }
+    }
+  }
+
+  if (hasOwn('contactEmail')) {
+    const value = rawValue('contactEmail');
+    if (hasEnteredText(value)) {
+      if (value.trim().length === 0) {
+        addWhitespaceError('Contact email');
+      } else if (!isValidEmail(value)) {
+        errors.push('Invalid email address.');
+      } else {
+        normalized.contactEmail = value.trim();
+      }
+    }
+  }
+
+  if (hasOwn('affiliation')) {
+    const value = rawValue('affiliation');
+    if (hasEnteredText(value)) {
+      if (value.trim().length === 0) {
+        addWhitespaceError('Affiliation');
+      } else {
+        normalized.affiliation = value.trim();
+      }
+    }
+  }
+
+  if (hasOwn('abstract')) {
+    const value = rawValue('abstract');
+    if (hasEnteredText(value)) {
+      if (value.trim().length === 0) {
+        addWhitespaceError('Abstract');
+      } else {
+        normalized.abstract = value.trim();
+      }
+    }
+  }
+
+  if (hasOwn('authors')) {
+    const value = rawValue('authors');
+    if (hasEnteredText(value)) {
+      if (value.trim().length === 0) {
+        addWhitespaceError('Authors');
+      } else {
+        const authors = normalizeCsvToArray(value);
+        if (authors.length === 0) {
+          errors.push('Authors are invalid.');
+        } else {
+          normalized.authors = authors;
+        }
+      }
+    }
+  }
+
+  if (hasOwn('keywords')) {
+    const value = rawValue('keywords');
+    if (hasEnteredText(value)) {
+      if (value.trim().length === 0) {
+        addWhitespaceError('Keywords');
+      } else {
+        const keywords = normalizeCsvToArray(value);
+        if (keywords.length === 0) {
+          errors.push('Keywords are invalid.');
+        } else {
+          normalized.keywords = keywords;
+        }
+      }
+    }
+  }
+
+  if (input.file) {
+    const typeValidation = validateManuscriptFileType(input.file);
+    if (!typeValidation.isValid) {
+      errors.push(typeValidation.message);
+    }
+
+    const sizeValidation = validateFileSize(input.file);
+    if (!sizeValidation.isValid) {
+      errors.push(sizeValidation.message);
+    }
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+    normalized
+  };
+}
+
 module.exports = {
   ALLOWED_FILE_TYPES,
   MAX_MANUSCRIPT_SIZE_BYTES,
@@ -181,6 +295,7 @@ module.exports = {
   validateFileSize,
   validateManuscriptFileType,
   validateManuscriptSubmission,
+  validateDraftSubmission,
   validateSubmissionFields,
   validateTitleLength
 };

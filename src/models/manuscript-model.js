@@ -21,6 +21,7 @@ class ManuscriptModel {
     const submissions = this.getAll();
     const now = Date.now();
     const submissionId = data.submissionId || `sub_${now}_${Math.random().toString(16).slice(2, 10)}`;
+    const fileData = data.file || null;
 
     const submission = {
       submissionId,
@@ -31,21 +32,59 @@ class ManuscriptModel {
       contactEmail: data.contactEmail,
       abstract: data.abstract,
       keywords: data.keywords,
-      status: data.status || 'submitted',
-      createdAt: data.createdAt || new Date(now).toISOString(),
-      file: {
-        fileId: data.file.fileId || `file_${now}_${Math.random().toString(16).slice(2, 10)}`,
-        originalFilename: data.file.originalFilename,
-        storagePath: data.file.storagePath,
-        mimeType: data.file.mimeType,
-        extension: data.file.extension,
-        sizeBytes: data.file.sizeBytes
-      }
+      status: data.status || 'draft',
+      createdAt: data.createdAt || new Date(now).toISOString()
     };
+
+    // Task: T013
+    if (fileData) {
+      submission.file = {
+        fileId: fileData.fileId || `file_${now}_${Math.random().toString(16).slice(2, 10)}`,
+        originalFilename: fileData.originalFilename,
+        storagePath: fileData.storagePath,
+        mimeType: fileData.mimeType,
+        extension: fileData.extension,
+        sizeBytes: fileData.sizeBytes
+      };
+    }
 
     submissions.push(submission);
     this.saveAll(submissions);
     return submission;
+  }
+
+  // Task: T013
+  upsertDraftByAuthor(authorUserId, data) {
+    const submissions = this.getAll();
+    const nowIso = new Date().toISOString();
+    const existingIndex = submissions.findIndex((entry) => entry.authorUserId === authorUserId && entry.status === 'draft');
+
+    if (existingIndex === -1) {
+      return this.createSubmission({
+        authorUserId,
+        ...data,
+        status: 'draft',
+        createdAt: nowIso
+      });
+    }
+
+    const existing = submissions[existingIndex];
+    const nextSubmission = {
+      ...existing,
+      ...data,
+      submissionId: existing.submissionId,
+      authorUserId: existing.authorUserId,
+      status: 'draft',
+      updatedAt: nowIso
+    };
+
+    if (!data.file) {
+      nextSubmission.file = existing.file;
+    }
+
+    submissions[existingIndex] = nextSubmission;
+    this.saveAll(submissions);
+    return nextSubmission;
   }
 
   // Task: T013

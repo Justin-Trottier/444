@@ -1361,3 +1361,730 @@
 2026-02-27T10:23:20.395488Z  INFO session_loop{thread_id=019c9e9c-f411-7013-aeb3-45daf175b4d4}: codex_core::codex::handlers: Shutting down Codex instance
 2026-02-27T10:23:20.395692Z  INFO session_loop{thread_id=019c9e9c-f411-7013-aeb3-45daf175b4d4}: codex_core::codex: close time.busy=305ms time.idle=188s
 2026-02-27T10:23:20.397355Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]
+2026-02-27T12:04:51.472152Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:04:51.472182Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:04:51.472651Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:22:57.201768705 UTC
+2026-02-27T12:04:51.472681Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:22:57.201768705 UTC
+2026-02-27T12:04:51.472735Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:04:51.472889Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:04:51.472910Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:04:51.473240Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:22:57.201768705 UTC
+2026-02-27T12:04:51.473265Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:22:57.201768705 UTC
+2026-02-27T12:04:51.473322Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:04:51.476494Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:04:51.476512Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:04:51.477016Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:22:57.201768705 UTC
+2026-02-27T12:04:51.477037Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:22:57.201768705 UTC
+2026-02-27T12:04:51.477104Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:04:51.477121Z  INFO codex_core::models_manager::manager: models cache: cache miss, fetching remote models
+2026-02-27T12:04:52.091162Z  INFO session_init: codex_core::codex: new
+2026-02-27T12:04:52.093738Z  INFO session_init:shell_snapshot{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::shell_snapshot: new
+2026-02-27T12:04:52.095309Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::codex: new
+2026-02-27T12:04:52.107489Z  INFO session_init:shell_snapshot{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::shell_snapshot: Shell snapshot successfully created: /home/just7/444/444/.codex/shell_snapshots/019c9efc-c6fb-7ca3-bb9a-db2cbd700edc.tmp-1772193892093803534
+2026-02-27T12:04:52.109350Z  WARN session_init:shell_snapshot{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::shell_snapshot: Failed to delete shell snapshot at "/home/just7/444/444/.codex/shell_snapshots/019c9efc-c6fb-7ca3-bb9a-db2cbd700edc.tmp-1772193892093803534": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-02-27T12:04:52.109494Z  INFO session_init:shell_snapshot{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::shell_snapshot: close time.busy=2.22ms time.idle=13.5ms
+2026-02-27T12:04:52.109509Z  INFO session_init: codex_core::codex: close time.busy=3.49ms time.idle=14.9ms
+2026-02-27T12:04:58.493940Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:04:58.547255Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg --files"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:04:58.547479Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' specs/005-save-draft-submission/tasks.md"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:04:58.551766Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/models/manuscript-model.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:04:58.551969Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,280p' src/views/submit-manuscript.html"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:04:58.552059Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' src/views/submit-manuscript.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:03.720306Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,280p' src/services/manuscript-service.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:03.783034Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' src/controllers/manuscript-controller.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:03.783504Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/lib/manuscript-validation.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:03.784190Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/lib/storage.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:03.785657Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,280p' tests/integration/manuscript-submission-flow.test.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:03.788732Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' tests/acceptance/uc-04-submit-manuscript.test.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:05.654077Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' src/models/user-model.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:10.608009Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,360p' src/lib/validation.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:15.293677Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' UC-05.md"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:15.347483Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' UC-05-AT.md"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:15.347570Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,280p' specs/005-save-draft-submission/spec.md"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:15.347619Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/005-save-draft-submission/data-model.md"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:20.597306Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat package.json"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:20.597617Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' tests/unit/manuscript-validation.test.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:20.642990Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg -n \"draft|/api/manuscripts\" src tests"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:20.643150Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg -n \"submit-manuscript.html|submission-form|Save\" tests src"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:23.127716Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' scripts/lint.js"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:27.695899Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,280p' src/views/submit-manuscript.css"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:05:51.559301Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg -n \"status|createSubmission\\(|postDraft|saveDraft|draft\" tests src | head -n 200"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:06:07.222557Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/lib/validation.js
+@@
+ function validateManuscriptSubmission(input) {
+@@
+ }
++
++// Task: T004
++function validateDraftSubmission(input) {
++  const errors = [];
++  const normalized = {};
++
++  const hasOwn = (key) => Object.prototype.hasOwnProperty.call(input, key);
++  const rawValue = (key) => (hasOwn(key) ? input[key] : undefined);
++  const hasEnteredText = (value) => typeof value === 'string' && value.length > 0;
++  const addWhitespaceError = (fieldLabel) => {
++    errors.push(`${fieldLabel} cannot be blank.`);
++  };
++
++  if (hasOwn('title')) {
++    const value = rawValue('title');
++    if (hasEnteredText(value)) {
++      if (value.trim().length === 0) {
++        addWhitespaceError('Title');
++      } else {
++        const titleValidation = validateTitleLength(value);
++        if (!titleValidation.isValid) {
++          errors.push(titleValidation.message);
++        } else {
++          normalized.title = value.trim();
++        }
++      }
++    }
++  }
++
++  if (hasOwn('contactEmail')) {
++    const value = rawValue('contactEmail');
++    if (hasEnteredText(value)) {
++      if (value.trim().length === 0) {
++        addWhitespaceError('Contact email');
++      } else if (!isValidEmail(value)) {
++        errors.push('Invalid email address.');
++      } else {
++        normalized.contactEmail = value.trim();
++      }
++    }
++  }
++
++  if (hasOwn('affiliation')) {
++    const value = rawValue('affiliation');
++    if (hasEnteredText(value)) {
++      if (value.trim().length === 0) {
++        addWhitespaceError('Affiliation');
++      } else {
++        normalized.affiliation = value.trim();
++      }
++    }
++  }
++
++  if (hasOwn('abstract')) {
++    const value = rawValue('abstract');
++    if (hasEnteredText(value)) {
++      if (value.trim().length === 0) {
++        addWhitespaceError('Abstract');
++      } else {
++        normalized.abstract = value.trim();
++      }
++    }
++  }
++
++  if (hasOwn('authors')) {
++    const value = rawValue('authors');
++    if (hasEnteredText(value)) {
++      if (value.trim().length === 0) {
++        addWhitespaceError('Authors');
++      } else {
++        const authors = normalizeCsvToArray(value);
++        if (authors.length === 0) {
++          errors.push('Authors are invalid.');
++        } else {
++          normalized.authors = authors;
++        }
++      }
++    }
++  }
++
++  if (hasOwn('keywords')) {
++    const value = rawValue('keywords');
++    if (hasEnteredText(value)) {
++      if (value.trim().length === 0) {
++        addWhitespaceError('Keywords');
++      } else {
++        const keywords = normalizeCsvToArray(value);
++        if (keywords.length === 0) {
++          errors.push('Keywords are invalid.');
++        } else {
++          normalized.keywords = keywords;
++        }
++      }
++    }
++  }
++
++  if (input.file) {
++    const typeValidation = validateManuscriptFileType(input.file);
++    if (!typeValidation.isValid) {
++      errors.push(typeValidation.message);
++    }
++
++    const sizeValidation = validateFileSize(input.file);
++    if (!sizeValidation.isValid) {
++      errors.push(sizeValidation.message);
++    }
++  }
++
++  return {
++    isValid: errors.length === 0,
++    errors,
++    normalized
++  };
++}
+ 
+ module.exports = {
+@@
+   validateManuscriptFileType,
+   validateManuscriptSubmission,
++  validateDraftSubmission,
+   validateSubmissionFields,
+   validateTitleLength
+ };
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:06:18.617158Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/models/manuscript-model.js
+@@
+   // Task: T013
+   createSubmission(data) {
+     const submissions = this.getAll();
+     const now = Date.now();
+     const submissionId = data.submissionId || `sub_${now}_${Math.random().toString(16).slice(2, 10)}`;
++    const fileData = data.file || null;
+ 
+     const submission = {
+       submissionId,
+       authorUserId: data.authorUserId,
+       title: data.title,
+@@
+       affiliation: data.affiliation,
+       contactEmail: data.contactEmail,
+       abstract: data.abstract,
+       keywords: data.keywords,
+-      status: data.status || 'submitted',
+-      createdAt: data.createdAt || new Date(now).toISOString(),
+-      file: {
+-        fileId: data.file.fileId || `file_${now}_${Math.random().toString(16).slice(2, 10)}`,
+-        originalFilename: data.file.originalFilename,
+-        storagePath: data.file.storagePath,
+-        mimeType: data.file.mimeType,
+-        extension: data.file.extension,
+-        sizeBytes: data.file.sizeBytes
+-      }
++      status: data.status || 'draft',
++      createdAt: data.createdAt || new Date(now).toISOString()
+     };
+ 
++    // Task: T013
++    if (fileData) {
++      submission.file = {
++        fileId: fileData.fileId || `file_${now}_${Math.random().toString(16).slice(2, 10)}`,
++        originalFilename: fileData.originalFilename,
++        storagePath: fileData.storagePath,
++        mimeType: fileData.mimeType,
++        extension: fileData.extension,
++        sizeBytes: fileData.sizeBytes
++      };
++    }
++
+     submissions.push(submission);
+     this.saveAll(submissions);
+     return submission;
+   }
++
++  // Task: T013
++  upsertDraftByAuthor(authorUserId, data) {
++    const submissions = this.getAll();
++    const nowIso = new Date().toISOString();
++    const existingIndex = submissions.findIndex((entry) => entry.authorUserId === authorUserId && entry.status === 'draft');
++
++    if (existingIndex === -1) {
++      return this.createSubmission({
++        authorUserId,
++        ...data,
++        status: 'draft',
++        createdAt: nowIso
++      });
++    }
++
++    const existing = submissions[existingIndex];
++    const nextSubmission = {
++      ...existing,
++      ...data,
++      submissionId: existing.submissionId,
++      authorUserId: existing.authorUserId,
++      status: 'draft',
++      updatedAt: nowIso
++    };
++
++    if (!data.file) {
++      nextSubmission.file = existing.file;
++    }
++
++    submissions[existingIndex] = nextSubmission;
++    this.saveAll(submissions);
++    return nextSubmission;
++  }
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:06:27.024114Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/services/manuscript-service.js
+@@
+ const {
+   extractExtension,
+-  validateManuscriptSubmission
++  validateDraftSubmission,
++  validateManuscriptSubmission
+ } = require('../lib/validation');
+@@
+   submit(payload) {
+@@
+   }
++
++  // Task: T014
++  saveDraft(payload) {
++    const session = this.userModel.getCurrentSession();
++
++    // Task: T014
++    if (!session) {
++      return {
++        ok: false,
++        statusCode: 401,
++        body: {
++          error: 'unauthorized'
++        }
++      };
++    }
++
++    // Task: T022
++    const validation = validateDraftSubmission(payload);
++    if (!validation.isValid) {
++      return {
++        ok: false,
++        statusCode: 422,
++        body: {
++          error: 'validation_error',
++          message: validation.errors[0] || 'Draft has invalid fields.',
++          details: validation.errors
++        }
++      };
++    }
++
++    const file = payload.file
++      ? {
++          originalFilename: payload.file.name,
++          storagePath: `local://manuscripts/${session.userId}/${Date.now()}_${payload.file.name}`,
++          mimeType: payload.file.type,
++          extension: extractExtension(payload.file.name),
++          sizeBytes: payload.file.size
++        }
++      : undefined;
++
++    // Task: T014
++    const draft = this.manuscriptModel.upsertDraftByAuthor(session.userId, {
++      ...validation.normalized,
++      ...(file ? { file } : {})
++    });
++
++    // Task: T015
++    return {
++      ok: true,
++      statusCode: 200,
++      body: {
++        status: 'success',
++        message: 'Draft saved.',
++        submissionId: draft.submissionId
++      }
++    };
++  }
+ }
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:06:31.612065Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/controllers/manuscript-controller.js
+@@
+   post(request = {}) {
+@@
+     return {
+       statusCode: result.statusCode,
+       body: result.body
+     };
+   }
++
++  // Task: T015
++  postDraft(request = {}) {
++    const body = request.body || {};
++    const payload = {
++      title: body.title,
++      authors: body.authors,
++      affiliation: body.affiliation,
++      contactEmail: body.contactEmail,
++      abstract: body.abstract,
++      keywords: body.keywords,
++      file: request.file || body.manuscriptFile || body.file || null
++    };
++
++    const result = this.service.saveDraft(payload);
++    return {
++      statusCode: result.statusCode,
++      body: result.body
++    };
++  }
+ }
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:06:44.775668Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/views/submit-manuscript.html
+@@
+       <label for="manuscriptFile">Manuscript File</label>
+       <input id="manuscriptFile" name="manuscriptFile" type="file" required accept=".pdf,.doc,.docx,.tex,.latex">
+ 
+-      <button type="submit">Submit</button>
++      <div class="actions">
++        <button id="save-draft" type="button">Save Draft</button>
++        <button id="submit-manuscript" type="submit">Submit</button>
++      </div>
+     </form>
+   </main>
+ 
+   <script>
+-    // Task: T018
++    // Task: T016
+     (function () {
+       const form = document.getElementById('submission-form');
+       const feedback = document.getElementById('feedback');
++      const saveDraftButton = document.getElementById('save-draft');
+ 
+       // Task: T014
+       const session = localStorage.getItem('cms_active_session');
+       if (!session) {
+         window.location.href = '/login';
+@@
+           feedback.textContent = payload.message || 'Submission failed.';
+           feedback.classList.add('is-error');
+           return;
+         }
+ 
+@@
+           feedback.classList.add('is-error');
+         }
+       });
++
++      // Task: T018
++      saveDraftButton.addEventListener('click', async function () {
++        feedback.textContent = '';
++        feedback.className = 'feedback';
++
++        const formData = new FormData(form);
++        const file = formData.get('manuscriptFile');
++        const body = {
++          title: String(formData.get('title') || ''),
++          authors: String(formData.get('authors') || ''),
++          affiliation: String(formData.get('affiliation') || ''),
++          contactEmail: String(formData.get('contactEmail') || ''),
++          abstract: String(formData.get('abstract') || ''),
++          keywords: String(formData.get('keywords') || '')
++        };
++
++        if (file && file.name) {
++          body.file = {
++            name: file.name,
++            type: file.type,
++            size: file.size
++          };
++        }
++
++        try {
++          const response = await fetch('/api/manuscripts/draft', {
++            method: 'POST',
++            headers: {
++              'Content-Type': 'application/json'
++            },
++            body: JSON.stringify(body)
++          });
++
++          const payload = await response.json();
++          if (!response.ok) {
++            feedback.textContent = payload.message || 'Draft save failed.';
++            feedback.classList.add('is-error');
++            return;
++          }
++
++          feedback.textContent = payload.message || 'Draft saved.';
++          feedback.classList.add('is-success');
++        } catch (_error) {
++          feedback.textContent = 'Draft save failed. Please try again.';
++          feedback.classList.add('is-error');
++        }
++      });
+     })();
+   </script>
+ </body>
+ </html>
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:06:48.063655Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/views/submit-manuscript.css
+@@
+ button {
+   background: #0f6da6;
+   color: #ffffff;
+   border: 0;
+   cursor: pointer;
+ }
++
++.actions {
++  display: grid;
++  gap: 0.75rem;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++}
++
++#save-draft {
++  background: #c8d5e2;
++  color: #173a57;
++}
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:06:55.005826Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: tests/unit/draft-validation.test.js
++const test = require('node:test');
++const assert = require('node:assert/strict');
++
++const { validateDraftSubmission } = require('../../src/lib/validation');
++
++test('T012: allows valid partial draft without file', () => {
++  const result = validateDraftSubmission({
++    title: 'AI in Healthcare',
++    authors: 'Sarah, Mike',
++    abstract: ''
++  });
++
++  assert.equal(result.isValid, true);
++  assert.deepEqual(result.normalized, {
++    title: 'AI in Healthcare',
++    authors: ['Sarah', 'Mike']
++  });
++});
++
++test('T021: rejects invalid draft email when provided', () => {
++  const result = validateDraftSubmission({
++    title: 'AI in Healthcare',
++    contactEmail: 'author_at_gmail'
++  });
++
++  assert.equal(result.isValid, false);
++  assert.equal(result.errors[0], 'Invalid email address.');
++});
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:05.930158Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: tests/integration/draft-submission-flow.test.js
++const test = require('node:test');
++const assert = require('node:assert/strict');
++
++const { Storage, STORAGE_KEYS } = require('../../src/lib/storage');
++const { UserModel } = require('../../src/models/user-model');
++const { ManuscriptModel } = require('../../src/models/manuscript-model');
++const { ManuscriptService } = require('../../src/services/manuscript-service');
++
++function createStorage() {
++  const map = new Map();
++  return new Storage({
++    getItem(key) {
++      return map.has(key) ? map.get(key) : null;
++    },
++    setItem(key, value) {
++      map.set(key, String(value));
++    },
++    removeItem(key) {
++      map.delete(key);
++    }
++  });
++}
++
++test('T011: saves valid partial draft for active session user', () => {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  userModel.createUser({
++    userId: 'author-1',
++    username: 'author',
++    passwordHash: 'secret',
++    role: 'author',
++    status: 'active'
++  });
++  userModel.createSession({ userId: 'author-1', role: 'author' });
++
++  const service = new ManuscriptService({
++    userModel,
++    manuscriptModel: new ManuscriptModel(storage)
++  });
++
++  const result = service.saveDraft({
++    title: 'Draft Title',
++    authors: 'Jane Doe'
++  });
++
++  assert.equal(result.statusCode, 200);
++  const manuscripts = storage.readJson(STORAGE_KEYS.MANUSCRIPTS, []);
++  assert.equal(manuscripts.length, 1);
++  assert.equal(manuscripts[0].status, 'draft');
++  assert.equal(manuscripts[0].authorUserId, 'author-1');
++  assert.equal(manuscripts[0].title, 'Draft Title');
++});
++
++test('T020: blocks draft save when entered field is invalid', () => {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  userModel.createUser({
++    userId: 'author-1',
++    username: 'author',
++    passwordHash: 'secret',
++    role: 'author',
++    status: 'active'
++  });
++  userModel.createSession({ userId: 'author-1', role: 'author' });
++
++  const service = new ManuscriptService({
++    userModel,
++    manuscriptModel: new ManuscriptModel(storage)
++  });
++
++  const result = service.saveDraft({
++    title: 'Draft Title',
++    contactEmail: 'author_at_gmail'
++  });
++
++  assert.equal(result.statusCode, 422);
++  assert.equal(result.body.error, 'validation_error');
++  assert.equal(result.body.message, 'Invalid email address.');
++});
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:15.503194Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: tests/acceptance/uc-05-save-draft-submission.test.js
++const test = require('node:test');
++const assert = require('node:assert/strict');
++
++const { Storage } = require('../../src/lib/storage');
++const { UserModel } = require('../../src/models/user-model');
++const { ManuscriptModel } = require('../../src/models/manuscript-model');
++const { ManuscriptService } = require('../../src/services/manuscript-service');
++const { ManuscriptController } = require('../../src/controllers/manuscript-controller');
++
++function createStorage() {
++  const map = new Map();
++  return new Storage({
++    getItem(key) {
++      return map.has(key) ? map.get(key) : null;
++    },
++    setItem(key, value) {
++      map.set(key, String(value));
++    },
++    removeItem(key) {
++      map.delete(key);
++    }
++  });
++}
++
++function createController() {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  userModel.createUser({
++    userId: 'author-1',
++    username: 'author',
++    passwordHash: 'secret',
++    role: 'author',
++    status: 'active'
++  });
++  userModel.createSession({ userId: 'author-1', role: 'author' });
++
++  const service = new ManuscriptService({
++    userModel,
++    manuscriptModel: new ManuscriptModel(storage)
++  });
++
++  return new ManuscriptController(service);
++}
++
++test('TC-14: save valid draft with partial fields', () => {
++  const controller = createController();
++  const response = controller.postDraft({
++    body: {
++      title: 'Draft Paper',
++      authors: 'Sarah, Mike',
++      abstract: ''
++    }
++  });
++
++  assert.equal(response.statusCode, 200);
++  assert.equal(response.body.status, 'success');
++  assert.equal(response.body.message, 'Draft saved.');
++});
++
++test('TC-15: block draft save when email format is invalid', () => {
++  const controller = createController();
++  const response = controller.postDraft({
++    body: {
++      title: 'Draft Paper',
++      contactEmail: 'author_at_gmail'
++    }
++  });
++
++  assert.equal(response.statusCode, 422);
++  assert.equal(response.body.error, 'validation_error');
++  assert.equal(response.body.message, 'Invalid email address.');
++});
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:18.142022Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm test && npm run lint","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:23.829677Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/models/manuscript-model.js | sed -n '1,260p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:23.877424Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/services/manuscript-service.js | sed -n '1,340p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:23.877583Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/controllers/manuscript-controller.js | sed -n '1,260p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:23.881485Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/lib/validation.js | sed -n '1,420p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:23.881565Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/views/submit-manuscript.html | sed -n '1,320p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:23.881640Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/views/submit-manuscript.css | sed -n '1,220p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:32.881285Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: tests/integration/draft-submission-flow.test.js
+@@
+ test('T020: blocks draft save when entered field is invalid', () => {
+@@
+   assert.equal(result.body.error, 'validation_error');
+   assert.equal(result.body.message, 'Invalid email address.');
+ });
++
++test('T028: updates existing draft for same active author', () => {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  userModel.createUser({
++    userId: 'author-1',
++    username: 'author',
++    passwordHash: 'secret',
++    role: 'author',
++    status: 'active'
++  });
++  userModel.createSession({ userId: 'author-1', role: 'author' });
++
++  const service = new ManuscriptService({
++    userModel,
++    manuscriptModel: new ManuscriptModel(storage)
++  });
++
++  const first = service.saveDraft({ title: 'First Draft Title' });
++  const second = service.saveDraft({ title: 'Updated Draft Title' });
++
++  assert.equal(first.statusCode, 200);
++  assert.equal(second.statusCode, 200);
++  assert.equal(first.body.submissionId, second.body.submissionId);
++
++  const manuscripts = storage.readJson(STORAGE_KEYS.MANUSCRIPTS, []);
++  assert.equal(manuscripts.length, 1);
++  assert.equal(manuscripts[0].title, 'Updated Draft Title');
++});
+*** End Patch
+ thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:34.829831Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm test && npm run lint","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:39.258791Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/acceptance/uc-05-save-draft-submission.test.js | sed -n '1,260p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:39.262740Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/integration/draft-submission-flow.test.js | sed -n '1,320p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:39.320450Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/unit/draft-validation.test.js | sed -n '1,220p'"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:07:42.106634Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"git status --short"} thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc
+2026-02-27T12:08:31.044725Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::codex::handlers: Shutting down Codex instance
+2026-02-27T12:08:31.044987Z  INFO session_loop{thread_id=019c9efc-c6fb-7ca3-bb9a-db2cbd700edc}: codex_core::codex: close time.busy=624ms time.idle=218s
+2026-02-27T12:08:31.047594Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]

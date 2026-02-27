@@ -39,6 +39,17 @@ button {
   cursor: pointer;
 }
 
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#save-draft {
+  background: #c8d5e2;
+  color: #173a57;
+}
+
 .feedback {
   min-height: 1.25rem;
 }
