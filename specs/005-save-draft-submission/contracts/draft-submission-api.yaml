@@ -1,0 +1,89 @@
+openapi: 3.0.3
+info:
+  title: CMS Draft Submission API
+  version: 1.0.0
+  description: Contract for UC-05 save draft submission.
+paths:
+  /api/manuscripts/draft:
+    post:
+      summary: Save or update an in-progress manuscript draft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                draftId:
+                  type: string
+                  description: Existing draft identifier for update; omit for first save
+                title:
+                  type: string
+                authors:
+                  type: array
+                  items:
+                    type: string
+                affiliation:
+                  type: string
+                contactEmail:
+                  type: string
+                  format: email
+                abstract:
+                  type: string
+                keywords:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: Draft saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - draftId
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  draftId:
+                    type: string
+                  savedAt:
+                    type: string
+                    format: date-time
+        "422":
+          description: Validation failure for entered draft fields
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [validation_error, invalid_email, invalid_field]
+                  message:
+                    type: string
+                  details:
+                    type: array
+                    items:
+                      type: string
+        "401":
+          description: User is not authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+                    enum: [unauthorized]
