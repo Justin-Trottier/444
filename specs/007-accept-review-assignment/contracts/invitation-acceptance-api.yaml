@@ -1,0 +1,87 @@
+openapi: 3.0.3
+info:
+  title: CMS Review Invitation Acceptance API
+  version: 1.0.0
+  description: Contract for UC-07 accept review assignment.
+paths:
+  /api/review-invitations/{invitationId}/accept:
+    post:
+      summary: Accept a review invitation and assign paper to referee
+      parameters:
+        - in: path
+          name: invitationId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Invitation accepted and assignment recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - invitationId
+                  - paperId
+                  - alertTriggered
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  invitationId:
+                    type: string
+                  paperId:
+                    type: string
+                  acceptedReviewerCount:
+                    type: integer
+                  alertTriggered:
+                    type: boolean
+                  alertStatus:
+                    type: string
+                    enum: [not_required, queued, sent]
+        "409":
+          description: Invitation cannot be accepted because it is no longer pending
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [invitation_not_pending, duplicate_acceptance]
+                  message:
+                    type: string
+        "404":
+          description: Invitation or paper context not found
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [invitation_not_found, paper_not_found]
+                  message:
+                    type: string
+        "401":
+          description: User is not authenticated as invited referee
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+                    enum: [unauthorized]
