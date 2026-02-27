@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accept Review Assignment</title>
+    <style>
+      /* Task: T017 */
+      body {
+        margin: 0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background: linear-gradient(155deg, #f2f6fb 0%, #d8e5f2 100%);
+        color: #1f2933;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px 16px 40px;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      .assignment {
+        background: #ffffff;
+        border: 1px solid #cbd2d9;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 12px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+        color: #ffffff;
+      }
+
+      button[data-decision="accepted"] {
+        background: #0f766e;
+      }
+
+      button[data-decision="declined"] {
+        background: #b42318;
+      }
+
+      #empty {
+        color: #52606d;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pending Review Assignments</h1>
+      <div id="assignments"></div>
+      <p id="empty" hidden>No pending assignments.</p>
+    </main>
+
+    <script>
+      // Task: T016
+      const STORAGE_KEY = 'cms_manuscripts';
+      const bootstrap = window.__ACCEPT_REVIEW_DATA__ || {};
+      const currentUserId = bootstrap.userId || null;
+
+      const assignmentsEl = document.getElementById('assignments');
+      const emptyEl = document.getElementById('empty');
+
+      // Task: T018
+      function readManuscripts() {
+        try {
+          const raw = globalThis.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (_error) {
+          return [];
+        }
+      }
+
+      // Task: T018
+      function writeManuscripts(manuscripts) {
+        globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(manuscripts));
+      }
+
+      // Task: T016
+      function listPendingAssignments() {
+        return readManuscripts().filter((entry) => {
+          const status = entry.assignmentStatus || (entry.refereeId ? 'assigned' : null);
+          return entry.refereeId === currentUserId && status === 'assigned';
+        });
+      }
+
+      // Task: T018
+      function respondToAssignment(submissionId, decision) {
+        const manuscripts = readManuscripts();
+        const index = manuscripts.findIndex((entry) => entry.submissionId === submissionId);
+
+        if (index === -1) {
+          return;
+        }
+
+        const current = manuscripts[index];
+        const status = current.assignmentStatus || (current.refereeId ? 'assigned' : null);
+        if (current.refereeId !== currentUserId || status !== 'assigned') {
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        manuscripts[index] = {
+          ...current,
+          assignmentStatus: decision,
+          assignmentRespondedAt: nowIso,
+          acceptedAt: decision === 'accepted' ? nowIso : current.acceptedAt || null,
+          declinedAt: decision === 'declined' ? nowIso : current.declinedAt || null
+        };
+
+        writeManuscripts(manuscripts);
+        render();
+      }
+
+      // Task: T016
+      function render() {
+        const assignments = listPendingAssignments();
+        assignmentsEl.innerHTML = '';
+        emptyEl.hidden = assignments.length !== 0;
+
+        assignments.forEach((assignment) => {
+          const card = document.createElement('article');
+          card.className = 'assignment';
+
+          const meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = `${assignment.title} (${assignment.submissionId})`;
+
+          const actions = document.createElement('div');
+          actions.className = 'actions';
+
+          ['accepted', 'declined'].forEach((decision) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.decision = decision;
+            button.textContent = decision === 'accepted' ? 'Accept' : 'Decline';
+            button.addEventListener('click', () => {
+              respondToAssignment(assignment.submissionId, decision);
+            });
+            actions.appendChild(button);
+          });
+
+          card.appendChild(meta);
+          card.appendChild(actions);
+          assignmentsEl.appendChild(card);
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
