@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: Generate Schedule API
+  version: 1.0.0
+paths:
+  /api/schedule/generate:
+    post:
+      summary: Generate conference schedule using Algorithm X
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [conferenceId]
+              properties:
+                conferenceId:
+                  type: string
+                dryRun:
+                  type: boolean
+                  default: false
+      responses:
+        '200':
+          description: Schedule generated and notifications dispatched
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [requestId, status, htmlSchedule]
+                properties:
+                  requestId:
+                    type: string
+                  status:
+                    type: string
+                    enum: [success]
+                  htmlSchedule:
+                    type: string
+                  notificationCount:
+                    type: integer
+        '204':
+          description: No accepted papers; generation skipped with empty outcome
+        '400':
+          description: Invalid request payload
+        '403':
+          description: User not authorized to generate schedule
+        '409':
+          description: Scheduling conflict prevented valid assignment generation
+        '422':
+          description: Duplicate in-progress generation request
