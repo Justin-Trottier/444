@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: Make Decision API
+  version: 1.0.0
+paths:
+  /api/papers/{paperId}/decision:
+    post:
+      summary: Submit final editor decision for a paper
+      parameters:
+        - in: path
+          name: paperId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [accept, reject]
+                reasonSummary:
+                  type: string
+      responses:
+        '200':
+          description: Decision accepted and notification sent
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [paperId, decision, status]
+                properties:
+                  paperId:
+                    type: string
+                  decision:
+                    type: string
+                    enum: [accept, reject]
+                  status:
+                    type: string
+                    enum: [saved, notified]
+        '400':
+          description: Invalid request payload
+        '403':
+          description: Editor not authorized for this paper
+        '409':
+          description: Decision blocked because fewer than three completed reviews
+        '422':
+          description: Duplicate final decision submission
