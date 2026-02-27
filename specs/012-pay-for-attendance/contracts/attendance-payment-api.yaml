@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: Attendance Payment API
+  version: 1.0.0
+paths:
+  /api/attendance/pay:
+    post:
+      summary: Process conference attendance payment and issue ticket on success
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [conferenceId, amountUsd, currency, card]
+              properties:
+                conferenceId:
+                  type: string
+                amountUsd:
+                  type: number
+                  minimum: 0.01
+                currency:
+                  type: string
+                  enum: [USD]
+                card:
+                  type: object
+                  required: [number, expiryMonth, expiryYear, cvv, holderName]
+                  properties:
+                    number:
+                      type: string
+                    expiryMonth:
+                      type: integer
+                    expiryYear:
+                      type: integer
+                    cvv:
+                      type: string
+                    holderName:
+                      type: string
+      responses:
+        '200':
+          description: Payment approved, confirmation stored, and ticket issued
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, registrationId, paymentConfirmationId, ticketId]
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  registrationId:
+                    type: string
+                  paymentConfirmationId:
+                    type: string
+                  ticketId:
+                    type: string
+        '400':
+          description: Invalid request payload or unsupported currency
+        '401':
+          description: User not authorized
+        '402':
+          description: Payment declined by gateway
+        '409':
+          description: Duplicate paid registration already exists
+        '422':
+          description: Ticket issuance could not complete after payment confirmation
+  /api/attendance/ticket/resend:
+    post:
+      summary: Resend existing attendance ticket to a paid attendee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [conferenceId]
+              properties:
+                conferenceId:
+                  type: string
+      responses:
+        '200':
+          description: Existing ticket resent successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, ticketId, resendCount]
+                properties:
+                  status:
+                    type: string
+                    enum: [resent]
+                  ticketId:
+                    type: string
+                  resendCount:
+                    type: integer
+        '404':
+          description: Paid registration or ticket not found
