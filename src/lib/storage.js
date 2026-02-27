@@ -2,7 +2,9 @@
 const STORAGE_KEYS = {
   USERS: 'cms_users',
   ACTIVE_SESSION: 'cms_active_session',
-  MANUSCRIPTS: 'cms_manuscripts'
+  MANUSCRIPTS: 'cms_manuscripts',
+  // Task: T005
+  REVIEWS: 'cms_reviews'
 };
 
 function createMemoryStorage() {

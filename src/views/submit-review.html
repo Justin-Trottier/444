@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit Review</title>
+  <style>
+    /* Task: T017 */
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
+      color: #101828;
+    }
+
+    /* Task: T017 */
+    .card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d0d5dd;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Task: T025 */
+    .message {
+      margin: 14px 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    /* Task: T025 */
+    .message.error {
+      display: block;
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      color: #b42318;
+    }
+
+    /* Task: T017 */
+    .message.success {
+      display: block;
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #067647;
+    }
+
+    /* Task: T017 */
+    form {
+      margin-top: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    /* Task: T017 */
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Task: T017 */
+    textarea,
+    select,
+    button {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #98a2b3;
+      font-size: 16px;
+      padding: 10px 12px;
+      box-sizing: border-box;
+    }
+
+    /* Task: T017 */
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    /* Task: T017 */
+    button {
+      background: #175cd3;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Submit Review</h1>
+    <section id="manuscript-details">
+      <h2>Manuscript Details</h2>
+      <p><strong>Submission ID:</strong> <span id="detail-submission-id">-</span></p>
+      <p><strong>Title:</strong> <span id="detail-title">-</span></p>
+      <p><strong>Authors:</strong> <span id="detail-authors">-</span></p>
+      <p><strong>Abstract:</strong> <span id="detail-abstract">-</span></p>
+    </section>
+
+    <p id="submit-message" class="message" role="alert"></p>
+
+    <form id="review-form">
+      <input id="submissionId" name="submissionId" type="hidden">
+
+      <div>
+        <label for="recommendation">Recommendation</label>
+        <select id="recommendation" name="recommendation" required>
+          <option value="">Select one</option>
+          <option value="Accept">Accept</option>
+          <option value="Reject">Reject</option>
+          <option value="Revise">Revise</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="comments">Comments</label>
+        <textarea id="comments" name="comments" maxlength="5000" required></textarea>
+      </div>
+
+      <button type="submit">Submit Review</button>
+    </form>
+  </main>
+
+  <script>
+    // Task: T016
+    const manuscriptStorageKey = 'cms_manuscripts';
+    const reviewStorageKey = 'cms_reviews';
+    const currentUserKey = 'cms_active_session';
+
+    // Task: T016
+    function readJson(key, fallback) {
+      const raw = globalThis.localStorage.getItem(key);
+      if (!raw) {
+        return fallback;
+      }
+
+      try {
+        return JSON.parse(raw);
+      } catch (_error) {
+        return fallback;
+      }
+    }
+
+    // Task: T016
+    function writeJson(key, value) {
+      globalThis.localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // Task: T016
+    function showMessage(text, type) {
+      const message = document.getElementById('submit-message');
+      message.textContent = text;
+      message.className = `message ${type}`;
+    }
+
+    // Task: T016
+    function getSubmissionIdFromQuery() {
+      const params = new URLSearchParams(globalThis.location.search);
+      return params.get('submissionId') || '';
+    }
+
+    // Task: T016
+    function renderDetails(manuscript) {
+      document.getElementById('submissionId').value = manuscript.submissionId;
+      document.getElementById('detail-submission-id').textContent = manuscript.submissionId;
+      document.getElementById('detail-title').textContent = manuscript.title || '-';
+      document.getElementById('detail-authors').textContent = Array.isArray(manuscript.authors)
+        ? manuscript.authors.join(', ')
+        : (manuscript.authors || '-');
+      document.getElementById('detail-abstract').textContent = manuscript.abstract || '-';
+    }
+
+    // Task: T018
+    function submitReview(event) {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const submissionId = form.submissionId.value;
+      const recommendation = form.recommendation.value;
+      const comments = form.comments.value.trim();
+
+      if (!submissionId || !recommendation || !comments) {
+        showMessage('All fields are required', 'error');
+        return;
+      }
+
+      const session = readJson(currentUserKey, null);
+      if (!session || String(session.role || '').toUpperCase() !== 'REFEREE') {
+        showMessage('Login as a referee to submit a review.', 'error');
+        return;
+      }
+
+      const reviews = readJson(reviewStorageKey, []);
+      const alreadySubmitted = reviews.some((entry) => (
+        entry.submissionId === submissionId && entry.refereeUserId === session.userId
+      ));
+
+      if (alreadySubmitted) {
+        showMessage('A finalized review already exists for this assignment.', 'error');
+        return;
+      }
+
+      reviews.push({
+        reviewSubmissionId: `rev_${Date.now()}_${Math.random().toString(16).slice(2, 10)}`,
+        submissionId,
+        refereeUserId: session.userId,
+        comments,
+        recommendation,
+        editorDeliveryStatus: 'visible',
+        submittedAt: new Date().toISOString()
+      });
+      writeJson(reviewStorageKey, reviews);
+      showMessage('Review submitted successfully.', 'success');
+    }
+
+    // Task: T016
+    (function init() {
+      const submissionId = getSubmissionIdFromQuery();
+      const manuscripts = readJson(manuscriptStorageKey, []);
+      const manuscript = manuscripts.find((entry) => entry.submissionId === submissionId);
+
+      if (!manuscript) {
+        showMessage('Assignment was not found.', 'error');
+        document.getElementById('review-form').style.display = 'none';
+        return;
+      }
+
+      renderDetails(manuscript);
+      document.getElementById('review-form').addEventListener('submit', submitReview);
+    }());
+  </script>
+</body>
+</html>

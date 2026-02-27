@@ -1528,3 +1528,1066 @@
 2026-02-27T10:33:45.803177Z  INFO session_loop{thread_id=019c9ea6-0133-7933-94c9-e32980ca41cd}: codex_core::codex::handlers: Shutting down Codex instance
 2026-02-27T10:33:45.803341Z  INFO session_loop{thread_id=019c9ea6-0133-7933-94c9-e32980ca41cd}: codex_core::codex: close time.busy=451ms time.idle=220s
 2026-02-27T10:33:45.804682Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]
+2026-02-27T12:20:25.718193Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:20:25.718224Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:20:25.718927Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:33:15.744485709 UTC
+2026-02-27T12:20:25.718973Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:33:15.744485709 UTC
+2026-02-27T12:20:25.719030Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:20:25.719246Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:20:25.719269Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:20:25.719637Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:33:15.744485709 UTC
+2026-02-27T12:20:25.719667Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:33:15.744485709 UTC
+2026-02-27T12:20:25.719728Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:20:25.722856Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:20:25.722877Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:20:25.723475Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:33:15.744485709 UTC
+2026-02-27T12:20:25.723494Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:33:15.744485709 UTC
+2026-02-27T12:20:25.723540Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:20:25.723573Z  INFO codex_core::models_manager::manager: models cache: cache miss, fetching remote models
+2026-02-27T12:20:26.405687Z  INFO session_init: codex_core::codex: new
+2026-02-27T12:20:26.411343Z  INFO session_init:shell_snapshot{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::shell_snapshot: new
+2026-02-27T12:20:26.414105Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::codex: new
+2026-02-27T12:20:26.429703Z  INFO session_init:shell_snapshot{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::shell_snapshot: Shell snapshot successfully created: /home/just7/444/444/.codex/shell_snapshots/019c9f0b-08a5-7700-a201-9eaace42cc3d.tmp-1772194826411552885
+2026-02-27T12:20:26.431415Z  WARN session_init:shell_snapshot{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::shell_snapshot: Failed to delete shell snapshot at "/home/just7/444/444/.codex/shell_snapshots/019c9f0b-08a5-7700-a201-9eaace42cc3d.tmp-1772194826411552885": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-02-27T12:20:26.431702Z  INFO session_init:shell_snapshot{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::shell_snapshot: close time.busy=2.95ms time.idle=17.4ms
+2026-02-27T12:20:26.431716Z  INFO session_init: codex_core::codex: close time.busy=7.07ms time.idle=19.0ms
+2026-02-27T12:20:31.301493Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg --files"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:31.360508Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg -n \"SubmitReview|assignmentStatus|refereeId|storage\\.js|validation|Manuscript|review\" src tests"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:35.920480Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,240p' specs/008-submit-review/tasks.md"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:35.920666Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/008-submit-review/spec.md"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:35.921382Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' src/models/manuscript-model.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:35.922748Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/lib/validation.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:38.267577Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '260,420p' src/lib/validation.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:41.656710Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,240p' src/services/review-assignment-service.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:41.714214Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' src/controllers/review-assignment-controller.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:41.714313Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/lib/storage.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:46.204497Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' UC-08.md"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:46.207093Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' UC-08-AT.md"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:46.207164Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' tests/acceptance/uc-07-accept-review-assignment.test.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:46.260206Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' tests/integration/review-assignment-acceptance-flow.test.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:49.462432Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,240p' src/controllers/manuscript-controller.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:49.525599Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/services/manuscript-service.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:49.525816Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat package.json"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:53.431416Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,240p' specs/008-submit-review/data-model.md"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:53.484868Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/008-submit-review/contracts/review-submission-api.yaml"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:20:53.484938Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/008-submit-review/quickstart.md"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:02.438958Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' scripts/lint.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:06.842646Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/models/user-model.js"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:24.039041Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > /tmp/uc08_newfiles_plan.txt <<'EOF'\nsrc/models/submit-review-model.js\nsrc/services/submit-review-service.js\nsrc/controllers/submit-review-controller.js\nsrc/views/submit-review.html\ntests/unit/review-validation.test.js\ntests/integration/submit-review-flow.test.js\ntests/acceptance/uc-08-submit-review.test.js\nEOF\ncat /tmp/uc08_newfiles_plan.txt"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:27.431279Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/lib/storage.js
+@@
+ const STORAGE_KEYS = {
+   USERS: 'cms_users',
+   ACTIVE_SESSION: 'cms_active_session',
+-  MANUSCRIPTS: 'cms_manuscripts'
++  MANUSCRIPTS: 'cms_manuscripts',
++  // Task: T005
++  REVIEWS: 'cms_reviews'
+ };
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:37.432021Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/lib/validation.js
+@@
+ const MAX_MANUSCRIPT_SIZE_BYTES = 7 * 1024 * 1024;
+ const TITLE_MIN_LENGTH = 3;
+ const TITLE_MAX_LENGTH = 200;
++// Task: T022
++const REVIEW_COMMENT_MIN_LENGTH = 10;
++// Task: T022
++const REVIEW_COMMENT_MAX_LENGTH = 5000;
++// Task: T022
++const REVIEW_RECOMMENDATION_TYPES = Object.freeze(['Accept', 'Reject', 'Revise']);
+@@
+ function validateFileSize(file) {
+@@
+ }
+ 
++// Task: T022
++function validateReviewSubmission(input = {}) {
++  const errors = [];
++  const missingFields = [];
++  const normalizedComments = typeof input.comments === 'string' ? input.comments.trim() : '';
++  const normalizedRecommendation = typeof input.recommendation === 'string'
++    ? input.recommendation.trim()
++    : '';
++
++  if (!normalizedComments) {
++    missingFields.push('comments');
++  }
++
++  if (!normalizedRecommendation) {
++    missingFields.push('recommendation');
++  }
++
++  if (
++    normalizedComments
++    && (
++      normalizedComments.length < REVIEW_COMMENT_MIN_LENGTH
++      || normalizedComments.length > REVIEW_COMMENT_MAX_LENGTH
++    )
++  ) {
++    errors.push(
++      `Comments must be between ${REVIEW_COMMENT_MIN_LENGTH} and ${REVIEW_COMMENT_MAX_LENGTH} characters.`
++    );
++  }
++
++  if (normalizedRecommendation && !REVIEW_RECOMMENDATION_TYPES.includes(normalizedRecommendation)) {
++    errors.push(`Recommendation must be one of: ${REVIEW_RECOMMENDATION_TYPES.join(', ')}.`);
++  }
++
++  if (missingFields.length > 0) {
++    errors.unshift('All fields are required.');
++  }
++
++  return {
++    isValid: errors.length === 0,
++    errors,
++    missingFields,
++    normalized: {
++      comments: normalizedComments,
++      recommendation: normalizedRecommendation
++    }
++  };
++}
++
+ // Task: T004
+ function validateSubmissionFields(input) {
+@@
+   MAX_MANUSCRIPT_SIZE_BYTES,
+   TITLE_MIN_LENGTH,
+   TITLE_MAX_LENGTH,
++  REVIEW_COMMENT_MIN_LENGTH,
++  REVIEW_COMMENT_MAX_LENGTH,
++  REVIEW_RECOMMENDATION_TYPES,
+   extractExtension,
+   isBlank,
+   isValidEmail,
+@@
+   validateDraftSubmission,
++  validateReviewSubmission,
+   validateSubmissionFields,
+   validateTitleLength
+ };
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:40.361635Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/lib/review-validation.js
++// Task: T004
++module.exports = require('./validation');
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:49.070135Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/models/submit-review-model.js
++const { STORAGE_KEYS, getStorage } = require('../lib/storage');
++
++class SubmitReviewModel {
++  // Task: T005
++  constructor(storage = getStorage()) {
++    this.storage = storage;
++  }
++
++  // Task: T013
++  getAll() {
++    return this.storage.readJson(STORAGE_KEYS.REVIEWS, []);
++  }
++
++  // Task: T013
++  saveAll(reviews) {
++    this.storage.writeJson(STORAGE_KEYS.REVIEWS, reviews);
++  }
++
++  // Task: T026
++  findBySubmissionAndReferee(submissionId, refereeUserId) {
++    return this.getAll().find((review) => (
++      review.submissionId === submissionId
++      && review.refereeUserId === refereeUserId
++    )) || null;
++  }
++
++  // Task: T013
++  createReview({ submissionId, refereeUserId, comments, recommendation }) {
++    if (this.findBySubmissionAndReferee(submissionId, refereeUserId)) {
++      return {
++        ok: false,
++        error: 'duplicate_submission'
++      };
++    }
++
++    const now = Date.now();
++    const submittedAt = new Date(now).toISOString();
++    const review = {
++      reviewSubmissionId: `rev_${now}_${Math.random().toString(16).slice(2, 10)}`,
++      submissionId,
++      refereeUserId,
++      comments,
++      recommendation,
++      editorDeliveryStatus: 'visible',
++      submittedAt
++    };
++
++    const reviews = this.getAll();
++    reviews.push(review);
++    this.saveAll(reviews);
++
++    return {
++      ok: true,
++      review
++    };
++  }
++}
++
++module.exports = {
++  SubmitReviewModel
++};
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:21:58.381281Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/services/submit-review-service.js
++const { validateReviewSubmission } = require('../lib/validation');
++const { SubmitReviewModel } = require('../models/submit-review-model');
++
++class SubmitReviewService {
++  // Task: T006
++  constructor({ submitReviewModel } = {}) {
++    this.submitReviewModel = submitReviewModel || new SubmitReviewModel();
++  }
++
++  // Task: T014
++  submit({ submissionId, refereeUserId, comments, recommendation }) {
++    const validation = validateReviewSubmission({ comments, recommendation });
++    if (!validation.isValid) {
++      return {
++        ok: false,
++        statusCode: 422,
++        body: {
++          error: 'validation_error',
++          message: validation.errors[0] || 'Review submission has invalid fields.',
++          details: validation.errors,
++          missingFields: validation.missingFields
++        }
++      };
++    }
++
++    const created = this.submitReviewModel.createReview({
++      submissionId,
++      refereeUserId,
++      comments: validation.normalized.comments,
++      recommendation: validation.normalized.recommendation
++    });
++
++    if (!created.ok) {
++      return {
++        ok: false,
++        statusCode: 409,
++        body: {
++          error: 'duplicate_submission',
++          message: 'A finalized review already exists for this assignment.'
++        }
++      };
++    }
++
++    return {
++      ok: true,
++      statusCode: 201,
++      body: {
++        status: 'success',
++        message: 'Review submitted successfully.',
++        reviewSubmissionId: created.review.reviewSubmissionId,
++        submissionId: created.review.submissionId,
++        recommendation: created.review.recommendation,
++        editorDeliveryStatus: created.review.editorDeliveryStatus,
++        submittedAt: created.review.submittedAt
++      }
++    };
++  }
++}
++
++module.exports = {
++  SubmitReviewService
++};
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:22:11.135835Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/controllers/submit-review-controller.js
++const { UserModel, USER_ROLES } = require('../models/user-model');
++const { ManuscriptModel } = require('../models/manuscript-model');
++const { SubmitReviewService } = require('../services/submit-review-service');
++
++// Task: T013
++function getAssignmentStatus(entry) {
++  if (entry.assignmentStatus) {
++    return entry.assignmentStatus;
++  }
++
++  return entry.refereeId ? 'assigned' : null;
++}
++
++class SubmitReviewController {
++  // Task: T007
++  constructor({ service, userModel, manuscriptModel } = {}) {
++    this.service = service || new SubmitReviewService();
++    this.userModel = userModel || new UserModel();
++    this.manuscriptModel = manuscriptModel || new ManuscriptModel();
++  }
++
++  // Task: T015
++  post(request = {}) {
++    const session = this.ensureRefereeSession();
++    if (!session) {
++      return this.forbiddenResponse();
++    }
++
++    const body = request.body || {};
++    const submissionId = body.submissionId;
++    const manuscript = this.manuscriptModel.findBySubmissionId(submissionId);
++
++    if (!manuscript) {
++      return {
++        statusCode: 404,
++        body: {
++          error: 'assignment_not_found',
++          message: 'Assignment was not found.'
++        }
++      };
++    }
++
++    // Task: T015
++    if (manuscript.refereeId !== session.userId) {
++      return {
++        statusCode: 403,
++        body: {
++          error: 'assignment_not_owned',
++          message: 'You can only submit reviews for your own assignments.'
++        }
++      };
++    }
++
++    // Task: T015
++    if (getAssignmentStatus(manuscript) !== 'accepted') {
++      return {
++        statusCode: 409,
++        body: {
++          error: 'assignment_not_accepted',
++          message: 'Assignment must be accepted before submitting a review.'
++        }
++      };
++    }
++
++    const result = this.service.submit({
++      submissionId,
++      refereeUserId: session.userId,
++      comments: body.comments,
++      recommendation: body.recommendation
++    });
++
++    return {
++      statusCode: result.statusCode,
++      body: result.body
++    };
++  }
++
++  // Task: T023
++  ensureRefereeSession() {
++    const session = this.userModel.getCurrentSession();
++    if (!session) {
++      return null;
++    }
++
++    if (String(session.role || '').toUpperCase() !== USER_ROLES.REFEREE) {
++      return null;
++    }
++
++    return session;
++  }
++
++  // Task: T023
++  forbiddenResponse() {
++    const session = this.userModel.getCurrentSession();
++    if (!session) {
++      return {
++        statusCode: 401,
++        body: {
++          error: 'unauthorized',
++          message: 'Login is required.'
++        }
++      };
++    }
++
++    return {
++      statusCode: 403,
++      body: {
++        error: 'forbidden',
++        message: 'Only referees can submit reviews.'
++      }
++    };
++  }
++}
++
++module.exports = {
++  SubmitReviewController
++};
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:22:41.006063Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/views/submit-review.html
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Submit Review</title>
++  <style>
++    /* Task: T017 */
++    body {
++      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
++      margin: 0;
++      padding: 24px;
++      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
++      color: #101828;
++    }
++
++    /* Task: T017 */
++    .card {
++      max-width: 760px;
++      margin: 0 auto;
++      background: #ffffff;
++      border: 1px solid #d0d5dd;
++      border-radius: 10px;
++      padding: 24px;
++      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
++    }
++
++    /* Task: T025 */
++    .message {
++      margin: 14px 0;
++      padding: 10px 12px;
++      border-radius: 8px;
++      display: none;
++    }
++
++    /* Task: T025 */
++    .message.error {
++      display: block;
++      background: #fef3f2;
++      border: 1px solid #fecdca;
++      color: #b42318;
++    }
++
++    /* Task: T017 */
++    .message.success {
++      display: block;
++      background: #ecfdf3;
++      border: 1px solid #abefc6;
++      color: #067647;
++    }
++
++    /* Task: T017 */
++    form {
++      margin-top: 18px;
++      display: grid;
++      gap: 14px;
++    }
++
++    /* Task: T017 */
++    label {
++      display: block;
++      font-weight: 600;
++      margin-bottom: 6px;
++    }
++
++    /* Task: T017 */
++    textarea,
++    select,
++    button {
++      width: 100%;
++      border-radius: 8px;
++      border: 1px solid #98a2b3;
++      font-size: 16px;
++      padding: 10px 12px;
++      box-sizing: border-box;
++    }
++
++    /* Task: T017 */
++    textarea {
++      min-height: 150px;
++      resize: vertical;
++    }
++
++    /* Task: T017 */
++    button {
++      background: #175cd3;
++      color: #ffffff;
++      border: none;
++      cursor: pointer;
++      font-weight: 700;
++    }
++  </style>
++</head>
++<body>
++  <main class="card">
++    <h1>Submit Review</h1>
++    <section id="manuscript-details">
++      <h2>Manuscript Details</h2>
++      <p><strong>Submission ID:</strong> <span id="detail-submission-id">-</span></p>
++      <p><strong>Title:</strong> <span id="detail-title">-</span></p>
++      <p><strong>Authors:</strong> <span id="detail-authors">-</span></p>
++      <p><strong>Abstract:</strong> <span id="detail-abstract">-</span></p>
++    </section>
++
++    <p id="submit-message" class="message" role="alert"></p>
++
++    <form id="review-form">
++      <input id="submissionId" name="submissionId" type="hidden">
++
++      <div>
++        <label for="recommendation">Recommendation</label>
++        <select id="recommendation" name="recommendation" required>
++          <option value="">Select one</option>
++          <option value="Accept">Accept</option>
++          <option value="Reject">Reject</option>
++          <option value="Revise">Revise</option>
++        </select>
++      </div>
++
++      <div>
++        <label for="comments">Comments</label>
++        <textarea id="comments" name="comments" maxlength="5000" required></textarea>
++      </div>
++
++      <button type="submit">Submit Review</button>
++    </form>
++  </main>
++
++  <script>
++    // Task: T016
++    const manuscriptStorageKey = 'cms_manuscripts';
++    const reviewStorageKey = 'cms_reviews';
++    const currentUserKey = 'cms_active_session';
++
++    // Task: T016
++    function readJson(key, fallback) {
++      const raw = globalThis.localStorage.getItem(key);
++      if (!raw) {
++        return fallback;
++      }
++
++      try {
++        return JSON.parse(raw);
++      } catch (_error) {
++        return fallback;
++      }
++    }
++
++    // Task: T016
++    function writeJson(key, value) {
++      globalThis.localStorage.setItem(key, JSON.stringify(value));
++    }
++
++    // Task: T016
++    function showMessage(text, type) {
++      const message = document.getElementById('submit-message');
++      message.textContent = text;
++      message.className = `message ${type}`;
++    }
++
++    // Task: T016
++    function getSubmissionIdFromQuery() {
++      const params = new URLSearchParams(globalThis.location.search);
++      return params.get('submissionId') || '';
++    }
++
++    // Task: T016
++    function renderDetails(manuscript) {
++      document.getElementById('submissionId').value = manuscript.submissionId;
++      document.getElementById('detail-submission-id').textContent = manuscript.submissionId;
++      document.getElementById('detail-title').textContent = manuscript.title || '-';
++      document.getElementById('detail-authors').textContent = Array.isArray(manuscript.authors)
++        ? manuscript.authors.join(', ')
++        : (manuscript.authors || '-');
++      document.getElementById('detail-abstract').textContent = manuscript.abstract || '-';
++    }
++
++    // Task: T018
++    function submitReview(event) {
++      event.preventDefault();
++
++      const form = event.currentTarget;
++      const submissionId = form.submissionId.value;
++      const recommendation = form.recommendation.value;
++      const comments = form.comments.value.trim();
++
++      if (!submissionId || !recommendation || !comments) {
++        showMessage('All fields are required', 'error');
++        return;
++      }
++
++      const session = readJson(currentUserKey, null);
++      if (!session || String(session.role || '').toUpperCase() !== 'REFEREE') {
++        showMessage('Login as a referee to submit a review.', 'error');
++        return;
++      }
++
++      const reviews = readJson(reviewStorageKey, []);
++      const alreadySubmitted = reviews.some((entry) => (
++        entry.submissionId === submissionId && entry.refereeUserId === session.userId
++      ));
++
++      if (alreadySubmitted) {
++        showMessage('A finalized review already exists for this assignment.', 'error');
++        return;
++      }
++
++      reviews.push({
++        reviewSubmissionId: `rev_${Date.now()}_${Math.random().toString(16).slice(2, 10)}`,
++        submissionId,
++        refereeUserId: session.userId,
++        comments,
++        recommendation,
++        editorDeliveryStatus: 'visible',
++        submittedAt: new Date().toISOString()
++      });
++      writeJson(reviewStorageKey, reviews);
++      showMessage('Review submitted successfully.', 'success');
++    }
++
++    // Task: T016
++    (function init() {
++      const submissionId = getSubmissionIdFromQuery();
++      const manuscripts = readJson(manuscriptStorageKey, []);
++      const manuscript = manuscripts.find((entry) => entry.submissionId === submissionId);
++
++      if (!manuscript) {
++        showMessage('Assignment was not found.', 'error');
++        document.getElementById('review-form').style.display = 'none';
++        return;
++      }
++
++      renderDetails(manuscript);
++      document.getElementById('review-form').addEventListener('submit', submitReview);
++    }());
++  </script>
++</body>
++</html>
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:22:49.219642Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: tests/unit/review-validation.test.js
++const test = require('node:test');
++const assert = require('node:assert/strict');
++
++const { validateReviewSubmission } = require('../../src/lib/validation');
++
++// Task: T012
++test('T012: validation passes for valid review payload', () => {
++  const result = validateReviewSubmission({
++    comments: 'This paper is clearly written and methodologically sound.',
++    recommendation: 'Accept'
++  });
++
++  assert.equal(result.isValid, true);
++  assert.deepEqual(result.errors, []);
++  assert.equal(result.normalized.recommendation, 'Accept');
++});
++
++// Task: T021
++test('T021: validation fails for blank required fields', () => {
++  const result = validateReviewSubmission({
++    comments: '   ',
++    recommendation: '  '
++  });
++
++  assert.equal(result.isValid, false);
++  assert.equal(result.errors[0], 'All fields are required.');
++  assert.deepEqual(result.missingFields, ['comments', 'recommendation']);
++});
++
++// Task: T021
++test('T021: validation fails for invalid recommendation and short comments', () => {
++  const result = validateReviewSubmission({
++    comments: 'short',
++    recommendation: 'Maybe'
++  });
++
++  assert.equal(result.isValid, false);
++  assert.ok(result.errors.some((message) => message.includes('Comments must be between')));
++  assert.ok(result.errors.some((message) => message.includes('Recommendation must be one of')));
++});
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:11.406485Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: tests/integration/submit-review-flow.test.js
++const test = require('node:test');
++const assert = require('node:assert/strict');
++
++const { Storage, STORAGE_KEYS } = require('../../src/lib/storage');
++const { UserModel } = require('../../src/models/user-model');
++const { ManuscriptModel } = require('../../src/models/manuscript-model');
++const { SubmitReviewModel } = require('../../src/models/submit-review-model');
++const { SubmitReviewService } = require('../../src/services/submit-review-service');
++const { SubmitReviewController } = require('../../src/controllers/submit-review-controller');
++
++// Task: T009
++function createStorage() {
++  const map = new Map();
++  return new Storage({
++    getItem(key) {
++      return map.has(key) ? map.get(key) : null;
++    },
++    setItem(key, value) {
++      map.set(key, String(value));
++    },
++    removeItem(key) {
++      map.delete(key);
++    }
++  });
++}
++
++// Task: T011
++test('T011: successful review submission persists and is editor-visible', () => {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  const manuscriptModel = new ManuscriptModel(storage);
++  const submitReviewModel = new SubmitReviewModel(storage);
++
++  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
++  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });
++
++  manuscriptModel.createSubmission({
++    submissionId: 'sub-1',
++    authorUserId: 'author-1',
++    title: 'Paper One',
++    authors: 'Author',
++    affiliation: 'CMS',
++    contactEmail: 'author@test.com',
++    abstract: 'Abstract',
++    keywords: 'Keywords',
++    status: 'submitted',
++    refereeId: 'ref-1',
++    assignmentStatus: 'accepted'
++  });
++
++  const controller = new SubmitReviewController({
++    userModel,
++    manuscriptModel,
++    service: new SubmitReviewService({ submitReviewModel })
++  });
++
++  const response = controller.post({
++    body: {
++      submissionId: 'sub-1',
++      comments: 'Strong contribution with clear experiments and limitations discussed.',
++      recommendation: 'Accept'
++    }
++  });
++
++  assert.equal(response.statusCode, 201);
++  assert.equal(response.body.status, 'success');
++  assert.equal(response.body.editorDeliveryStatus, 'visible');
++
++  const reviews = storage.readJson(STORAGE_KEYS.REVIEWS, []);
++  assert.equal(reviews.length, 1);
++  assert.equal(reviews[0].submissionId, 'sub-1');
++  assert.equal(reviews[0].recommendation, 'Accept');
++});
++
++// Task: T020
++test('T020: validation blocks blank comment submission', () => {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  const manuscriptModel = new ManuscriptModel(storage);
++  const submitReviewModel = new SubmitReviewModel(storage);
++
++  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
++  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });
++
++  manuscriptModel.createSubmission({
++    submissionId: 'sub-2',
++    authorUserId: 'author-2',
++    title: 'Paper Two',
++    authors: 'Author',
++    affiliation: 'CMS',
++    contactEmail: 'author2@test.com',
++    abstract: 'Abstract',
++    keywords: 'Keywords',
++    status: 'submitted',
++    refereeId: 'ref-1',
++    assignmentStatus: 'accepted'
++  });
++
++  const controller = new SubmitReviewController({
++    userModel,
++    manuscriptModel,
++    service: new SubmitReviewService({ submitReviewModel })
++  });
++
++  const response = controller.post({
++    body: {
++      submissionId: 'sub-2',
++      comments: '   ',
++      recommendation: 'Revise'
++    }
++  });
++
++  assert.equal(response.statusCode, 422);
++  assert.equal(response.body.error, 'validation_error');
++  assert.equal(response.body.message, 'All fields are required.');
++  assert.deepEqual(storage.readJson(STORAGE_KEYS.REVIEWS, []), []);
++});
++
++// Task: T028
++test('T028: duplicate review submissions are rejected', () => {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  const manuscriptModel = new ManuscriptModel(storage);
++  const submitReviewModel = new SubmitReviewModel(storage);
++
++  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
++  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });
++
++  manuscriptModel.createSubmission({
++    submissionId: 'sub-3',
++    authorUserId: 'author-3',
++    title: 'Paper Three',
++    authors: 'Author',
++    affiliation: 'CMS',
++    contactEmail: 'author3@test.com',
++    abstract: 'Abstract',
++    keywords: 'Keywords',
++    status: 'submitted',
++    refereeId: 'ref-1',
++    assignmentStatus: 'accepted'
++  });
++
++  const controller = new SubmitReviewController({
++    userModel,
++    manuscriptModel,
++    service: new SubmitReviewService({ submitReviewModel })
++  });
++
++  const firstResponse = controller.post({
++    body: {
++      submissionId: 'sub-3',
++      comments: 'Good work overall with minor revisions requested for clarity.',
++      recommendation: 'Revise'
++    }
++  });
++
++  const secondResponse = controller.post({
++    body: {
++      submissionId: 'sub-3',
++      comments: 'Second submission should fail due to duplicate policy.',
++      recommendation: 'Reject'
++    }
++  });
++
++  assert.equal(firstResponse.statusCode, 201);
++  assert.equal(secondResponse.statusCode, 409);
++  assert.equal(secondResponse.body.error, 'duplicate_submission');
++});
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:27.032444Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: tests/acceptance/uc-08-submit-review.test.js
++const test = require('node:test');
++const assert = require('node:assert/strict');
++
++const { Storage } = require('../../src/lib/storage');
++const { UserModel } = require('../../src/models/user-model');
++const { ManuscriptModel } = require('../../src/models/manuscript-model');
++const { SubmitReviewModel } = require('../../src/models/submit-review-model');
++const { SubmitReviewService } = require('../../src/services/submit-review-service');
++const { SubmitReviewController } = require('../../src/controllers/submit-review-controller');
++
++// Task: T009
++function createStorage() {
++  const map = new Map();
++  return new Storage({
++    getItem(key) {
++      return map.has(key) ? map.get(key) : null;
++    },
++    setItem(key, value) {
++      map.set(key, String(value));
++    },
++    removeItem(key) {
++      map.delete(key);
++    }
++  });
++}
++
++// Task: T010
++function setupSubmitReviewController() {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  const manuscriptModel = new ManuscriptModel(storage);
++  const submitReviewModel = new SubmitReviewModel(storage);
++
++  userModel.createUser({ userId: 'editor-1', username: 'editor@test.com', passwordHash: 'pw', role: 'EDITOR', status: 'active' });
++  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
++  userModel.createUser({ userId: 'ref-2', username: 'ref2@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
++  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });
++
++  manuscriptModel.createSubmission({
++    submissionId: 'sub-1',
++    authorUserId: 'author-1',
++    title: 'Accepted Assignment',
++    authors: 'Author One',
++    affiliation: 'CMS',
++    contactEmail: 'author1@test.com',
++    abstract: 'Abstract',
++    keywords: 'Keywords',
++    status: 'submitted',
++    refereeId: 'ref-1',
++    assignmentStatus: 'accepted'
++  });
++
++  manuscriptModel.createSubmission({
++    submissionId: 'sub-2',
++    authorUserId: 'author-2',
++    title: 'Not Accepted Assignment',
++    authors: 'Author Two',
++    affiliation: 'CMS',
++    contactEmail: 'author2@test.com',
++    abstract: 'Abstract',
++    keywords: 'Keywords',
++    status: 'submitted',
++    refereeId: 'ref-2',
++    assignmentStatus: 'assigned'
++  });
++
++  const service = new SubmitReviewService({ submitReviewModel });
++  const controller = new SubmitReviewController({ service, userModel, manuscriptModel });
++
++  return { controller };
++}
++
++// Task: T010
++test('TC-20: referee submits completed review for accepted assignment', () => {
++  const { controller } = setupSubmitReviewController();
++  const response = controller.post({
++    body: {
++      submissionId: 'sub-1',
++      comments: 'Excellent contribution with strong empirical evidence and clear writing.',
++      recommendation: 'Accept'
++    }
++  });
++
++  assert.equal(response.statusCode, 201);
++  assert.equal(response.body.status, 'success');
++  assert.equal(response.body.recommendation, 'Accept');
++  assert.equal(response.body.editorDeliveryStatus, 'visible');
++});
++
++// Task: T019
++test('TC-21: submission with blank comments is blocked', () => {
++  const { controller } = setupSubmitReviewController();
++  const response = controller.post({
++    body: {
++      submissionId: 'sub-1',
++      comments: '   ',
++      recommendation: 'Revise'
++    }
++  });
++
++  assert.equal(response.statusCode, 422);
++  assert.equal(response.body.error, 'validation_error');
++  assert.equal(response.body.message, 'All fields are required.');
++});
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:31.341398Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm test","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:33.744438Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm run lint","yield_time_ms":120000} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:39.545683Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"git status --short"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:39.595439Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/controllers/submit-review-controller.js | sed -n '1,240p'"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:39.615794Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/lib/validation.js | sed -n '1,220p'"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:39.616100Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/models/submit-review-model.js | sed -n '1,220p'"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:43.412851Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/services/submit-review-service.js | sed -n '1,220p'"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:43.471434Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/lib/storage.js | sed -n '1,80p'"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:43.471719Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba tests/acceptance/uc-08-submit-review.test.js | sed -n '1,220p'"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:43.471980Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"nl -ba src/views/submit-review.html | sed -n '1,280p'"} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:23:59.023241Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: tests/integration/submit-review-flow.test.js
+@@
+ // Task: T020
+ test('T020: validation blocks blank comment submission', () => {
+@@
+   assert.equal(response.body.message, 'All fields are required.');
+   assert.deepEqual(storage.readJson(STORAGE_KEYS.REVIEWS, []), []);
+ });
+ 
++// Task: T011
++test('T011: controller enforces accepted assignment ownership before submission', () => {
++  const storage = createStorage();
++  const userModel = new UserModel(storage);
++  const manuscriptModel = new ManuscriptModel(storage);
++  const submitReviewModel = new SubmitReviewModel(storage);
++
++  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
++  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });
++
++  manuscriptModel.createSubmission({
++    submissionId: 'sub-owned-not-accepted',
++    authorUserId: 'author-1',
++    title: 'Owned but not accepted',
++    authors: 'Author',
++    affiliation: 'CMS',
++    contactEmail: 'a@test.com',
++    abstract: 'Abstract',
++    keywords: 'Keywords',
++    status: 'submitted',
++    refereeId: 'ref-1',
++    assignmentStatus: 'assigned'
++  });
++
++  manuscriptModel.createSubmission({
++    submissionId: 'sub-not-owned',
++    authorUserId: 'author-2',
++    title: 'Not owned',
++    authors: 'Author',
++    affiliation: 'CMS',
++    contactEmail: 'b@test.com',
++    abstract: 'Abstract',
++    keywords: 'Keywords',
++    status: 'submitted',
++    refereeId: 'ref-2',
++    assignmentStatus: 'accepted'
++  });
++
++  const controller = new SubmitReviewController({
++    userModel,
++    manuscriptModel,
++    service: new SubmitReviewService({ submitReviewModel })
++  });
++
++  const notAcceptedResponse = controller.post({
++    body: {
++      submissionId: 'sub-owned-not-accepted',
++      comments: 'Strong technical work but requires additional baseline comparisons.',
++      recommendation: 'Revise'
++    }
++  });
++
++  const notOwnedResponse = controller.post({
++    body: {
++      submissionId: 'sub-not-owned',
++      comments: 'This should never be accepted because ownership does not match.',
++      recommendation: 'Reject'
++    }
++  });
++
++  assert.equal(notAcceptedResponse.statusCode, 409);
++  assert.equal(notAcceptedResponse.body.error, 'assignment_not_accepted');
++  assert.equal(notOwnedResponse.statusCode, 403);
++  assert.equal(notOwnedResponse.body.error, 'assignment_not_owned');
++});
++
+ // Task: T028
+ test('T028: duplicate review submissions are rejected', () => {
+*** End Patch
+ thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:24:31.725733Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm test","yield_time_ms":120000} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:24:39.165909Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm run lint","yield_time_ms":120000} thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d
+2026-02-27T12:25:28.251546Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::codex::handlers: Shutting down Codex instance
+2026-02-27T12:25:28.252060Z  INFO session_loop{thread_id=019c9f0b-08a5-7700-a201-9eaace42cc3d}: codex_core::codex: close time.busy=756ms time.idle=301s
+2026-02-27T12:25:28.255535Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]

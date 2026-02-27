@@ -1,6 +1,12 @@
 const MAX_MANUSCRIPT_SIZE_BYTES = 7 * 1024 * 1024;
 const TITLE_MIN_LENGTH = 3;
 const TITLE_MAX_LENGTH = 200;
+// Task: T022
+const REVIEW_COMMENT_MIN_LENGTH = 10;
+// Task: T022
+const REVIEW_COMMENT_MAX_LENGTH = 5000;
+// Task: T022
+const REVIEW_RECOMMENDATION_TYPES = Object.freeze(['Accept', 'Reject', 'Revise']);
 
 const ALLOWED_FILE_TYPES = {
   '.pdf': ['application/pdf'],
@@ -93,6 +99,54 @@ function validateFileSize(file) {
   }
 
   return { isValid: true };
+}
+
+// Task: T022
+function validateReviewSubmission(input = {}) {
+  const errors = [];
+  const missingFields = [];
+  const normalizedComments = typeof input.comments === 'string' ? input.comments.trim() : '';
+  const normalizedRecommendation = typeof input.recommendation === 'string'
+    ? input.recommendation.trim()
+    : '';
+
+  if (!normalizedComments) {
+    missingFields.push('comments');
+  }
+
+  if (!normalizedRecommendation) {
+    missingFields.push('recommendation');
+  }
+
+  if (
+    normalizedComments
+    && (
+      normalizedComments.length < REVIEW_COMMENT_MIN_LENGTH
+      || normalizedComments.length > REVIEW_COMMENT_MAX_LENGTH
+    )
+  ) {
+    errors.push(
+      `Comments must be between ${REVIEW_COMMENT_MIN_LENGTH} and ${REVIEW_COMMENT_MAX_LENGTH} characters.`
+    );
+  }
+
+  if (normalizedRecommendation && !REVIEW_RECOMMENDATION_TYPES.includes(normalizedRecommendation)) {
+    errors.push(`Recommendation must be one of: ${REVIEW_RECOMMENDATION_TYPES.join(', ')}.`);
+  }
+
+  if (missingFields.length > 0) {
+    errors.unshift('All fields are required.');
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+    missingFields,
+    normalized: {
+      comments: normalizedComments,
+      recommendation: normalizedRecommendation
+    }
+  };
 }
 
 // Task: T004
@@ -288,6 +342,9 @@ module.exports = {
   MAX_MANUSCRIPT_SIZE_BYTES,
   TITLE_MIN_LENGTH,
   TITLE_MAX_LENGTH,
+  REVIEW_COMMENT_MIN_LENGTH,
+  REVIEW_COMMENT_MAX_LENGTH,
+  REVIEW_RECOMMENDATION_TYPES,
   extractExtension,
   isBlank,
   isValidEmail,
@@ -296,6 +353,7 @@ module.exports = {
   validateManuscriptFileType,
   validateManuscriptSubmission,
   validateDraftSubmission,
+  validateReviewSubmission,
   validateSubmissionFields,
   validateTitleLength
 };
