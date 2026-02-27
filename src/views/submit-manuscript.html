@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit Manuscript</title>
+  <link rel="stylesheet" href="./submit-manuscript.css">
+</head>
+<body>
+  <main class="submission-shell">
+    <h1>New Submission</h1>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+
+    <form id="submission-form" novalidate>
+      <label for="title">Title</label>
+      <input id="title" name="title" required maxlength="200">
+
+      <label for="authors">Authors</label>
+      <input id="authors" name="authors" required placeholder="Comma-separated names">
+
+      <label for="affiliation">Affiliation</label>
+      <input id="affiliation" name="affiliation" required>
+
+      <label for="contactEmail">Contact Email</label>
+      <input id="contactEmail" name="contactEmail" type="email" required>
+
+      <label for="abstract">Abstract</label>
+      <textarea id="abstract" name="abstract" required></textarea>
+
+      <label for="keywords">Keywords</label>
+      <input id="keywords" name="keywords" required placeholder="Comma-separated keywords">
+
+      <label for="manuscriptFile">Manuscript File</label>
+      <input id="manuscriptFile" name="manuscriptFile" type="file" required accept=".pdf,.doc,.docx,.tex,.latex">
+
+      <div class="actions">
+        <button id="save-draft" type="button">Save Draft</button>
+        <button id="submit-manuscript" type="submit">Submit</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Task: T016
+    (function () {
+      const form = document.getElementById('submission-form');
+      const feedback = document.getElementById('feedback');
+      const saveDraftButton = document.getElementById('save-draft');
+
+      // Task: T014
+      const session = localStorage.getItem('cms_active_session');
+      if (!session) {
+        window.location.href = '/login';
+        return;
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        feedback.textContent = '';
+        feedback.className = 'feedback';
+
+        const data = new FormData(form);
+
+        try {
+          const response = await fetch('/api/manuscripts', {
+            method: 'POST',
+            body: data
+          });
+
+          const payload = await response.json();
+
+          if (!response.ok) {
+          feedback.textContent = payload.message || 'Submission failed.';
+          feedback.classList.add('is-error');
+          return;
+        }
+
+          feedback.textContent = payload.message;
+          feedback.classList.add('is-success');
+          window.location.assign(payload.redirectTo || '/home');
+        } catch (_error) {
+          feedback.textContent = 'Submission failed. Please try again.';
+          feedback.classList.add('is-error');
+        }
+      });
+
+      // Task: T018
+      saveDraftButton.addEventListener('click', async function () {
+        feedback.textContent = '';
+        feedback.className = 'feedback';
+
+        const formData = new FormData(form);
+        const file = formData.get('manuscriptFile');
+        const body = {
+          title: String(formData.get('title') || ''),
+          authors: String(formData.get('authors') || ''),
+          affiliation: String(formData.get('affiliation') || ''),
+          contactEmail: String(formData.get('contactEmail') || ''),
+          abstract: String(formData.get('abstract') || ''),
+          keywords: String(formData.get('keywords') || '')
+        };
+
+        if (file && file.name) {
+          body.file = {
+            name: file.name,
+            type: file.type,
+            size: file.size
+          };
+        }
+
+        try {
+          const response = await fetch('/api/manuscripts/draft', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+
+          const payload = await response.json();
+          if (!response.ok) {
+            feedback.textContent = payload.message || 'Draft save failed.';
+            feedback.classList.add('is-error');
+            return;
+          }
+
+          feedback.textContent = payload.message || 'Draft saved.';
+          feedback.classList.add('is-success');
+        } catch (_error) {
+          feedback.textContent = 'Draft save failed. Please try again.';
+          feedback.classList.add('is-error');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

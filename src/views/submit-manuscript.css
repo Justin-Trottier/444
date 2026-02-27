@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f7f9fc 0%, #edf3f7 100%);
+  color: #12263a;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.submission-shell {
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(18, 38, 58, 0.12);
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  padding: 0.7rem;
+  border: 1px solid #b6c2cf;
+  border-radius: 8px;
+}
+
+textarea {
+  min-height: 140px;
+}
+
+button {
+  background: #0f6da6;
+  color: #ffffff;
+  border: 0;
+  cursor: pointer;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#save-draft {
+  background: #c8d5e2;
+  color: #173a57;
+}
+
+.feedback {
+  min-height: 1.25rem;
+}
+
+.feedback.is-error {
+  color: #9a1a1a;
+}
+
+.feedback.is-success {
+  color: #0f6f2b;
+}

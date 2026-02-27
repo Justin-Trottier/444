@@ -1,0 +1,10 @@
+{
+  "name": "cms-uc04",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/**/*.test.js",
+    "lint": "node scripts/lint.js"
+  }
+}
