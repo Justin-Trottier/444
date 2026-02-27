@@ -1,0 +1,131 @@
+openapi: 3.0.3
+info:
+  title: UC-12 Pay for Attendance API
+  version: 1.0.0
+paths:
+  /registrations/pay:
+    post:
+      summary: Submit payment for conference registration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+      responses:
+        '200':
+          description: Payment succeeded and ticket issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentSuccess'
+        '402':
+          description: Payment declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentDeclined'
+        '409':
+          description: Already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlreadyRegistered'
+  /registrations/resend-ticket:
+    post:
+      summary: Resend ticket email for a paid registration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendRequest'
+      responses:
+        '200':
+          description: Ticket resend accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResendSuccess'
+        '404':
+          description: Registration not found or not paid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+components:
+  schemas:
+    PaymentRequest:
+      type: object
+      required:
+        - user_id
+        - card_number
+        - card_expiry
+        - card_cvv
+        - amount
+        - currency
+      properties:
+        user_id:
+          type: string
+        card_number:
+          type: string
+        card_expiry:
+          type: string
+        card_cvv:
+          type: string
+        amount:
+          type: number
+          format: float
+        currency:
+          type: string
+          enum: [USD]
+    PaymentSuccess:
+      type: object
+      required:
+        - registration_id
+        - gateway_transaction_id
+        - ticket_status
+      properties:
+        registration_id:
+          type: string
+        gateway_transaction_id:
+          type: string
+        ticket_status:
+          type: string
+          enum: [sent]
+    PaymentDeclined:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+    AlreadyRegistered:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+    ResendRequest:
+      type: object
+      required:
+        - user_id
+      properties:
+        user_id:
+          type: string
+    ResendSuccess:
+      type: object
+      required:
+        - ticket_status
+      properties:
+        ticket_status:
+          type: string
+          enum: [sent]
+    NotFound:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
