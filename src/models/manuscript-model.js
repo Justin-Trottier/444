@@ -9,6 +9,20 @@ function getAssignmentStatus(entry) {
   return entry.refereeId ? 'assigned' : null;
 }
 
+// Task: T013
+function normalizeFinalDecision(decision) {
+  const normalized = String(decision || '').trim().toLowerCase();
+  if (normalized === 'accept' || normalized === 'accepted') {
+    return 'accepted';
+  }
+
+  if (normalized === 'reject' || normalized === 'rejected') {
+    return 'rejected';
+  }
+
+  return null;
+}
+
 class ManuscriptModel {
   // Task: T005
   constructor(storage = getStorage()) {
@@ -198,6 +212,56 @@ class ManuscriptModel {
       assignmentRespondedAt: nowIso,
       acceptedAt: normalizedDecision === 'accepted' ? nowIso : entry.acceptedAt || null,
       declinedAt: normalizedDecision === 'declined' ? nowIso : entry.declinedAt || null
+    };
+    submissions[entryIndex] = updatedEntry;
+    this.saveAll(submissions);
+
+    return {
+      ok: true,
+      manuscript: updatedEntry
+    };
+  }
+
+  // Task: T013
+  transitionToFinalDecision({ submissionId, editorUserId, decision }) {
+    const normalizedDecision = normalizeFinalDecision(decision);
+    if (!normalizedDecision) {
+      return {
+        ok: false,
+        error: 'invalid_decision'
+      };
+    }
+
+    const submissions = this.getAll();
+    const entryIndex = submissions.findIndex((entry) => entry.submissionId === submissionId);
+    if (entryIndex === -1) {
+      return {
+        ok: false,
+        error: 'manuscript_not_found'
+      };
+    }
+
+    const entry = submissions[entryIndex];
+    if (entry.status === 'accepted' || entry.status === 'rejected') {
+      return {
+        ok: false,
+        error: 'decision_already_finalized'
+      };
+    }
+
+    if (entry.status !== 'submitted') {
+      return {
+        ok: false,
+        error: 'manuscript_not_decidable'
+      };
+    }
+
+    const nowIso = new Date().toISOString();
+    const updatedEntry = {
+      ...entry,
+      status: normalizedDecision,
+      decisionByEditorId: editorUserId,
+      decidedAt: nowIso
     };
     submissions[entryIndex] = updatedEntry;
     this.saveAll(submissions);

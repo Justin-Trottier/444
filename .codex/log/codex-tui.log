@@ -1735,3 +1735,737 @@
 2026-02-27T10:48:09.092867Z  INFO session_loop{thread_id=019c9eb3-b160-74e3-8e5e-075b7b9b7222}: codex_core::codex::handlers: Shutting down Codex instance
 2026-02-27T10:48:09.093391Z  INFO session_loop{thread_id=019c9eb3-b160-74e3-8e5e-075b7b9b7222}: codex_core::codex: close time.busy=275ms time.idle=186s
 2026-02-27T10:48:09.097175Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]
+2026-02-27T12:30:48.398041Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:30:48.398073Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:30:48.398511Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:47:47.872832837 UTC
+2026-02-27T12:30:48.398542Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:47:47.872832837 UTC
+2026-02-27T12:30:48.398593Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:30:48.398753Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:30:48.398774Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:30:48.399120Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:47:47.872832837 UTC
+2026-02-27T12:30:48.399145Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:47:47.872832837 UTC
+2026-02-27T12:30:48.399201Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:30:48.402502Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T12:30:48.402518Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T12:30:48.403088Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:47:47.872832837 UTC
+2026-02-27T12:30:48.403106Z  INFO codex_core::models_manager::cache: models cache: cache is stale cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300 fetched_at=2026-02-27 10:47:47.872832837 UTC
+2026-02-27T12:30:48.403175Z  INFO codex_core::models_manager::manager: models cache: no usable cache entry
+2026-02-27T12:30:48.403191Z  INFO codex_core::models_manager::manager: models cache: cache miss, fetching remote models
+2026-02-27T12:30:49.379033Z  INFO session_init: codex_core::codex: new
+2026-02-27T12:30:49.380545Z  INFO session_init:shell_snapshot{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::shell_snapshot: new
+2026-02-27T12:30:49.381915Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::codex: new
+2026-02-27T12:30:49.393841Z  INFO session_init:shell_snapshot{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::shell_snapshot: Shell snapshot successfully created: /home/just7/444/444/.codex/shell_snapshots/019c9f14-8a23-7cb1-9bbf-f7fa64367b9b.tmp-1772195449380593389
+2026-02-27T12:30:49.395483Z  WARN session_init:shell_snapshot{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::shell_snapshot: Failed to delete shell snapshot at "/home/just7/444/444/.codex/shell_snapshots/019c9f14-8a23-7cb1-9bbf-f7fa64367b9b.tmp-1772195449380593389": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-02-27T12:30:49.395582Z  INFO session_init:shell_snapshot{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::shell_snapshot: close time.busy=1.85ms time.idle=13.2ms
+2026-02-27T12:30:49.395598Z  INFO session_init: codex_core::codex: close time.busy=2.39ms time.idle=14.2ms
+2026-02-27T12:30:53.522044Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:53.576335Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg --files"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:53.576548Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat specs/009-make-decision/tasks.md"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:58.895568Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/controllers/submit-review-controller.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:58.945971Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/controllers/assign-referee-controller.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:58.946096Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' src/controllers/manuscript-controller.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:58.949298Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,300p' src/models/manuscript-model.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:58.949381Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/models/submit-review-model.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:58.949449Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/services/manuscript-service.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:30:58.949823Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/services/submit-review-service.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:03.516627Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/models/user-model.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:03.519376Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' src/lib/storage.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:03.572744Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/009-make-decision/spec.md"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:03.572937Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/009-make-decision/data-model.md"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:03.578534Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' UC-09-AT.md"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:03.578779Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' tests/acceptance/uc-08-submit-review.test.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:08.500797Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg -n \"make-decision|decision\" src tests | head -n 200"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:08.541239Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la src/controllers src/models src/services src/views tests/acceptance tests/integration tests/unit"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:13.198879Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' tests/integration/submit-review-flow.test.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:13.249631Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' tests/acceptance/uc-06-assign-referee.test.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:13.249850Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' src/services/review-assignment-service.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:13.249969Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,300p' src/controllers/review-assignment-controller.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:13.250166Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat package.json"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:20.403138Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,340p' src/views/submit-review.html"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:20.415744Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,300p' scripts/lint.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:20.448918Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' tests/unit/review-validation.test.js"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:35.492732Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/lib/decision-eligibility.js
++// Task: T004
++const REQUIRED_REVIEW_COUNT = 3;
++
++// Task: T004
++function getCompletedReviewCount(reviews = []) {
++  return reviews.length;
++}
++
++// Task: T004
++function getDecisionReadiness(reviews = []) {
++  const completedReviewCount = getCompletedReviewCount(reviews);
++  return {
++    requiredReviewCount: REQUIRED_REVIEW_COUNT,
++    completedReviewCount,
++    isDecisionReady: completedReviewCount >= REQUIRED_REVIEW_COUNT
++  };
++}
++
++module.exports = {
++  REQUIRED_REVIEW_COUNT,
++  getCompletedReviewCount,
++  getDecisionReadiness
++};
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:40.412173Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/models/submit-review-model.js
+@@
+   // Task: T026
+   findBySubmissionAndReferee(submissionId, refereeUserId) {
+@@
+     )) || null;
+   }
++
++  // Task: T013
++  listBySubmissionId(submissionId) {
++    return this.getAll().filter((review) => review.submissionId === submissionId);
++  }
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:49.257000Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/models/manuscript-model.js
+@@
+ function getAssignmentStatus(entry) {
+@@
+   return entry.refereeId ? 'assigned' : null;
+ }
++
++// Task: T013
++function normalizeFinalDecision(decision) {
++  const normalized = String(decision || '').trim().toLowerCase();
++  if (normalized === 'accept' || normalized === 'accepted') {
++    return 'accepted';
++  }
++
++  if (normalized === 'reject' || normalized === 'rejected') {
++    return 'rejected';
++  }
++
++  return null;
++}
+@@
+   respondToAssignment({ submissionId, refereeUserId, decision }) {
+@@
+     return {
+       ok: true,
+       manuscript: updatedEntry
+     };
+   }
++
++  // Task: T013
++  transitionToFinalDecision({ submissionId, editorUserId, decision }) {
++    const normalizedDecision = normalizeFinalDecision(decision);
++    if (!normalizedDecision) {
++      return {
++        ok: false,
++        error: 'invalid_decision'
++      };
++    }
++
++    const submissions = this.getAll();
++    const entryIndex = submissions.findIndex((entry) => entry.submissionId === submissionId);
++    if (entryIndex === -1) {
++      return {
++        ok: false,
++        error: 'manuscript_not_found'
++      };
++    }
++
++    const entry = submissions[entryIndex];
++    if (entry.status === 'accepted' || entry.status === 'rejected') {
++      return {
++        ok: false,
++        error: 'decision_already_finalized'
++      };
++    }
++
++    if (entry.status !== 'submitted') {
++      return {
++        ok: false,
++        error: 'manuscript_not_decidable'
++      };
++    }
++
++    const nowIso = new Date().toISOString();
++    const updatedEntry = {
++      ...entry,
++      status: normalizedDecision,
++      decisionByEditorId: editorUserId,
++      decidedAt: nowIso
++    };
++    submissions[entryIndex] = updatedEntry;
++    this.saveAll(submissions);
++
++    return {
++      ok: true,
++      manuscript: updatedEntry
++    };
++  }
+ }
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:31:55.242440Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/models/make-decision-model.js
++const { ManuscriptModel } = require('./manuscript-model');
++const { SubmitReviewModel } = require('./submit-review-model');
++
++class MakeDecisionModel {
++  // Task: T005
++  constructor({ manuscriptModel, submitReviewModel } = {}) {
++    this.manuscriptModel = manuscriptModel || new ManuscriptModel();
++    this.submitReviewModel = submitReviewModel || new SubmitReviewModel();
++  }
++
++  // Task: T013
++  findManuscriptWithReviews(submissionId) {
++    const manuscript = this.manuscriptModel.findBySubmissionId(submissionId);
++    if (!manuscript) {
++      return null;
++    }
++
++    const reviews = this.submitReviewModel.listBySubmissionId(submissionId);
++    return {
++      manuscript,
++      reviews
++    };
++  }
++
++  // Task: T013
++  saveDecision({ submissionId, editorUserId, decision }) {
++    return this.manuscriptModel.transitionToFinalDecision({
++      submissionId,
++      editorUserId,
++      decision
++    });
++  }
++}
++
++module.exports = {
++  MakeDecisionModel
++};
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:32:08.485924Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/services/make-decision-service.js
++const { getDecisionReadiness } = require('../lib/decision-eligibility');
++const { MakeDecisionModel } = require('../models/make-decision-model');
++
++class MakeDecisionService {
++  // Task: T006
++  constructor({ makeDecisionModel } = {}) {
++    this.makeDecisionModel = makeDecisionModel || new MakeDecisionModel();
++  }
++
++  // Task: T014
++  getDecisionContext({ submissionId }) {
++    const record = this.makeDecisionModel.findManuscriptWithReviews(submissionId);
++    if (!record) {
++      return {
++        ok: false,
++        statusCode: 404,
++        body: {
++          error: 'manuscript_not_found',
++          message: 'Manuscript was not found.'
++        }
++      };
++    }
++
++    const readiness = getDecisionReadiness(record.reviews);
++    return {
++      ok: true,
++      statusCode: 200,
++      body: {
++        manuscript: record.manuscript,
++        reviews: record.reviews,
++        reviewCompletion: readiness
++      }
++    };
++  }
++
++  // Task: T014
++  submitDecision({ submissionId, editorUserId, decision }) {
++    const record = this.makeDecisionModel.findManuscriptWithReviews(submissionId);
++    if (!record) {
++      return {
++        ok: false,
++        statusCode: 404,
++        body: {
++          error: 'manuscript_not_found',
++          message: 'Manuscript was not found.'
++        }
++      };
++    }
++
++    const readiness = getDecisionReadiness(record.reviews);
++    if (!readiness.isDecisionReady) {
++      return {
++        ok: false,
++        statusCode: 409,
++        body: {
++          error: 'reviews_incomplete',
++          message: `All ${readiness.requiredReviewCount} reviews are required before a final decision.`,
++          reviewCompletion: readiness
++        }
++      };
++    }
++
++    const updated = this.makeDecisionModel.saveDecision({
++      submissionId,
++      editorUserId,
++      decision
++    });
++
++    if (!updated.ok) {
++      if (updated.error === 'invalid_decision') {
++        return {
++          ok: false,
++          statusCode: 422,
++          body: {
++            error: 'invalid_decision',
++            message: 'Decision must be accept or reject.'
++          }
++        };
++      }
++
++      if (updated.error === 'decision_already_finalized') {
++        return {
++          ok: false,
++          statusCode: 409,
++          body: {
++            error: 'decision_already_finalized',
++            message: 'Final decision is already recorded for this manuscript.'
++          }
++        };
++      }
++
++      return {
++        ok: false,
++        statusCode: 409,
++        body: {
++          error: updated.error,
++          message: 'Manuscript is not in a decidable state.'
++        }
++      };
++    }
++
++    return {
++      ok: true,
++      statusCode: 200,
++      body: {
++        status: 'success',
++        message: `Final decision recorded as ${updated.manuscript.status}.`,
++        submissionId: updated.manuscript.submissionId,
++        finalStatus: updated.manuscript.status,
++        decidedAt: updated.manuscript.decidedAt,
++        decisionByEditorId: updated.manuscript.decisionByEditorId
++      }
++    };
++  }
++}
++
++module.exports = {
++  MakeDecisionService
++};
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:32:19.189600Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/controllers/make-decision-controller.js
++const { UserModel, USER_ROLES } = require('../models/user-model');
++const { MakeDecisionService } = require('../services/make-decision-service');
++
++class MakeDecisionController {
++  // Task: T007
++  constructor({ service, userModel } = {}) {
++    this.service = service || new MakeDecisionService();
++    this.userModel = userModel || new UserModel();
++  }
++
++  // Task: T015
++  get(request = {}) {
++    const auth = this.ensureEditorSession();
++    if (auth) {
++      return auth;
++    }
++
++    const submissionId = request.params?.submissionId || request.query?.submissionId || request.body?.submissionId;
++    const result = this.service.getDecisionContext({ submissionId });
++    return {
++      statusCode: result.statusCode,
++      body: result.body
++    };
++  }
++
++  // Task: T015
++  post(request = {}) {
++    const session = this.ensureEditorSession();
++    if (session && session.statusCode) {
++      return session;
++    }
++
++    const body = request.body || {};
++    const result = this.service.submitDecision({
++      submissionId: body.submissionId,
++      decision: body.decision,
++      editorUserId: session.userId
++    });
++
++    return {
++      statusCode: result.statusCode,
++      body: result.body
++    };
++  }
++
++  // Task: T023
++  ensureEditorSession() {
++    const session = this.userModel.getCurrentSession();
++    if (!session) {
++      return {
++        statusCode: 401,
++        body: {
++          error: 'unauthorized',
++          message: 'Login is required.'
++        }
++      };
++    }
++
++    if (String(session.role || '').toUpperCase() !== USER_ROLES.EDITOR) {
++      return {
++        statusCode: 403,
++        body: {
++          error: 'forbidden',
++          message: 'Only editors can make final decisions.'
++        }
++      };
++    }
++
++    return session;
++  }
++}
++
++module.exports = {
++  MakeDecisionController
++};
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:32:53.492288Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: src/controllers/make-decision-controller.js
+@@
+   get(request = {}) {
+-    const auth = this.ensureEditorSession();
+-    if (auth) {
+-      return auth;
++    const session = this.ensureEditorSession();
++    if (session && session.statusCode) {
++      return session;
+     }
+ 
+     const submissionId = request.params?.submissionId || request.query?.submissionId || request.body?.submissionId;
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:33:30.781790Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: src/views/make-decision.html
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Make Final Decision</title>
++  <style>
++    /* Task: T008 */
++    body {
++      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
++      margin: 0;
++      padding: 24px;
++      background: linear-gradient(180deg, #f6fbff 0%, #ffffff 100%);
++      color: #0f172a;
++    }
++
++    /* Task: T008 */
++    .card {
++      max-width: 900px;
++      margin: 0 auto;
++      background: #ffffff;
++      border: 1px solid #d0d5dd;
++      border-radius: 12px;
++      padding: 24px;
++      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
++    }
++
++    /* Task: T008 */
++    .message {
++      margin: 16px 0;
++      padding: 12px;
++      border-radius: 8px;
++      display: none;
++    }
++
++    /* Task: T008 */
++    .message.visible {
++      display: block;
++    }
++
++    /* Task: T008 */
++    .message.error {
++      background: #fef3f2;
++      border: 1px solid #fecdca;
++      color: #b42318;
++    }
++
++    /* Task: T008 */
++    .message.success {
++      background: #ecfdf3;
++      border: 1px solid #abefc6;
++      color: #067647;
++    }
++
++    /* Task: T008 */
++    .meta {
++      display: grid;
++      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
++      gap: 12px;
++    }
++
++    /* Task: T008 */
++    .review-list {
++      margin-top: 16px;
++      display: grid;
++      gap: 10px;
++    }
++
++    /* Task: T008 */
++    .review {
++      border: 1px solid #d0d5dd;
++      border-radius: 8px;
++      padding: 12px;
++      background: #f8fafc;
++    }
++
++    /* Task: T008 */
++    .actions {
++      margin-top: 18px;
++      display: flex;
++      gap: 10px;
++      flex-wrap: wrap;
++    }
++
++    /* Task: T008 */
++    button {
++      border: none;
++      border-radius: 8px;
++      font-size: 15px;
++      font-weight: 700;
++      padding: 11px 16px;
++      cursor: pointer;
++    }
++
++    /* Task: T008 */
++    .accept-btn {
++      background: #067647;
++      color: #ffffff;
++    }
++
++    /* Task: T008 */
++    .reject-btn {
++      background: #b42318;
++      color: #ffffff;
++    }
++  </style>
++</head>
++<body>
++  <main class="card">
++    <h1>Final Editorial Decision</h1>
++    <p id="status-message" class="message" role="alert"></p>
++
++    <section>
++      <h2>Manuscript</h2>
++      <div class="meta">
++        <p><strong>Submission ID:</strong> <span id="submission-id">-</span></p>
++        <p><strong>Title:</strong> <span id="title">-</span></p>
++        <p><strong>Authors:</strong> <span id="authors">-</span></p>
++        <p><strong>Status:</strong> <span id="manuscript-status">-</span></p>
++      </div>
++      <p><strong>Abstract:</strong> <span id="abstract">-</span></p>
++    </section>
++
++    <section>
++      <h2>Referee Reviews</h2>
++      <div id="review-list" class="review-list"></div>
++    </section>
++
++    <div class="actions">
++      <button id="accept-btn" class="accept-btn" type="button">Accept</button>
++      <button id="reject-btn" class="reject-btn" type="button">Reject</button>
++    </div>
++  </main>
++
++  <script>
++    // Task: T016
++    const manuscriptStorageKey = 'cms_manuscripts';
++    const reviewStorageKey = 'cms_reviews';
++    const currentUserKey = 'cms_active_session';
++
++    // Task: T016
++    function readJson(key, fallback) {
++      const raw = globalThis.localStorage.getItem(key);
++      if (!raw) {
++        return fallback;
++      }
++
++      try {
++        return JSON.parse(raw);
++      } catch (_error) {
++        return fallback;
++      }
++    }
++
++    // Task: T016
++    function writeJson(key, value) {
++      globalThis.localStorage.setItem(key, JSON.stringify(value));
++    }
++
++    // Task: T016
++    function showMessage(text, type) {
++      const node = document.getElementById('status-message');
++      node.className = `message visible ${type}`;
++      node.textContent = text;
++    }
++
++    // Task: T016
++    function getSubmissionIdFromQuery() {
++      const params = new URLSearchParams(globalThis.location.search);
++      return params.get('submissionId') || '';
++    }
++
++    // Task: T016
++    function getReviewsForSubmission(submissionId) {
++      const allReviews = readJson(reviewStorageKey, []);
++      return allReviews.filter((review) => review.submissionId === submissionId);
++    }
++
++    // Task: T024
++    function toggleDecisionButtons(disabled) {
++      document.getElementById('accept-btn').disabled = disabled;
++      document.getElementById('reject-btn').disabled = disabled;
++    }
++
++    // Task: T016
++    function renderManuscript(manuscript) {
++      document.getElementById('submission-id').textContent = manuscript.submissionId || '-';
++      document.getElementById('title').textContent = manuscript.title || '-';
++      document.getElementById('authors').textContent = manuscript.authors || '-';
++      document.getElementById('abstract').textContent = manuscript.abstract || '-';
++      document.getElementById('manuscript-status').textContent = manuscript.status || '-';
++    }
++
++    // Task: T016
++    function renderReviews(reviews) {
++      const list = document.getElementById('review-list');
++      list.innerHTML = '';
++
++      if (!reviews.length) {
++        list.textContent = 'No reviews available.';
++        return;
++      }
++
++      reviews.forEach((review) => {
++        const article = document.createElement('article');
++        article.className = 'review';
++        article.innerHTML = `
++          <p><strong>Referee:</strong> ${review.refereeUserId || '-'}</p>
++          <p><strong>Recommendation:</strong> ${review.recommendation || '-'}</p>
++          <p><strong>Comments:</strong> ${review.comments || '-'}</p>
++        `;
++        list.appendChild(article);
++      });
++    }
++
++    // Task: T018
++    function submitDecision(submissionId, decision) {
++      const session = readJson(currentUserKey, null);
++      if (!session || String(session.role || '').toUpperCase() !== 'EDITOR') {
++        showMessage('Only editors can make final decisions.', 'error');
++        return;
++      }
++
++      const manuscripts = readJson(manuscriptStorageKey, []);
++      const index = manuscripts.findIndex((entry) => entry.submissionId === submissionId);
++      if (index === -1) {
++        showMessage('Manuscript not found.', 'error');
++        return;
++      }
++
++      const manuscript = manuscripts[index];
++      if (manuscript.status === 'accepted' || manuscript.status === 'rejected') {
++        showMessage('Final decision is already recorded.', 'error');
++        toggleDecisionButtons(true);
++        return;
++      }
++
++      const reviews = getReviewsForSubmission(submissionId);
++      if (reviews.length < 3) {
++        showMessage('All 3 reviews are required before making a final decision.', 'error');
++        toggleDecisionButtons(true);
++        return;
++      }
++
++      const nextStatus = decision === 'accept' ? 'accepted' : 'rejected';
++      const nowIso = new Date().toISOString();
++      manuscripts[index] = {
++        ...manuscript,
++        status: nextStatus,
++        decisionByEditorId: session.userId,
++        decidedAt: nowIso
++      };
++      writeJson(manuscriptStorageKey, manuscripts);
++      renderManuscript(manuscripts[index]);
++      showMessage(`Final decision saved as ${nextStatus}.`, 'success');
++      toggleDecisionButtons(true);
++    }
++
++    // Task: T016
++    (function init() {
++      const submissionId = getSubmissionIdFromQuery();
++      const manuscripts = readJson(manuscriptStorageKey, []);
++      const manuscript = manuscripts.find((entry) => entry.submissionId === submissionId);
++
++      if (!manuscript) {
++        showMessage('Manuscript was not found.', 'error');
++        toggleDecisionButtons(true);
++        return;
++      }
++
++      const reviews = getReviewsForSubmission(submissionId);
++      renderManuscript(manuscript);
++      renderReviews(reviews);
++
++      const hasEnoughReviews = reviews.length >= 3;
++      if (!hasEnoughReviews) {
++        showMessage('Decision is blocked until all 3 reviews are completed.', 'error');
++      }
++      if (manuscript.status === 'accepted' || manuscript.status === 'rejected') {
++        showMessage('Final decision is already recorded for this manuscript.', 'error');
++      }
++
++      toggleDecisionButtons(!hasEnoughReviews || manuscript.status === 'accepted' || manuscript.status === 'rejected');
++
++      document.getElementById('accept-btn').addEventListener('click', () => submitDecision(submissionId, 'accept'));
++      document.getElementById('reject-btn').addEventListener('click', () => submitDecision(submissionId, 'reject'));
++    }());
++  </script>
++</body>
++</html>
+*** End Patch
+ thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:34:09.340461Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > tests/acceptance/uc-09-make-decision.test.js <<'EOF'\nconst test = require('node:test');\nconst assert = require('node:assert/strict');\n\nconst { Storage } = require('../../src/lib/storage');\nconst { UserModel } = require('../../src/models/user-model');\nconst { ManuscriptModel } = require('../../src/models/manuscript-model');\nconst { SubmitReviewModel } = require('../../src/models/submit-review-model');\nconst { MakeDecisionModel } = require('../../src/models/make-decision-model');\nconst { MakeDecisionService } = require('../../src/services/make-decision-service');\nconst { MakeDecisionController } = require('../../src/controllers/make-decision-controller');\n\n// Task: T009\nfunction createStorage() {\n  const map = new Map();\n  return new Storage({\n    getItem(key) {\n      return map.has(key) ? map.get(key) : null;\n    },\n    setItem(key, value) {\n      map.set(key, String(value));\n    },\n    removeItem(key) {\n      map.delete(key);\n    }\n  });\n}\n\n// Task: T010\nfunction setupController({ reviewCount }) {\n  const storage = createStorage();\n  const userModel = new UserModel(storage);\n  const manuscriptModel = new ManuscriptModel(storage);\n  const submitReviewModel = new SubmitReviewModel(storage);\n\n  userModel.createUser({ userId: 'editor-1', username: 'editor@test.com', passwordHash: 'pw', role: 'EDITOR', status: 'active' });\n  userModel.createSession({ userId: 'editor-1', role: 'EDITOR' });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-1',\n    authorUserId: 'author-1',\n    title: 'Decision Target',\n    authors: 'Author One',\n    affiliation: 'CMS',\n    contactEmail: 'author1@test.com',\n    abstract: 'Abstract',\n    keywords: 'Keywords',\n    status: 'submitted'\n  });\n\n  for (let i = 0; i < reviewCount; i += 1) {\n    submitReviewModel.createReview({\n      submissionId: 'sub-1',\n      refereeUserId: `ref-${i + 1}`,\n      comments: `Review ${i + 1}`,\n      recommendation: i % 2 === 0 ? 'Accept' : 'Reject'\n    });\n  }\n\n  const makeDecisionModel = new MakeDecisionModel({ manuscriptModel, submitReviewModel });\n  const service = new MakeDecisionService({ makeDecisionModel });\n  const controller = new MakeDecisionController({ service, userModel });\n\n  return { controller };\n}\n\n// Task: T010\ntest('TC-22: editor can save final decision when all reviews are complete', () => {\n  const { controller } = setupController({ reviewCount: 3 });\n  const response = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      decision: 'accept'\n    }\n  });\n\n  assert.equal(response.statusCode, 200);\n  assert.equal(response.body.status, 'success');\n  assert.equal(response.body.finalStatus, 'accepted');\n});\n\n// Task: T019\ntest('TC-23: final decision is blocked when reviews are incomplete', () => {\n  const { controller } = setupController({ reviewCount: 2 });\n  const response = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      decision: 'reject'\n    }\n  });\n\n  assert.equal(response.statusCode, 409);\n  assert.equal(response.body.error, 'reviews_incomplete');\n});\nEOF"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:34:09.441074Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > tests/integration/make-decision-flow.test.js <<'EOF'\nconst test = require('node:test');\nconst assert = require('node:assert/strict');\n\nconst { Storage, STORAGE_KEYS } = require('../../src/lib/storage');\nconst { UserModel } = require('../../src/models/user-model');\nconst { ManuscriptModel } = require('../../src/models/manuscript-model');\nconst { SubmitReviewModel } = require('../../src/models/submit-review-model');\nconst { MakeDecisionModel } = require('../../src/models/make-decision-model');\nconst { MakeDecisionService } = require('../../src/services/make-decision-service');\nconst { MakeDecisionController } = require('../../src/controllers/make-decision-controller');\n\n// Task: T009\nfunction createStorage() {\n  const map = new Map();\n  return new Storage({\n    getItem(key) {\n      return map.has(key) ? map.get(key) : null;\n    },\n    setItem(key, value) {\n      map.set(key, String(value));\n    },\n    removeItem(key) {\n      map.delete(key);\n    }\n  });\n}\n\n// Task: T011\nfunction setup({ sessionRole = 'EDITOR', reviewCount = 3 } = {}) {\n  const storage = createStorage();\n  const userModel = new UserModel(storage);\n  const manuscriptModel = new ManuscriptModel(storage);\n  const submitReviewModel = new SubmitReviewModel(storage);\n\n  userModel.createUser({ userId: 'editor-1', username: 'editor@test.com', passwordHash: 'pw', role: 'EDITOR', status: 'active' });\n  userModel.createUser({ userId: 'author-1', username: 'author@test.com', passwordHash: 'pw', role: 'AUTHOR', status: 'active' });\n  userModel.createSession({ userId: 'editor-1', role: sessionRole });\n\n  manuscriptModel.createSubmission({\n    submissionId: 'sub-1',\n    authorUserId: 'author-1',\n    title: 'Paper One',\n    authors: 'Author One',\n    affiliation: 'CMS',\n    contactEmail: 'author@test.com',\n    abstract: 'Abstract',\n    keywords: 'AI',\n    status: 'submitted'\n  });\n\n  for (let i = 0; i < reviewCount; i += 1) {\n    submitReviewModel.createReview({\n      submissionId: 'sub-1',\n      refereeUserId: `ref-${i + 1}`,\n      comments: `Detailed review ${i + 1}`,\n      recommendation: i === 2 ? 'Reject' : 'Accept'\n    });\n  }\n\n  const model = new MakeDecisionModel({ manuscriptModel, submitReviewModel });\n  const service = new MakeDecisionService({ makeDecisionModel: model });\n  const controller = new MakeDecisionController({ service, userModel });\n\n  return { controller, storage };\n}\n\n// Task: T011\ntest('T011: editor fetches manuscript with associated cms_reviews entries', () => {\n  const { controller } = setup({ reviewCount: 3 });\n  const response = controller.get({ query: { submissionId: 'sub-1' } });\n\n  assert.equal(response.statusCode, 200);\n  assert.equal(response.body.manuscript.submissionId, 'sub-1');\n  assert.equal(response.body.reviews.length, 3);\n  assert.equal(response.body.reviewCompletion.isDecisionReady, true);\n});\n\n// Task: T011\ntest('T011: successful decision transitions manuscript main status', () => {\n  const { controller, storage } = setup({ reviewCount: 3 });\n  const response = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      decision: 'reject'\n    }\n  });\n\n  assert.equal(response.statusCode, 200);\n  assert.equal(response.body.finalStatus, 'rejected');\n\n  const manuscripts = storage.readJson(STORAGE_KEYS.MANUSCRIPTS, []);\n  assert.equal(manuscripts[0].status, 'rejected');\n  assert.equal(manuscripts[0].decisionByEditorId, 'editor-1');\n  assert.ok(manuscripts[0].decidedAt);\n});\n\n// Task: T020\ntest('T020: non-editor role is strictly forbidden for make-decision', () => {\n  const { controller } = setup({ sessionRole: 'AUTHOR', reviewCount: 3 });\n  const getResponse = controller.get({ query: { submissionId: 'sub-1' } });\n  const postResponse = controller.post({\n    body: {\n      submissionId: 'sub-1',\n      decision: 'accept'\n    }\n  });\n\n  assert.equal(getResponse.statusCode, 403);\n  assert.equal(getResponse.body.error, 'forbidden');\n  assert.equal(postResponse.statusCode, 403);\n  assert.equal(postResponse.body.error, 'forbidden');\n});\n\n// Task: T028\ntest('T028: duplicate decision submission is rejected', () => {\n  const { controller } = setup({ reviewCount: 3 });\n  const first = controller.post({ body: { submissionId: 'sub-1', decision: 'accept' } });\n  const second = controller.post({ body: { submissionId: 'sub-1', decision: 'reject' } });\n\n  assert.equal(first.statusCode, 200);\n  assert.equal(second.statusCode, 409);\n  assert.equal(second.body.error, 'decision_already_finalized');\n});\nEOF"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:34:09.473069Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"cat > tests/unit/decision-eligibility.test.js <<'EOF'\nconst test = require('node:test');\nconst assert = require('node:assert/strict');\n\nconst {\n  REQUIRED_REVIEW_COUNT,\n  getCompletedReviewCount,\n  getDecisionReadiness\n} = require('../../src/lib/decision-eligibility');\n\n// Task: T012\ntest('T012: readiness is true when review count reaches required threshold', () => {\n  assert.equal(REQUIRED_REVIEW_COUNT, 3);\n  const result = getDecisionReadiness([{ id: 1 }, { id: 2 }, { id: 3 }]);\n\n  assert.equal(result.completedReviewCount, 3);\n  assert.equal(result.isDecisionReady, true);\n});\n\n// Task: T021\ntest('T021: readiness is false when fewer than three reviews exist', () => {\n  const result = getDecisionReadiness([{ id: 1 }, { id: 2 }]);\n\n  assert.equal(getCompletedReviewCount([{ id: 1 }, { id: 2 }]), 2);\n  assert.equal(result.requiredReviewCount, 3);\n  assert.equal(result.isDecisionReady, false);\n});\nEOF"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:34:12.981272Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm test","yield_time_ms":120000,"max_output_tokens":12000} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:34:17.737297Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"npm run lint","yield_time_ms":120000} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:34:20.932403Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"git status --short"} thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b
+2026-02-27T12:35:27.177193Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::codex::handlers: Shutting down Codex instance
+2026-02-27T12:35:27.177515Z  INFO session_loop{thread_id=019c9f14-8a23-7cb1-9bbf-f7fa64367b9b}: codex_core::codex: close time.busy=496ms time.idle=277s
+2026-02-27T12:35:27.180141Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]

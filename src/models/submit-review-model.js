@@ -25,6 +25,11 @@ class SubmitReviewModel {
   }
 
   // Task: T013
+  listBySubmissionId(submissionId) {
+    return this.getAll().filter((review) => review.submissionId === submissionId);
+  }
+
+  // Task: T013
   createReview({ submissionId, refereeUserId, comments, recommendation }) {
     if (this.findBySubmissionAndReferee(submissionId, refereeUserId)) {
       return {

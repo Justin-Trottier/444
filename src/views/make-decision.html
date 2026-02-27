@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make Final Decision</title>
+  <style>
+    /* Task: T008 */
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: linear-gradient(180deg, #f6fbff 0%, #ffffff 100%);
+      color: #0f172a;
+    }
+
+    /* Task: T008 */
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d0d5dd;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Task: T008 */
+    .message {
+      margin: 16px 0;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    /* Task: T008 */
+    .message.visible {
+      display: block;
+    }
+
+    /* Task: T008 */
+    .message.error {
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      color: #b42318;
+    }
+
+    /* Task: T008 */
+    .message.success {
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #067647;
+    }
+
+    /* Task: T008 */
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    /* Task: T008 */
+    .review-list {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Task: T008 */
+    .review {
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    /* Task: T008 */
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Task: T008 */
+    button {
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 16px;
+      cursor: pointer;
+    }
+
+    /* Task: T008 */
+    .accept-btn {
+      background: #067647;
+      color: #ffffff;
+    }
+
+    /* Task: T008 */
+    .reject-btn {
+      background: #b42318;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Final Editorial Decision</h1>
+    <p id="status-message" class="message" role="alert"></p>
+
+    <section>
+      <h2>Manuscript</h2>
+      <div class="meta">
+        <p><strong>Submission ID:</strong> <span id="submission-id">-</span></p>
+        <p><strong>Title:</strong> <span id="title">-</span></p>
+        <p><strong>Authors:</strong> <span id="authors">-</span></p>
+        <p><strong>Status:</strong> <span id="manuscript-status">-</span></p>
+      </div>
+      <p><strong>Abstract:</strong> <span id="abstract">-</span></p>
+    </section>
+
+    <section>
+      <h2>Referee Reviews</h2>
+      <div id="review-list" class="review-list"></div>
+    </section>
+
+    <div class="actions">
+      <button id="accept-btn" class="accept-btn" type="button">Accept</button>
+      <button id="reject-btn" class="reject-btn" type="button">Reject</button>
+    </div>
+  </main>
+
+  <script>
+    // Task: T016
+    const manuscriptStorageKey = 'cms_manuscripts';
+    const reviewStorageKey = 'cms_reviews';
+    const currentUserKey = 'cms_active_session';
+
+    // Task: T016
+    function readJson(key, fallback) {
+      const raw = globalThis.localStorage.getItem(key);
+      if (!raw) {
+        return fallback;
+      }
+
+      try {
+        return JSON.parse(raw);
+      } catch (_error) {
+        return fallback;
+      }
+    }
+
+    // Task: T016
+    function writeJson(key, value) {
+      globalThis.localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // Task: T016
+    function showMessage(text, type) {
+      const node = document.getElementById('status-message');
+      node.className = `message visible ${type}`;
+      node.textContent = text;
+    }
+
+    // Task: T016
+    function getSubmissionIdFromQuery() {
+      const params = new URLSearchParams(globalThis.location.search);
+      return params.get('submissionId') || '';
+    }
+
+    // Task: T016
+    function getReviewsForSubmission(submissionId) {
+      const allReviews = readJson(reviewStorageKey, []);
+      return allReviews.filter((review) => review.submissionId === submissionId);
+    }
+
+    // Task: T024
+    function toggleDecisionButtons(disabled) {
+      document.getElementById('accept-btn').disabled = disabled;
+      document.getElementById('reject-btn').disabled = disabled;
+    }
+
+    // Task: T016
+    function renderManuscript(manuscript) {
+      document.getElementById('submission-id').textContent = manuscript.submissionId || '-';
+      document.getElementById('title').textContent = manuscript.title || '-';
+      document.getElementById('authors').textContent = manuscript.authors || '-';
+      document.getElementById('abstract').textContent = manuscript.abstract || '-';
+      document.getElementById('manuscript-status').textContent = manuscript.status || '-';
+    }
+
+    // Task: T016
+    function renderReviews(reviews) {
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      if (!reviews.length) {
+        list.textContent = 'No reviews available.';
+        return;
+      }
+
+      reviews.forEach((review) => {
+        const article = document.createElement('article');
+        article.className = 'review';
+        article.innerHTML = `
+          <p><strong>Referee:</strong> ${review.refereeUserId || '-'}</p>
+          <p><strong>Recommendation:</strong> ${review.recommendation || '-'}</p>
+          <p><strong>Comments:</strong> ${review.comments || '-'}</p>
+        `;
+        list.appendChild(article);
+      });
+    }
+
+    // Task: T018
+    function submitDecision(submissionId, decision) {
+      const session = readJson(currentUserKey, null);
+      if (!session || String(session.role || '').toUpperCase() !== 'EDITOR') {
+        showMessage('Only editors can make final decisions.', 'error');
+        return;
+      }
+
+      const manuscripts = readJson(manuscriptStorageKey, []);
+      const index = manuscripts.findIndex((entry) => entry.submissionId === submissionId);
+      if (index === -1) {
+        showMessage('Manuscript not found.', 'error');
+        return;
+      }
+
+      const manuscript = manuscripts[index];
+      if (manuscript.status === 'accepted' || manuscript.status === 'rejected') {
+        showMessage('Final decision is already recorded.', 'error');
+        toggleDecisionButtons(true);
+        return;
+      }
+
+      const reviews = getReviewsForSubmission(submissionId);
+      if (reviews.length < 3) {
+        showMessage('All 3 reviews are required before making a final decision.', 'error');
+        toggleDecisionButtons(true);
+        return;
+      }
+
+      const nextStatus = decision === 'accept' ? 'accepted' : 'rejected';
+      const nowIso = new Date().toISOString();
+      manuscripts[index] = {
+        ...manuscript,
+        status: nextStatus,
+        decisionByEditorId: session.userId,
+        decidedAt: nowIso
+      };
+      writeJson(manuscriptStorageKey, manuscripts);
+      renderManuscript(manuscripts[index]);
+      showMessage(`Final decision saved as ${nextStatus}.`, 'success');
+      toggleDecisionButtons(true);
+    }
+
+    // Task: T016
+    (function init() {
+      const submissionId = getSubmissionIdFromQuery();
+      const manuscripts = readJson(manuscriptStorageKey, []);
+      const manuscript = manuscripts.find((entry) => entry.submissionId === submissionId);
+
+      if (!manuscript) {
+        showMessage('Manuscript was not found.', 'error');
+        toggleDecisionButtons(true);
+        return;
+      }
+
+      const reviews = getReviewsForSubmission(submissionId);
+      renderManuscript(manuscript);
+      renderReviews(reviews);
+
+      const hasEnoughReviews = reviews.length >= 3;
+      if (!hasEnoughReviews) {
+        showMessage('Decision is blocked until all 3 reviews are completed.', 'error');
+      }
+      if (manuscript.status === 'accepted' || manuscript.status === 'rejected') {
+        showMessage('Final decision is already recorded for this manuscript.', 'error');
+      }
+
+      toggleDecisionButtons(!hasEnoughReviews || manuscript.status === 'accepted' || manuscript.status === 'rejected');
+
+      document.getElementById('accept-btn').addEventListener('click', () => submitDecision(submissionId, 'accept'));
+      document.getElementById('reject-btn').addEventListener('click', () => submitDecision(submissionId, 'reject'));
+    }());
+  </script>
+</body>
+</html>
