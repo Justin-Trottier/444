@@ -112,3 +112,90 @@ test('T028: conflict outcome is returned when scheduling capacity is insufficien
   assert.equal(response.statusCode, 409);
   assert.equal(response.body.error, 'scheduling_conflict');
 });
+
+test('negative: unauthenticated session is rejected', () => {
+  const { controller, userModel } = setup({ acceptedCount: 1, submittedCount: 0 });
+  userModel.clearCurrentSession();
+
+  const response = controller.post({ body: { conferenceId: 'conf-2026' } });
+  assert.equal(response.statusCode, 401);
+  assert.equal(response.body.error, 'unauthorized');
+});
+
+test('negative: default conference id path still generates schedule', () => {
+  const { controller } = setup({ acceptedCount: 1, submittedCount: 0 });
+  const response = controller.post({});
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.status, 'success');
+});
+
+test('negative: schedule model edge cases for missing records and empty collections', () => {
+  const storage = createStorage();
+  const scheduleModel = new ScheduleModel(storage);
+
+  assert.equal(scheduleModel.finalizeGenerationRequest({ requestId: 'missing', generationStatus: 'success' }), null);
+  assert.equal(scheduleModel.listLatestGeneratedSchedule(), null);
+  assert.equal(scheduleModel.loadDraftSchedule({ scheduleId: 'missing' }), null);
+  assert.equal(scheduleModel.updateDraftAssignments({ scheduleId: 'missing', assignments: [] }), null);
+
+  const generated = scheduleModel.saveGeneratedSchedule({
+    requestId: 'req-1',
+    conferenceId: 'conf-2026',
+    assignments: [],
+    htmlContent: '<table></table>'
+  });
+  assert.equal(scheduleModel.loadDraftSchedule().scheduleId, generated.scheduleId);
+});
+
+test('negative: generate returns empty response when no accepted manuscripts', () => {
+  const { controller } = setup({ acceptedCount: 0, submittedCount: 2 });
+  const response = controller.post({ body: { conferenceId: 'conf-2026' } });
+
+  assert.equal(response.statusCode, 204);
+  assert.equal(response.body.status, 'empty');
+});
+
+test('negative: saveFinalScheduleVersion with publish=false does not write published schedule key', () => {
+  const storage = createStorage();
+  const scheduleModel = new ScheduleModel(storage);
+  const generated = scheduleModel.saveGeneratedSchedule({
+    requestId: 'req-1',
+    conferenceId: 'conf-2026',
+    assignments: [{ scheduleItemId: 's1', room: 'R1', timeslot: '09:00-09:30', submissionId: 'sub-1', title: 'T', authors: 'A' }],
+    htmlContent: '<table></table>'
+  });
+
+  const version = scheduleModel.saveFinalScheduleVersion({
+    scheduleId: generated.scheduleId,
+    assignments: generated.assignments,
+    editorId: 'editor-1',
+    publish: false
+  });
+
+  assert.equal(version.isPublished, false);
+  assert.equal(storage.readJson(STORAGE_KEYS.PUBLISHED_SCHEDULE, null), null);
+});
+
+test('negative: session without role is forbidden for generation', () => {
+  const { controller, userModel } = setup({ acceptedCount: 1, submittedCount: 0 });
+  userModel.setCurrentSession({ sessionId: 's1', userId: 'editor-1' });
+
+  const response = controller.post({ body: { conferenceId: 'conf-2026' } });
+  assert.equal(response.statusCode, 403);
+});
+
+test('negative: createScheduleEditRequest normalizes non-array changes and empty message', () => {
+  const storage = createStorage();
+  const scheduleModel = new ScheduleModel(storage);
+  const request = scheduleModel.createScheduleEditRequest({
+    editorId: 'editor-1',
+    scheduleId: 'schedule-1',
+    proposedChanges: null,
+    validationStatus: 'invalid',
+    validationMessage: ''
+  });
+
+  assert.deepEqual(request.proposedChanges, []);
+  assert.equal(request.validationMessage, null);
+});

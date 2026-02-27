@@ -43,3 +43,28 @@ test('T029: algorithm returns conflict when accepted manuscripts exceed capacity
   assert.equal(result.status, 'conflict');
   assert.equal(result.failureReason, 'scheduling_conflict');
 });
+
+test('algorithm: default argument and non-array acceptedManuscripts branch', () => {
+  const defaultArg = runScheduleAlgorithm();
+  const nonArray = runScheduleAlgorithm({ acceptedManuscripts: null });
+
+  assert.equal(defaultArg.status, 'empty');
+  assert.equal(nonArray.status, 'empty');
+});
+
+test('algorithm: success uses custom rooms/timeslots indexing branches', () => {
+  const result = runScheduleAlgorithm({
+    acceptedManuscripts: [
+      { submissionId: 'sub-1', title: 'Paper 1', authors: 'A1', authorUserId: 'u1' },
+      { submissionId: 'sub-2', title: 'Paper 2', authors: 'A2', authorUserId: 'u2' },
+      { submissionId: 'sub-3', title: 'Paper 3', authors: 'A3', authorUserId: 'u3' }
+    ],
+    rooms: ['Room X', 'Room Y'],
+    timeslots: ['09:00-09:30', '09:30-10:00']
+  });
+
+  assert.equal(result.status, 'success');
+  assert.equal(result.assignments[0].room, 'Room X');
+  assert.equal(result.assignments[1].room, 'Room Y');
+  assert.equal(result.assignments[2].timeslot, '09:30-10:00');
+});

@@ -121,3 +121,111 @@ test('T028: duplicate decision submission is rejected', () => {
   assert.equal(second.statusCode, 409);
   assert.equal(second.body.error, 'decision_already_finalized');
 });
+
+test('negative: unauthenticated user is rejected for get and post', () => {
+  const { controller } = setup({ reviewCount: 3 });
+  controller.userModel.clearCurrentSession();
+
+  const getResponse = controller.get({ query: { submissionId: 'sub-1' } });
+  const postResponse = controller.post({ body: { submissionId: 'sub-1', decision: 'accept' } });
+
+  assert.equal(getResponse.statusCode, 401);
+  assert.equal(postResponse.statusCode, 401);
+});
+
+test('negative: missing manuscript and incomplete reviews return mapped errors', () => {
+  const { controller } = setup({ reviewCount: 2 });
+  const missing = controller.get({ query: { submissionId: 'missing' } });
+  const incomplete = controller.post({ body: { submissionId: 'sub-1', decision: 'accept' } });
+
+  assert.equal(missing.statusCode, 404);
+  assert.equal(missing.body.error, 'manuscript_not_found');
+  assert.equal(incomplete.statusCode, 409);
+  assert.equal(incomplete.body.error, 'reviews_incomplete');
+});
+
+test('negative: invalid decision and non-decidable status are rejected', () => {
+  const { controller, storage } = setup({ reviewCount: 3 });
+
+  const invalidDecision = controller.post({ body: { submissionId: 'sub-1', decision: 'maybe' } });
+  assert.equal(invalidDecision.statusCode, 422);
+  assert.equal(invalidDecision.body.error, 'invalid_decision');
+
+  const manuscripts = storage.readJson(STORAGE_KEYS.MANUSCRIPTS, []);
+  manuscripts[0].status = 'draft';
+  storage.writeJson(STORAGE_KEYS.MANUSCRIPTS, manuscripts);
+
+  const notDecidable = controller.post({ body: { submissionId: 'sub-1', decision: 'accept' } });
+  assert.equal(notDecidable.statusCode, 409);
+  assert.equal(notDecidable.body.error, 'manuscript_not_decidable');
+});
+
+test('negative: submit decision returns 404 when manuscript does not exist', () => {
+  const { controller } = setup({ reviewCount: 3 });
+  const response = controller.post({
+    body: {
+      submissionId: 'missing-submission',
+      decision: 'accept'
+    }
+  });
+
+  assert.equal(response.statusCode, 404);
+  assert.equal(response.body.error, 'manuscript_not_found');
+});
+
+test('controller: get reads submissionId from params then query then body', () => {
+  const calls = [];
+  const controller = new MakeDecisionController({
+    userModel: { getCurrentSession: () => ({ userId: 'editor-1', role: 'EDITOR' }) },
+    service: {
+      getDecisionContext({ submissionId }) {
+        calls.push(submissionId);
+        return { statusCode: 200, body: { submissionId } };
+      },
+      submitDecision() {
+        return { statusCode: 200, body: {} };
+      }
+    }
+  });
+
+  controller.get({ params: { submissionId: 'from-params' }, query: { submissionId: 'from-query' }, body: { submissionId: 'from-body' } });
+  controller.get({ query: { submissionId: 'from-query' }, body: { submissionId: 'from-body' } });
+  controller.get({ body: { submissionId: 'from-body' } });
+
+  assert.deepEqual(calls, ['from-params', 'from-query', 'from-body']);
+});
+
+test('controller: unauthorized short-circuit works when session object already has statusCode', () => {
+  const response = new MakeDecisionController({
+    userModel: { getCurrentSession: () => ({ statusCode: 499, body: { error: 'proxy' } }) },
+    service: {
+      getDecisionContext() {
+        throw new Error('service should not be called');
+      },
+      submitDecision() {
+        throw new Error('service should not be called');
+      }
+    }
+  }).get();
+
+  assert.equal(response.statusCode, 403);
+  assert.equal(response.body.error, 'forbidden');
+});
+
+test('model: findManuscriptWithReviews returns null when manuscript is absent', () => {
+  const storage = createStorage();
+  const model = new MakeDecisionModel({
+    manuscriptModel: new ManuscriptModel(storage),
+    submitReviewModel: new SubmitReviewModel(storage)
+  });
+
+  assert.equal(model.findManuscriptWithReviews('missing'), null);
+});
+
+test('negative: session without role is forbidden for make decision', () => {
+  const { controller } = setup({ reviewCount: 3 });
+  controller.userModel.setCurrentSession({ sessionId: 's1', userId: 'editor-1' });
+
+  assert.equal(controller.get({ query: { submissionId: 'sub-1' } }).statusCode, 403);
+  assert.equal(controller.post({ body: { submissionId: 'sub-1', decision: 'accept' } }).statusCode, 403);
+});

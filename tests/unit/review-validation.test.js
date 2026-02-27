@@ -38,3 +38,13 @@ test('T021: validation fails for invalid recommendation and short comments', () 
   assert.ok(result.errors.some((message) => message.includes('Comments must be between')));
   assert.ok(result.errors.some((message) => message.includes('Recommendation must be one of')));
 });
+
+test('review validation: recommendation missing is flagged in missingFields', () => {
+  const result = validateReviewSubmission({
+    comments: 'This is long enough to satisfy the minimum length requirement.',
+    recommendation: ''
+  });
+
+  assert.equal(result.isValid, false);
+  assert.deepEqual(result.missingFields, ['recommendation']);
+});

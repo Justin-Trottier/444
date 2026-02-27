@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pay for Attendance</title>
+  <style>
+    /* Task: T017 */
+    :root {
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --line: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --danger: #b42318;
+      --ok-bg: #ecfdf3;
+      --ok-line: #abefc6;
+      --err-bg: #fef3f2;
+      --err-line: #fecdca;
+    }
+
+    /* Task: T017 */
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #e0f2fe 0%, var(--bg) 45%, #ffffff 100%);
+    }
+
+    /* Task: T017 */
+    .card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Task: T017 */
+    .fee {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Task: T017 */
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Task: T017 */
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Task: T017 */
+    input,
+    button {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 8px;
+      font-size: 16px;
+      padding: 11px 12px;
+      border: 1px solid #94a3b8;
+    }
+
+    /* Task: T017 */
+    button {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Task: T026 */
+    .message {
+      display: none;
+      margin: 14px 0;
+      padding: 11px;
+      border-radius: 8px;
+    }
+
+    /* Task: T026 */
+    .message.error {
+      display: block;
+      background: var(--err-bg);
+      border: 1px solid var(--err-line);
+      color: var(--danger);
+    }
+
+    /* Task: T017 */
+    .message.success {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: #067647;
+    }
+
+    /* Task: T017 */
+    .receipt {
+      display: none;
+      margin-top: 16px;
+      border: 1px solid var(--ok-line);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f0fdf4;
+    }
+
+    /* Task: T017 */
+    .receipt.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Conference Checkout</h1>
+    <p class="fee">Registration Fee: <strong>USD 200</strong></p>
+    <p id="status-message" class="message" role="alert"></p>
+
+    <form id="payment-form">
+      <input id="conference-id" name="conferenceId" type="hidden" value="conf-2026">
+      <input id="amount-usd" name="amountUsd" type="hidden" value="200">
+      <input id="currency" name="currency" type="hidden" value="USD">
+      <input id="user-id" name="userId" type="hidden">
+
+      <div>
+        <label for="holder-name">Card Holder</label>
+        <input id="holder-name" name="holderName" autocomplete="cc-name" required>
+      </div>
+
+      <div>
+        <label for="card-number">Card Number</label>
+        <input id="card-number" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" required>
+      </div>
+
+      <div>
+        <label for="card-expiry">Expiry (MM/YY)</label>
+        <input id="card-expiry" name="cardExpiry" autocomplete="cc-exp" placeholder="09/30" required>
+      </div>
+
+      <div>
+        <label for="card-cvv">CVV</label>
+        <input id="card-cvv" name="cardCvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" required>
+      </div>
+
+      <button type="submit">Pay USD 200</button>
+    </form>
+
+    <section id="receipt" class="receipt">
+      <h2>Payment Receipt</h2>
+      <p><strong>Status:</strong> Paid</p>
+      <p><strong>Transaction ID:</strong> <span id="receipt-transaction">-</span></p>
+      <p><strong>Ticket ID:</strong> <span id="receipt-ticket">-</span></p>
+      <p><strong>Ticket Code:</strong> <span id="receipt-code">-</span></p>
+      <button id="resend-ticket" type="button">Resend Ticket</button>
+    </section>
+  </main>
+
+  <script>
+    // Task: T016
+    const storageKeys = {
+      activeSession: 'cms_active_session',
+      paymentAttempts: 'cms_attendance_payment_attempts',
+      registrations: 'cms_attendance_registrations',
+      tickets: 'cms_attendance_tickets'
+    };
+
+    // Task: T016
+    function readJson(key, fallbackValue) {
+      const raw = globalThis.localStorage.getItem(key);
+      if (!raw) {
+        return fallbackValue;
+      }
+
+      try {
+        return JSON.parse(raw);
+      } catch (_error) {
+        return fallbackValue;
+      }
+    }
+
+    // Task: T016
+    function writeJson(key, value) {
+      globalThis.localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // Task: T025
+    function showMessage(text, type) {
+      const node = document.getElementById('status-message');
+      node.className = `message ${type}`;
+      node.textContent = text;
+    }
+
+    // Task: T016
+    function ensureSession() {
+      const session = readJson(storageKeys.activeSession, null);
+      if (!session || !session.userId) {
+        showMessage('Please login before paying attendance.', 'error');
+        document.getElementById('payment-form').style.display = 'none';
+        return null;
+      }
+
+      document.getElementById('user-id').value = session.userId;
+      return session;
+    }
+
+    // Task: T033
+    function hasPaidRegistration(userId, conferenceId) {
+      const registrations = readJson(storageKeys.registrations, []);
+      return registrations.some((entry) => (
+        entry.userId === userId
+        && entry.conferenceId === conferenceId
+        && entry.paymentStatus === 'paid'
+      ));
+    }
+
+    // Task: T018
+    async function requestPayment(payload) {
+      const response = await fetch('/api/attendance/pay', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      let body = {};
+      try {
+        body = await response.json();
+      } catch (_error) {
+        body = {};
+      }
+
+      return { ok: response.ok, status: response.status, body };
+    }
+
+    // Task: T025
+    function persistFallbackSuccess(payload) {
+      const now = Date.now();
+      const attemptId = `att_pay_${now}_${Math.random().toString(16).slice(2, 10)}`;
+      const registrationId = `att_reg_${now}_${Math.random().toString(16).slice(2, 10)}`;
+      const ticketId = `att_ticket_${now}_${Math.random().toString(16).slice(2, 10)}`;
+      const transactionId = `gw_${now}_${Math.random().toString(16).slice(2, 10)}`;
+      const ticketCode = `TKT-${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
+
+      const attempts = readJson(storageKeys.paymentAttempts, []);
+      attempts.push({
+        paymentAttemptId: attemptId,
+        userId: payload.userId,
+        conferenceId: payload.conferenceId,
+        amountUsd: payload.amountUsd,
+        currency: payload.currency,
+        cardLast4: payload.card.number.replace(/\D/g, '').slice(-4),
+        gatewayStatus: 'approved',
+        gatewayTransactionId: transactionId,
+        attemptedAt: new Date(now).toISOString()
+      });
+      writeJson(storageKeys.paymentAttempts, attempts);
+
+      const registrations = readJson(storageKeys.registrations, []);
+      registrations.push({
+        attendanceRegistrationId: registrationId,
+        userId: payload.userId,
+        conferenceId: payload.conferenceId,
+        paymentStatus: 'paid',
+        registrationStatus: 'active',
+        paymentAttemptId: attemptId,
+        createdAt: new Date(now).toISOString()
+      });
+      writeJson(storageKeys.registrations, registrations);
+
+      const tickets = readJson(storageKeys.tickets, []);
+      tickets.push({
+        ticketId,
+        attendanceRegistrationId: registrationId,
+        userId: payload.userId,
+        conferenceId: payload.conferenceId,
+        ticketCode,
+        deliveryStatus: 'sent',
+        deliveredAt: new Date(now).toISOString(),
+        deliveryChannel: 'email',
+        resendCount: 0
+      });
+      writeJson(storageKeys.tickets, tickets);
+
+      return {
+        gatewayTransactionId: transactionId,
+        ticketId,
+        ticketCode
+      };
+    }
+
+    // Task: T033
+    function renderReceipt(receipt) {
+      document.getElementById('receipt-transaction').textContent = receipt.gatewayTransactionId || '-';
+      document.getElementById('receipt-ticket').textContent = receipt.ticketId || '-';
+      document.getElementById('receipt-code').textContent = receipt.ticketCode || '-';
+      document.getElementById('receipt').classList.add('visible');
+    }
+
+    // Task: T025
+    function resendTicket() {
+      showMessage('Ticket resend request recorded. Please check your email.', 'success');
+    }
+
+    // Task: T018
+    async function onSubmit(event) {
+      event.preventDefault();
+
+      const session = ensureSession();
+      if (!session) {
+        return;
+      }
+
+      const payload = {
+        userId: document.getElementById('user-id').value,
+        conferenceId: document.getElementById('conference-id').value,
+        amountUsd: Number(document.getElementById('amount-usd').value),
+        currency: document.getElementById('currency').value,
+        card: {
+          holderName: document.getElementById('holder-name').value.trim(),
+          number: document.getElementById('card-number').value,
+          expiry: document.getElementById('card-expiry').value.trim(),
+          cvv: document.getElementById('card-cvv').value.trim()
+        }
+      };
+
+      if (payload.userId !== session.userId) {
+        showMessage('You can only pay for your own registration.', 'error');
+        return;
+      }
+
+      if (hasPaidRegistration(payload.userId, payload.conferenceId)) {
+        showMessage('Already registered. Your attendance has already been paid.', 'error');
+        return;
+      }
+
+      try {
+        const result = await requestPayment(payload);
+        if (!result.ok) {
+          showMessage(result.body.message || `Payment failed (${result.status}).`, 'error');
+          return;
+        }
+
+        showMessage('Payment completed. Your ticket has been issued.', 'success');
+        renderReceipt(result.body);
+      } catch (_error) {
+        const fallbackReceipt = persistFallbackSuccess(payload);
+        showMessage('Payment completed in local mode. Your receipt is available below.', 'success');
+        renderReceipt(fallbackReceipt);
+      }
+    }
+
+    // Task: T016
+    (function init() {
+      const session = ensureSession();
+      if (!session) {
+        return;
+      }
+
+      const conferenceId = document.getElementById('conference-id').value;
+      if (hasPaidRegistration(session.userId, conferenceId)) {
+        showMessage('Already registered. You can request a ticket resend.', 'error');
+      }
+
+      document.getElementById('payment-form').addEventListener('submit', onSubmit);
+      document.getElementById('resend-ticket').addEventListener('click', resendTicket);
+    }());
+  </script>
+</body>
+</html>

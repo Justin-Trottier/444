@@ -88,3 +88,70 @@ test('T020: non-editor session is rejected from referee assignment', () => {
   assert.equal(response.statusCode, 403);
   assert.equal(response.body.error, 'forbidden');
 });
+
+test('negative: unauthenticated users are rejected for get and post', () => {
+  const storage = createStorage();
+  const { userModel, manuscriptModel } = seedCommonRecords(storage);
+  userModel.clearCurrentSession();
+
+  const controller = new AssignRefereeController({
+    userModel,
+    service: new AssignRefereeService({ manuscriptModel, userModel })
+  });
+
+  const getResponse = controller.get();
+  const postResponse = controller.post({ body: { submissionId: 'sub-1', refereeId: 'ref-1' } });
+
+  assert.equal(getResponse.statusCode, 401);
+  assert.equal(postResponse.statusCode, 401);
+});
+
+test('negative: invalid referee and missing manuscript return mapped errors', () => {
+  const storage = createStorage();
+  const { userModel, manuscriptModel } = seedCommonRecords(storage);
+  userModel.createSession({ userId: 'editor-1', role: 'EDITOR' });
+  userModel.createUser({ userId: 'author-2', username: 'author2', passwordHash: 'pw', role: 'AUTHOR', status: 'active' });
+
+  const controller = new AssignRefereeController({
+    userModel,
+    service: new AssignRefereeService({ manuscriptModel, userModel })
+  });
+
+  const invalidReferee = controller.post({ body: { submissionId: 'sub-1', refereeId: 'author-2' } });
+  const missingManuscript = controller.post({ body: { submissionId: 'missing', refereeId: 'ref-1' } });
+
+  assert.equal(invalidReferee.statusCode, 422);
+  assert.equal(invalidReferee.body.error, 'invalid_referee');
+  assert.equal(missingManuscript.statusCode, 404);
+  assert.equal(missingManuscript.body.error, 'manuscript_not_found');
+});
+
+test('negative: get endpoint returns manuscript/referee view model for editor session', () => {
+  const storage = createStorage();
+  const { userModel, manuscriptModel } = seedCommonRecords(storage);
+  userModel.createSession({ userId: 'editor-1', role: 'EDITOR' });
+
+  const controller = new AssignRefereeController({
+    userModel,
+    service: new AssignRefereeService({ manuscriptModel, userModel })
+  });
+
+  const response = controller.get();
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.manuscripts.length, 1);
+  assert.equal(response.body.referees.length, 1);
+});
+
+test('negative: session without role is forbidden for assign referee', () => {
+  const storage = createStorage();
+  const { userModel, manuscriptModel } = seedCommonRecords(storage);
+  userModel.setCurrentSession({ sessionId: 's1', userId: 'editor-1' });
+
+  const controller = new AssignRefereeController({
+    userModel,
+    service: new AssignRefereeService({ manuscriptModel, userModel })
+  });
+
+  assert.equal(controller.get().statusCode, 403);
+  assert.equal(controller.post({ body: { submissionId: 'sub-1', refereeId: 'ref-1' } }).statusCode, 403);
+});

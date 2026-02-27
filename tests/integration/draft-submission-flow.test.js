@@ -106,3 +106,47 @@ test('T028: updates existing draft for same active author', () => {
   assert.equal(manuscripts.length, 1);
   assert.equal(manuscripts[0].title, 'Updated Draft Title');
 });
+
+test('negative: draft save is unauthorized without active session', () => {
+  const storage = createStorage();
+  const service = new ManuscriptService({
+    userModel: new UserModel(storage),
+    manuscriptModel: new ManuscriptModel(storage)
+  });
+
+  const result = service.saveDraft({ title: 'Draft Title' });
+  assert.equal(result.statusCode, 401);
+  assert.equal(result.body.error, 'unauthorized');
+});
+
+test('negative: valid draft with file persists file metadata', () => {
+  const storage = createStorage();
+  const userModel = new UserModel(storage);
+  userModel.createUser({
+    userId: 'author-2',
+    username: 'author2',
+    passwordHash: 'secret',
+    role: 'author',
+    status: 'active'
+  });
+  userModel.createSession({ userId: 'author-2', role: 'author' });
+
+  const service = new ManuscriptService({
+    userModel,
+    manuscriptModel: new ManuscriptModel(storage)
+  });
+
+  const result = service.saveDraft({
+    title: 'Draft with file',
+    file: {
+      name: 'draft.pdf',
+      type: 'application/pdf',
+      size: 1234
+    }
+  });
+
+  assert.equal(result.statusCode, 200);
+  const manuscripts = storage.readJson(STORAGE_KEYS.MANUSCRIPTS, []);
+  assert.equal(manuscripts.length, 1);
+  assert.equal(manuscripts[0].file.extension, '.pdf');
+});

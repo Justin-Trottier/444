@@ -232,3 +232,153 @@ test('T028: duplicate review submissions are rejected', () => {
   assert.equal(secondResponse.statusCode, 409);
   assert.equal(secondResponse.body.error, 'duplicate_submission');
 });
+
+test('negative: unauthorized, non-referee, and missing assignment are rejected', () => {
+  const storage = createStorage();
+  const userModel = new UserModel(storage);
+  const manuscriptModel = new ManuscriptModel(storage);
+  const controller = new SubmitReviewController({
+    userModel,
+    manuscriptModel,
+    service: new SubmitReviewService({ submitReviewModel: new SubmitReviewModel(storage) })
+  });
+
+  const unauthorized = controller.post({
+    body: {
+      submissionId: 'missing',
+      comments: 'This comment is sufficiently long for validation.',
+      recommendation: 'Accept'
+    }
+  });
+  assert.equal(unauthorized.statusCode, 401);
+
+  userModel.createUser({ userId: 'author-1', username: 'author1@test.com', passwordHash: 'pw', role: 'AUTHOR', status: 'active' });
+  userModel.createSession({ userId: 'author-1', role: 'AUTHOR' });
+  const forbidden = controller.post({
+    body: {
+      submissionId: 'missing',
+      comments: 'This comment is sufficiently long for validation.',
+      recommendation: 'Accept'
+    }
+  });
+  assert.equal(forbidden.statusCode, 403);
+
+  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
+  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });
+  const missing = controller.post({
+    body: {
+      submissionId: 'missing',
+      comments: 'This comment is sufficiently long for validation.',
+      recommendation: 'Accept'
+    }
+  });
+  assert.equal(missing.statusCode, 404);
+  assert.equal(missing.body.error, 'assignment_not_found');
+});
+
+test('negative: assignment defaults to assigned when refereeId exists without assignmentStatus', () => {
+  const storage = createStorage();
+  const userModel = new UserModel(storage);
+  const manuscriptModel = new ManuscriptModel(storage);
+  const submitReviewModel = new SubmitReviewModel(storage);
+
+  userModel.createUser({ userId: 'ref-1', username: 'ref1@test.com', passwordHash: 'pw', role: 'REFEREE', status: 'active' });
+  userModel.createSession({ userId: 'ref-1', role: 'REFEREE' });
+
+  manuscriptModel.createSubmission({
+    submissionId: 'sub-no-status',
+    authorUserId: 'author-1',
+    title: 'Paper',
+    authors: 'Author',
+    affiliation: 'CMS',
+    contactEmail: 'a@test.com',
+    abstract: 'Abstract',
+    keywords: 'KW',
+    status: 'submitted',
+    refereeId: 'ref-1'
+  });
+
+  const controller = new SubmitReviewController({
+    userModel,
+    manuscriptModel,
+    service: new SubmitReviewService({ submitReviewModel })
+  });
+
+  const response = controller.post({
+    body: {
+      submissionId: 'sub-no-status',
+      comments: 'This is long enough, but assignment is not accepted.',
+      recommendation: 'Reject'
+    }
+  });
+
+  assert.equal(response.statusCode, 409);
+  assert.equal(response.body.error, 'assignment_not_accepted');
+});
+
+test('negative: session without role is forbidden for submit review', () => {
+  const storage = createStorage();
+  const userModel = new UserModel(storage);
+  const manuscriptModel = new ManuscriptModel(storage);
+  const controller = new SubmitReviewController({
+    userModel,
+    manuscriptModel,
+    service: new SubmitReviewService({ submitReviewModel: new SubmitReviewModel(storage) })
+  });
+
+  userModel.setCurrentSession({ sessionId: 's1', userId: 'ref-1' });
+  const response = controller.post({
+    body: {
+      submissionId: 'sub-1',
+      comments: 'Valid comment body for policy checks.',
+      recommendation: 'Accept'
+    }
+  });
+
+  assert.equal(response.statusCode, 403);
+});
+
+test('service: handles duplicate path and success payload fields', () => {
+  const service = new SubmitReviewService({
+    submitReviewModel: {
+      createReview() {
+        return { ok: false };
+      }
+    }
+  });
+
+  const duplicate = service.submit({
+    submissionId: 'sub-1',
+    refereeUserId: 'ref-1',
+    comments: 'This comment is long enough to be valid for duplicate test case.',
+    recommendation: 'Accept'
+  });
+  assert.equal(duplicate.statusCode, 409);
+  assert.equal(duplicate.body.error, 'duplicate_submission');
+
+  const successService = new SubmitReviewService({
+    submitReviewModel: {
+      createReview() {
+        return {
+          ok: true,
+          review: {
+            reviewSubmissionId: 'rev-1',
+            submissionId: 'sub-1',
+            recommendation: 'Accept',
+            editorDeliveryStatus: 'visible',
+            submittedAt: '2026-02-27T00:00:00.000Z'
+          }
+        };
+      }
+    }
+  });
+
+  const success = successService.submit({
+    submissionId: 'sub-1',
+    refereeUserId: 'ref-1',
+    comments: 'This comment is long enough to be valid for success test case.',
+    recommendation: 'Accept'
+  });
+  assert.equal(success.statusCode, 201);
+  assert.equal(success.body.editorDeliveryStatus, 'visible');
+});

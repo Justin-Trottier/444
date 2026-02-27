@@ -129,3 +129,77 @@ test('T012: conflicting room/timeslot edit is rejected and not persisted as fina
   assert.equal(editRequests.length, 1);
   assert.equal(editRequests[0].validationStatus, 'conflict');
 });
+
+test('negative: get and patch reject unauthenticated user', () => {
+  const { controller, userModel, generated } = setup({ role: 'EDITOR' });
+  userModel.clearCurrentSession();
+
+  const getResponse = controller.get({ query: { scheduleId: generated.scheduleId } });
+  const patchResponse = controller.patch({
+    body: {
+      scheduleId: generated.scheduleId,
+      changes: [{ sessionId: 'slot_1', newRoomId: 'Room D' }]
+    }
+  });
+
+  assert.equal(getResponse.statusCode, 401);
+  assert.equal(patchResponse.statusCode, 401);
+});
+
+test('negative: get supports request fallback sources and returns 404 for missing draft', () => {
+  const { controller, generated } = setup({ role: 'ADMIN' });
+
+  const byParams = controller.get({ params: { scheduleId: generated.scheduleId } });
+  const byBody = controller.get({ body: { scheduleId: generated.scheduleId } });
+  const missing = controller.get({ query: { scheduleId: 'missing-id' } });
+
+  assert.equal(byParams.statusCode, 200);
+  assert.equal(byBody.statusCode, 200);
+  assert.equal(missing.statusCode, 404);
+  assert.equal(missing.body.error, 'draft_schedule_not_found');
+});
+
+test('negative: invalid edit request is recorded and rejected with 400', () => {
+  const { controller, storage, generated } = setup({ role: 'EDITOR' });
+
+  const response = controller.patch({
+    body: {
+      scheduleId: generated.scheduleId,
+      changes: []
+    }
+  });
+
+  assert.equal(response.statusCode, 400);
+  assert.equal(response.body.error, 'invalid_request');
+
+  const editRequests = storage.readJson(STORAGE_KEYS.SCHEDULE_EDIT_REQUESTS, []);
+  assert.equal(editRequests.length, 1);
+  assert.equal(editRequests[0].validationStatus, 'invalid');
+});
+
+test('negative: save final returns 404 when draft schedule is missing', () => {
+  const { controller } = setup({ role: 'EDITOR' });
+
+  const response = controller.patch({
+    body: {
+      scheduleId: 'missing',
+      changes: [{ sessionId: 'slot_1', newRoomId: 'Room X' }]
+    }
+  });
+
+  assert.equal(response.statusCode, 404);
+  assert.equal(response.body.error, 'draft_schedule_not_found');
+});
+
+test('negative: session without role is forbidden for edit schedule', () => {
+  const { controller, userModel, generated } = setup({ role: 'EDITOR' });
+  userModel.setCurrentSession({ sessionId: 's1', userId: 'editor-1' });
+
+  const getResponse = controller.get({ query: { scheduleId: generated.scheduleId } });
+  const patchResponse = controller.patch({
+    body: { scheduleId: generated.scheduleId, changes: [{ sessionId: 'slot_1', newRoomId: 'Room Z' }] }
+  });
+
+  assert.equal(getResponse.statusCode, 403);
+  assert.equal(patchResponse.statusCode, 403);
+});

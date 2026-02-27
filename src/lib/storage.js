@@ -16,7 +16,13 @@ const STORAGE_KEYS = {
   // Task: T005
   FINAL_SCHEDULE_VERSIONS: 'cms_final_schedule_versions',
   // Task: T005
-  PUBLISHED_SCHEDULE: 'cms_published_schedule'
+  PUBLISHED_SCHEDULE: 'cms_published_schedule',
+  // Task: T005
+  ATTENDANCE_PAYMENT_ATTEMPTS: 'cms_attendance_payment_attempts',
+  // Task: T005
+  ATTENDANCE_REGISTRATIONS: 'cms_attendance_registrations',
+  // Task: T005
+  ATTENDANCE_TICKETS: 'cms_attendance_tickets'
 };
 
 function createMemoryStorage() {
