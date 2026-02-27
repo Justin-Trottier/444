@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: CMS Referee Assignment API
+  version: 1.0.0
+  description: Contract for UC-06 assign referee.
+paths:
+  /api/papers/{paperId}/referees/assign:
+    post:
+      summary: Assign an eligible referee to a submitted paper
+      parameters:
+        - in: path
+          name: paperId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - refereeEmail
+              properties:
+                refereeEmail:
+                  type: string
+                  format: email
+      responses:
+        "200":
+          description: Referee assigned and invitation request created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - assignmentId
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  assignmentId:
+                    type: string
+                  invitationStatus:
+                    type: string
+                    enum: [pending, sent]
+        "409":
+          description: Assignment blocked by workload policy or duplicate assignment
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [workload_limit_exceeded, duplicate_assignment]
+                  message:
+                    type: string
+                  activeAssignmentCount:
+                    type: integer
+        "404":
+          description: Paper or referee not found
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [paper_not_found, referee_not_found]
+                  message:
+                    type: string
+        "422":
+          description: Validation failure for malformed request data
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [validation_error]
+                  message:
+                    type: string
+        "401":
+          description: User is not authenticated as editor
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+                    enum: [unauthorized]
