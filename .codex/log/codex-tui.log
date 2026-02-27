@@ -406,3 +406,798 @@
 2026-02-27T10:04:30.126349Z  INFO session_loop{thread_id=019c9e81-e844-7b11-9388-3fcb295fe385}: codex_core::codex::handlers: Shutting down Codex instance
 2026-02-27T10:04:30.126647Z  INFO session_loop{thread_id=019c9e81-e844-7b11-9388-3fcb295fe385}: codex_core::codex: close time.busy=1.03s time.idle=829s
 2026-02-27T10:04:30.128976Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]
+2026-02-27T10:06:29.610905Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T10:06:29.610936Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T10:06:29.611324Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:02:36.746536947 UTC
+2026-02-27T10:06:29.611361Z  INFO codex_core::models_manager::cache: models cache: cache hit cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300
+2026-02-27T10:06:29.611887Z  INFO codex_core::models_manager::manager: models cache: cache entry applied models_count=10 etag=Some("W/\"8f68e7a6a0fe0a2f13e36f46dbd459d7\"")
+2026-02-27T10:06:29.612070Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T10:06:29.612091Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T10:06:29.612412Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:02:36.746536947 UTC
+2026-02-27T10:06:29.612444Z  INFO codex_core::models_manager::cache: models cache: cache hit cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300
+2026-02-27T10:06:29.612818Z  INFO codex_core::models_manager::manager: models cache: cache entry applied models_count=10 etag=Some("W/\"8f68e7a6a0fe0a2f13e36f46dbd459d7\"")
+2026-02-27T10:06:29.615575Z  INFO codex_core::models_manager::manager: models cache: evaluating cache eligibility client_version="0.106.0"
+2026-02-27T10:06:29.615614Z  INFO codex_core::models_manager::cache: models cache: attempting load_fresh cache_path=/home/just7/444/444/.codex/models_cache.json expected_version="0.106.0"
+2026-02-27T10:06:29.616153Z  INFO codex_core::models_manager::cache: models cache: loaded cache file cache_path=/home/just7/444/444/.codex/models_cache.json cached_version=Some("0.106.0") fetched_at=2026-02-27 10:02:36.746536947 UTC
+2026-02-27T10:06:29.616187Z  INFO codex_core::models_manager::cache: models cache: cache hit cache_path=/home/just7/444/444/.codex/models_cache.json cache_ttl_secs=300
+2026-02-27T10:06:29.616897Z  INFO codex_core::models_manager::manager: models cache: cache entry applied models_count=10 etag=Some("W/\"8f68e7a6a0fe0a2f13e36f46dbd459d7\"")
+2026-02-27T10:06:29.617022Z  INFO codex_core::models_manager::manager: models cache: using cached models for OnlineIfUncached
+2026-02-27T10:06:29.617212Z  INFO session_init: codex_core::codex: new
+2026-02-27T10:06:29.620433Z  INFO session_init:shell_snapshot{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::shell_snapshot: new
+2026-02-27T10:06:29.621991Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::codex: new
+2026-02-27T10:06:29.633143Z  INFO session_init:shell_snapshot{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::shell_snapshot: Shell snapshot successfully created: /home/just7/444/444/.codex/shell_snapshots/019c9e90-66f1-7f11-ac8c-91fd96d7d756.tmp-1772186789620544555
+2026-02-27T10:06:29.634856Z  WARN session_init:shell_snapshot{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::shell_snapshot: Failed to delete shell snapshot at "/home/just7/444/444/.codex/shell_snapshots/019c9e90-66f1-7f11-ac8c-91fd96d7d756.tmp-1772186789620544555": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-02-27T10:06:29.634949Z  INFO session_init:shell_snapshot{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::shell_snapshot: close time.busy=2.00ms time.idle=12.5ms
+2026-02-27T10:06:29.634963Z  INFO session_init: codex_core::codex: close time.busy=4.19ms time.idle=13.6ms
+2026-02-27T10:06:36.116922Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"/speckit.specify @UC-02.md","workdir":"/home/just7/444/444","yield_time_ms":120000} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:39.775728Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg --files | rg -i 'speckit|specify|tasks|plan|uc-02|UC-02'","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:39.776000Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:42.517432Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"rg --files .specify","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:42.572050Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"find . -maxdepth 3 -type f -name '*speckit*' -o -name '*specify*'","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:47.988069Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' .codex/prompts/speckit.specify.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:48.044217Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' .codex/prompts/speckit.plan.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:48.044308Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' .codex/prompts/speckit.tasks.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:53.316403Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"find specs -maxdepth 3 -type f | sort","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:53.371674Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,220p' .specify/scripts/bash/create-new-feature.sh","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:53.371815Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,240p' .specify/scripts/bash/setup-plan.sh","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:53.372218Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' .specify/scripts/bash/check-prerequisites.sh","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:56.604225Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":".specify/scripts/bash/check-prerequisites.sh --paths-only","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:06:59.914192Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' .specify/scripts/bash/common.sh","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:08.050993Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' UC-02.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:08.052839Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/001-register-account/spec.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:08.110084Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/001-register-account/plan.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:08.110226Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' specs/001-register-account/tasks.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:14.506193Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' .specify/templates/spec-template.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:14.561306Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' .specify/templates/plan-template.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:14.561383Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,320p' .specify/templates/tasks-template.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:14.562673Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,240p' .specify/scripts/bash/update-agent-context.sh","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:19.360564Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"sed -n '1,260p' UC-02-AT.md","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:21.345907Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"ls -la specs","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:40.009790Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: specs/002-login-user/spec.md
++# Feature Specification: User Login
++
++**Feature Branch**: `002-login-user`  
++**Created**: 2026-02-27  
++**Status**: Draft  
++**Input**: User description: "UC-02.md"
++
++## Use Case Traceability *(mandatory)*
++
++- Source use case files: `UC-02.md`
++- Source acceptance test files: `UC-02-AT.md`
++- Traceability notes: User stories, requirements, and success criteria in this
++  specification map to UC-02 login flow and acceptance tests TC-05, TC-06, and
++  TC-07.
++
++## Architecture Constraints *(mandatory)*
++
++- Implementation MUST use MVC architecture.
++- UI stack MUST be vanilla HTML5, CSS3, and JavaScript (ES2020).
++- Production code MUST be placed under `src/`; tests MUST be placed under
++  `tests/`.
++
++## User Scenarios & Testing *(mandatory)*
++
++### User Story 1 - Authenticate With Valid Credentials (Priority: P1)
++
++As a registered user, I want to log in with my username and password so I can
++access my CMS home page.
++
++**Why this priority**: Successful authentication is the core outcome of UC-02
++and blocks all role-specific CMS work.
++
++**Independent Test**: Submit valid stored credentials and verify authentication
++success plus redirect to the user home page.
++
++**Acceptance Scenarios**:
++
++1. **Given** a registered user exists and is on the login page, **When** the
++   user submits valid credentials, **Then** the system authenticates the user
++   and redirects to the home page.
++2. **Given** a registered user opens the login page, **When** the page loads,
++   **Then** the system shows required username/password inputs and login action.
++
++---
++
++### User Story 2 - Recover From Failed Login (Priority: P2)
++
++As a registered or unregistered user, I want clear login failure feedback so I
++can retry with correct credentials.
++
++**Why this priority**: Failure handling preserves usability and security by
++denying access while guiding recovery.
++
++**Independent Test**: Submit invalid password and unknown username attempts,
++then verify access denial and error messaging while staying on the login page.
++
++**Acceptance Scenarios**:
++
++1. **Given** a registered username exists, **When** an incorrect password is
++   submitted, **Then** access is denied and an invalid-credentials error is
++   displayed.
++2. **Given** an unknown username is submitted, **When** login is attempted,
++   **Then** access is denied and an invalid-credentials error is displayed.
++
++### Edge Cases
++
++- What happens when username or password fields are blank or whitespace-only?
++- What happens when users submit multiple failed attempts in sequence during
++  one session?
++- What happens if credentials are valid but redirect to home page fails?
++
++## Requirements *(mandatory)*
++
++### Functional Requirements
++
++- **FR-001**: The system MUST present a login form with username and password
++  fields.
++- **FR-002**: The system MUST require username and password before attempting
++  authentication.
++- **FR-003**: The system MUST verify submitted credentials against stored user
++  records.
++- **FR-004**: The system MUST authenticate and create a logged-in session when
++  credentials are valid.
++- **FR-005**: The system MUST redirect authenticated users to their home page.
++- **FR-006**: The system MUST deny access when username is unknown or password
++  does not match.
++- **FR-007**: The system MUST display a clear invalid-credentials message on
++  failed login attempts.
++- **FR-008**: The system MUST allow users to correct credentials and resubmit
++  within the same login session.
++
++### Key Entities *(include if feature involves data)*
++
++- **User Account**: Represents the registered identity with username and stored
++  authentication credentials.
++- **Login Attempt**: Represents one submitted credential set, authentication
++  result, and feedback state.
++- **Authenticated Session**: Represents successful user authentication state and
++  home-page access eligibility.
++
++## Assumptions
++
++- Username/password authentication is the only UC-02 login method in scope.
++- Existing registered accounts and stored credentials are available from UC-01
++  data boundaries.
++- Error messages for invalid username and invalid password can be shared to
++  avoid disclosing account existence.
++
++## Success Criteria *(mandatory)*
++
++### Measurable Outcomes
++
++- **SC-001**: At least 95% of valid credential submissions complete login and
++  land on home page in under 30 seconds.
++- **SC-002**: 100% of invalid password submissions are denied access.
++- **SC-003**: 100% of unknown-username submissions are denied access.
++- **SC-004**: At least 90% of users receiving login errors successfully retry
++  and complete login within the same session.
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:47.032839Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: specs/002-login-user/checklists/requirements.md
++# Specification Quality Checklist: User Login
++
++**Purpose**: Validate specification completeness and quality before proceeding to planning
++**Created**: 2026-02-27
++**Feature**: [spec.md](/home/just7/444/444/specs/002-login-user/spec.md)
++
++## Content Quality
++
++- [x] No implementation details (languages, frameworks, APIs)
++- [x] Focused on user value and business needs
++- [x] Written for non-technical stakeholders
++- [x] All mandatory sections completed
++
++## Requirement Completeness
++
++- [x] No [NEEDS CLARIFICATION] markers remain
++- [x] Requirements are testable and unambiguous
++- [x] Success criteria are measurable
++- [x] Success criteria are technology-agnostic (no implementation details)
++- [x] All acceptance scenarios are defined
++- [x] Edge cases are identified
++- [x] Scope is clearly bounded
++- [x] Dependencies and assumptions identified
++
++## Feature Readiness
++
++- [x] All functional requirements have clear acceptance criteria
++- [x] User scenarios cover primary flows
++- [x] Feature meets measurable outcomes defined in Success Criteria
++- [x] No implementation details leak into specification
++
++## Notes
++
++- Checklist completed in one validation pass; specification is ready for
++  planning.
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:07:49.215671Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"SPECIFY_FEATURE=002-login-user .specify/scripts/bash/setup-plan.sh --json","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:08:21.079843Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Update File: specs/002-login-user/plan.md
+@@
+-# Implementation Plan: [FEATURE]
+-
+-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
++# Implementation Plan: User Login
++
++**Branch**: `002-login-user` | **Date**: 2026-02-27 | **Spec**: [/home/just7/444/444/specs/002-login-user/spec.md](/home/just7/444/444/specs/002-login-user/spec.md)
++**Input**: Feature specification from `/specs/002-login-user/spec.md`
+@@
+ ## Summary
+ 
+-[Extract from feature spec: primary requirement + technical approach from research]
++Deliver UC-02 login so registered users can authenticate with valid credentials,
++reach their home page, and receive clear denial feedback for invalid credentials.
+ 
+ ## Technical Context
+ 
+-<!--
+-  ACTION REQUIRED: Replace the content in this section with the technical details
+-  for the project. The structure here is presented in advisory capacity to guide
+-  the iteration process.
+--->
+-
+-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
+-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
+-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
+-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
+-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
+-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
+-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
++**Language/Version**: JavaScript (ES2020), HTML5, CSS3  
++**Primary Dependencies**: Vanilla web stack only; Supabase REST API via `fetch`  
++**Storage**: Supabase Postgres (user metadata and credential checks)  
++**Testing**: npm test && npm run lint  
++**Target Platform**: Modern desktop and mobile web browsers
++**Project Type**: web application (single project)  
++**Performance Goals**: 95% of valid logins complete in under 30 seconds  
++**Constraints**: MVC separation required; `src/` and `tests/` only; shared
++invalid-credentials response on failures  
++**Scale/Scope**: UC-02 login flow only (happy path + invalid password + unknown
++username)
+ 
+ ## Constitution Check
+ 
+ *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+ 
+-- [ ] `UC-XX.md` source use cases are identified for this feature.
+-- [ ] `UC-XX-AT.md` acceptance tests are identified and mapped to user stories.
+-- [ ] Architecture is MVC using vanilla HTML/CSS/JavaScript (ES2020) only.
+-- [ ] Source and test paths are rooted in `src/` and `tests/`.
+-- [ ] Data/storage access follows explicit service/model boundaries (no direct
++- [x] `UC-XX.md` source use cases are identified for this feature.
++  - Evidence: `UC-02.md`
++- [x] `UC-XX-AT.md` acceptance tests are identified and mapped to user stories.
++  - Evidence: `UC-02-AT.md` (TC-05 through TC-07)
++- [x] Architecture is MVC using vanilla HTML/CSS/JavaScript (ES2020) only.
++  - Evidence: spec Architecture Constraints section
++- [x] Source and test paths are rooted in `src/` and `tests/`.
++  - Evidence: planned structure below
++- [x] Data/storage access follows explicit service/model boundaries (no direct
+       DB or storage calls from views/controllers).
+-- [ ] Validation command `npm test && npm run lint` is defined and runnable.
++  - Evidence: controller -> service -> model/repository flow in design artifacts
++- [x] Validation command `npm test && npm run lint` is defined and runnable.
++  - Evidence: project command baseline in AGENTS.md
+ 
+ ## Project Structure
+ 
+ ### Documentation (this feature)
+ 
+ ```text
+-specs/[###-feature]/
+-├── plan.md              # This file (/speckit.plan command output)
+-├── research.md          # Phase 0 output (/speckit.plan command)
+-├── data-model.md        # Phase 1 output (/speckit.plan command)
+-├── quickstart.md        # Phase 1 output (/speckit.plan command)
+-├── contracts/           # Phase 1 output (/speckit.plan command)
+-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
++specs/002-login-user/
++├── plan.md
++├── research.md
++├── data-model.md
++├── quickstart.md
++├── contracts/
++│   └── login-api.yaml
++└── tasks.md
+ ```
+ 
+ ### Source Code (repository root)
+-<!--
+-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
+-  for this feature. Delete unused options and expand the chosen structure with
+-  real paths (e.g., apps/admin, packages/something). The delivered plan must
+-  not include Option labels.
+--->
+ 
+ ```text
+-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+ src/
+ ├── controllers/
++│   └── login-controller.js
+ ├── models/
++│   └── user-model.js
+ ├── views/
++│   ├── login.html
++│   └── login.css
+ ├── services/
++│   └── auth-service.js
+ └── lib/
++    └── validation.js
+ 
+ tests/
+ ├── acceptance/
++│   └── uc-02-login.test.js
+ ├── integration/
+-└── unit/
+-
+-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+-backend/
+-├── src/
+-│   ├── models/
+-│   ├── services/
+-│   └── api/
+-└── tests/
+-
+-frontend/
+-├── src/
+-│   ├── components/
+-│   ├── pages/
+-│   └── services/
+-└── tests/
+-
+-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+-api/
+-└── [same as backend above]
+-
+-ios/ or android/
+-└── [platform-specific structure: feature modules, UI flows, platform tests]
++│   └── login-flow.test.js
++└── unit/
++    └── auth-validation.test.js
+ ```
+ 
+-**Structure Decision**: [Document the selected structure and reference the real
+-directories captured above]
++**Structure Decision**: Single-project MVC structure under `src/` with
++acceptance/integration/unit testing under `tests/` to match constitution and
++existing project conventions.
++
++## Phase 0: Research Summary
++
++- Chosen login UX pattern: simple username/password form with deterministic
++  error display and preserved inputs (except password) after failure.
++- Chosen credential failure policy: return a shared invalid-credentials response
++  for wrong password and unknown username.
++- Chosen redirect policy: users land on their role home page immediately after
++  successful authentication.
++
++## Phase 1: Design Summary
++
++- Data model defines `UserAccount`, `LoginAttempt`, and `AuthenticatedSession`
++  with validation and state transitions.
++- Contract defines `POST /api/login` request/response behavior for success and
++  authentication failure outcomes.
++- Quickstart defines local implementation and test workflow for UC-02.
++
++## Constitution Check (Post-Design)
++
++- [x] Use-case and acceptance-test traceability is preserved in all artifacts.
++- [x] MVC boundaries are explicit in structure and quickstart workflow.
++- [x] Test-first acceptance coverage from `UC-02-AT.md` is captured.
++- [x] Supabase boundary discipline is enforced via service/model boundaries.
++- [x] `npm test && npm run lint` remains the quality gate.
+ 
+ ## Complexity Tracking
+ 
+-> **Fill ONLY if Constitution Check has violations that must be justified**
+-
+ | Violation | Why Needed | Simpler Alternative Rejected Because |
+ |-----------|------------|-------------------------------------|
+-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
+-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
++| None | N/A | N/A |
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:08:27.336274Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: specs/002-login-user/research.md
++# Research: User Login (UC-02)
++
++## Decision 1: Authentication feedback strategy
++
++- Decision: Use one shared error response for unknown username and wrong
++  password (`Invalid username or password`).
++- Rationale: Prevents account enumeration and keeps feedback clear.
++- Alternatives considered: Distinct errors for missing username vs wrong
++  password; rejected due to security leakage.
++
++## Decision 2: Login submission validation
++
++- Decision: Require non-empty username and password before authentication call.
++- Rationale: Avoids unnecessary backend checks and gives fast user feedback.
++- Alternatives considered: Backend-only validation; rejected for weaker UX.
++
++## Decision 3: Post-authentication navigation
++
++- Decision: Redirect successful users to role-specific home page from returned
++  account profile.
++- Rationale: Matches UC-02 success condition and supports actor-specific
++  workflows.
++- Alternatives considered: Redirect everyone to one generic page; rejected
++  because UC-02 expects user home page.
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:08:37.925888Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: specs/002-login-user/data-model.md
++# Data Model: User Login (UC-02)
++
++## UserAccount
++
++- Purpose: Registered identity used for credential verification.
++- Key fields:
++  - `userId` (string, required, unique)
++  - `username` (string, required, unique, non-empty)
++  - `passwordHash` (string, required)
++  - `role` (enum: `author|editor|referee|attendee`, required)
++  - `status` (enum: `active|disabled`, required)
++- Relationships:
++  - One `UserAccount` can produce many `LoginAttempt` records.
++  - One `UserAccount` can own many `AuthenticatedSession` records over time.
++- Validation rules:
++  - `username` MUST be unique and case-normalized.
++  - `status` MUST be `active` for successful authentication.
++
++## LoginAttempt
++
++- Purpose: Represents one login request and its result.
++- Key fields:
++  - `attemptId` (string, required, unique)
++  - `usernameInput` (string, required)
++  - `occurredAt` (datetime, required)
++  - `result` (enum: `success|failure`, required)
++  - `failureReason` (enum: `invalid_credentials|inactive_account|none`,
++    required)
++- Relationships:
++  - Optional link to `UserAccount` when username exists.
++- Validation rules:
++  - Empty username/password attempts are rejected before authentication query.
++
++## AuthenticatedSession
++
++- Purpose: Stores active login state after successful authentication.
++- Key fields:
++  - `sessionId` (string, required, unique)
++  - `userId` (string, required, references `UserAccount.userId`)
++  - `createdAt` (datetime, required)
++  - `expiresAt` (datetime, required)
++  - `homePath` (string, required)
++- Relationships:
++  - Each session belongs to one `UserAccount`.
++- Validation rules:
++  - Session is created only when credential verification succeeds.
++  - `homePath` is derived from the authenticated user role.
++
++## State Transitions
++
++- `LoginAttempt`: `received -> validated -> success|failure`.
++- `AuthenticatedSession`: `created -> active -> expired|invalidated`.
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:08:46.782826Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: specs/002-login-user/contracts/login-api.yaml
++openapi: 3.0.3
++info:
++  title: CMS Login API
++  version: 1.0.0
++  description: Contract for UC-02 user login.
++paths:
++  /api/login:
++    post:
++      summary: Authenticate a registered user with username and password
++      requestBody:
++        required: true
++        content:
++          application/json:
++            schema:
++              type: object
++              required:
++                - username
++                - password
++              properties:
++                username:
++                  type: string
++                  minLength: 1
++                password:
++                  type: string
++                  minLength: 1
++      responses:
++        "200":
++          description: Authentication successful
++          content:
++            application/json:
++              schema:
++                type: object
++                required:
++                  - userId
++                  - role
++                  - homePath
++                properties:
++                  userId:
++                    type: string
++                  role:
++                    type: string
++                    enum: [author, editor, referee, attendee]
++                  homePath:
++                    type: string
++        "401":
++          description: Authentication failed
++          content:
++            application/json:
++              schema:
++                type: object
++                required:
++                  - error
++                  - message
++                properties:
++                  error:
++                    type: string
++                    enum: [invalid_credentials]
++                  message:
++                    type: string
++        "422":
++          description: Required fields missing
++          content:
++            application/json:
++              schema:
++                type: object
++                required:
++                  - error
++                properties:
++                  error:
++                    type: string
++                    enum: [validation_error]
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:08:52.485939Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: specs/002-login-user/quickstart.md
++# Quickstart: User Login (UC-02)
++
++## Prerequisites
++
++- Node/npm environment for project commands.
++- Existing UC-01 registration data path available for user records.
++
++## Implement
++
++1. Create/confirm MVC files for login flow:
++   - `src/views/login.html`, `src/views/login.css`
++   - `src/controllers/login-controller.js`
++   - `src/services/auth-service.js`
++   - `src/models/user-model.js` (login query methods)
++   - `src/lib/validation.js` (login validators)
++2. Implement `POST /api/login` per
++   `specs/002-login-user/contracts/login-api.yaml`.
++3. Ensure failed login returns shared invalid-credentials message.
++4. Redirect successful login to role-specific home path.
++
++## Test
++
++1. Author tests from `UC-02-AT.md`:
++   - TC-05 successful login
++   - TC-06 invalid password
++   - TC-07 unregistered username
++2. Run quality gate:
++
++```bash
++npm test && npm run lint
++```
++
++## Expected Outcomes
++
++- Valid credentials authenticate and redirect to home page.
++- Invalid password and unknown username are denied with clear error message.
++- Tests and lint pass for UC-02 scope.
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:09:26.136126Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: apply_patch *** Begin Patch
+*** Add File: specs/002-login-user/tasks.md
++# Tasks: User Login
++
++**Input**: Design documents from `/specs/002-login-user/`
++**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
++
++**Tests**: Acceptance and implementation tests are REQUIRED. For UC-02, derive tests from `UC-02-AT.md` and ensure tests fail before implementation.
++
++**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
++
++## Format: `[ID] [P?] [Story] Description`
++
++- **[P]**: Can run in parallel (different files, no dependencies)
++- **[Story]**: Which user story this task belongs to (e.g., US1, US2)
++- Include exact file paths in descriptions
++
++## Path Conventions
++
++- **Single project (required for CMS)**: `src/`, `tests/` at repository root
++
++## Phase 1: Setup (Shared Infrastructure)
++
++**Purpose**: Project initialization and baseline configuration
++
++- [ ] T001 Create login MVC and test directories in `src/controllers/`, `src/models/`, `src/views/`, `src/services/`, `src/lib/`, `tests/acceptance/`, `tests/integration/`, and `tests/unit/`
++- [ ] T002 Create login API contract file at `specs/002-login-user/contracts/login-api.yaml` aligned to `POST /api/login`
++- [ ] T003 Create feature documentation files at `specs/002-login-user/research.md`, `specs/002-login-user/data-model.md`, and `specs/002-login-user/quickstart.md` if missing
++
++---
++
++## Phase 2: Foundational (Blocking Prerequisites)
++
++**Purpose**: Core login infrastructure required by all user stories
++
++**⚠️ CRITICAL**: No user story work can begin until this phase is complete
++
++- [ ] T004 Implement shared login validation helpers in `src/lib/validation.js` for required username/password checks
++- [ ] T005 [P] Implement user lookup and password-hash comparison support in `src/models/user-model.js`
++- [ ] T006 [P] Implement authentication service skeleton in `src/services/auth-service.js` with model boundary calls only
++- [ ] T007 Implement login controller skeleton in `src/controllers/login-controller.js` for request handling and response mapping
++- [ ] T008 [P] Create login view scaffold in `src/views/login.html` and style scaffold in `src/views/login.css`
++- [ ] T009 Configure login test harness files in `tests/acceptance/uc-02-login.test.js`, `tests/integration/login-flow.test.js`, and `tests/unit/auth-validation.test.js`
++
++**Checkpoint**: Foundation ready - user story implementation can now begin
++
++---
++
++## Phase 3: User Story 1 - Authenticate With Valid Credentials (Priority: P1) 🎯 MVP
++
++**Goal**: Registered users can log in with valid credentials and are redirected to home.
++
++**Independent Test**: Submit valid credentials for an existing user and verify successful authentication plus home-page redirect.
++
++### Tests for User Story 1 ⚠️
++
++- [ ] T010 [P] [US1] Add TC-05 acceptance test for successful login in `tests/acceptance/uc-02-login.test.js`
++- [ ] T011 [P] [US1] Add integration test for controller-to-service successful authentication flow in `tests/integration/login-flow.test.js`
++- [ ] T012 [P] [US1] Add unit tests for required-field validation and valid credential handling in `tests/unit/auth-validation.test.js`
++
++### Implementation for User Story 1
++
++- [ ] T013 [US1] Implement successful credential verification in `src/models/user-model.js`
++- [ ] T014 [US1] Implement successful authentication orchestration and session creation in `src/services/auth-service.js`
++- [ ] T015 [US1] Implement success response and role-home redirect mapping in `src/controllers/login-controller.js`
++- [ ] T016 [P] [US1] Implement login form fields and submit action in `src/views/login.html`
++- [ ] T017 [P] [US1] Implement base login form styles in `src/views/login.css`
++- [ ] T018 [US1] Wire client-side login submission flow to login controller endpoint from `src/views/login.html`
++
++**Checkpoint**: User Story 1 is independently functional and testable
++
++---
++
++## Phase 4: User Story 2 - Recover From Failed Login (Priority: P2)
++
++**Goal**: Users get clear error feedback for invalid credentials and can retry.
++
++**Independent Test**: Submit wrong password and unknown username attempts and verify denied access with clear error messaging.
++
++### Tests for User Story 2 ⚠️
++
++- [ ] T019 [P] [US2] Add TC-06 invalid-password acceptance test in `tests/acceptance/uc-02-login.test.js`
++- [ ] T020 [P] [US2] Add TC-07 unknown-username acceptance test in `tests/acceptance/uc-02-login.test.js`
++- [ ] T021 [P] [US2] Add integration test for authentication-failure response mapping in `tests/integration/login-flow.test.js`
++
++### Implementation for User Story 2
++
++- [ ] T022 [US2] Implement shared invalid-credentials failure mapping for unknown username and wrong password in `src/services/auth-service.js`
++- [ ] T023 [US2] Implement failed-login response handling and field-retention behavior in `src/controllers/login-controller.js`
++- [ ] T024 [US2] Implement error message rendering and retry behavior in `src/views/login.html`
++- [ ] T025 [P] [US2] Implement error-state styling for login failures in `src/views/login.css`
++- [ ] T026 [US2] Expand validation helpers for whitespace-only and empty field handling in `src/lib/validation.js`
++
++**Checkpoint**: User Story 1 and User Story 2 both work independently
++
++---
++
++## Phase 5: Polish & Cross-Cutting Concerns
++
++**Purpose**: Final quality, documentation, and regression guardrails
++
++- [ ] T027 [P] Update UC-02 implementation notes and test mapping in `specs/002-login-user/quickstart.md`
++- [ ] T028 Add regression test for repeated failed attempts in `tests/integration/login-flow.test.js`
++- [ ] T029 Run full quality gate `npm test && npm run lint` and record outcomes in `specs/002-login-user/quickstart.md`
++
++---
++
++## Dependencies & Execution Order
++
++### Phase Dependencies
++
++- **Setup (Phase 1)**: No dependencies
++- **Foundational (Phase 2)**: Depends on Setup completion; blocks all user stories
++- **User Story 1 (Phase 3)**: Depends on Foundational completion
++- **User Story 2 (Phase 4)**: Depends on Foundational completion and integrates with US1 flow
++- **Polish (Phase 5)**: Depends on completion of US1 and US2
++
++### User Story Dependencies
++
++- **US1 (P1)**: First MVP increment, no dependency on other user stories
++- **US2 (P2)**: Depends on US1 login flow components but remains independently testable
++
++### Within Each User Story
++
++- Tests first and failing before implementation
++- Model/service/controller behavior before UI wiring completion
++- Story complete before cross-story polish
++
++### Parallel Opportunities
++
++- Phase 2: T005, T006, and T008 can run in parallel
++- US1: T010, T011, T012, T016, and T017 can run in parallel
++- US2: T019, T020, T021, and T025 can run in parallel
++- Polish: T027 and T028 can run in parallel
++
++---
++
++## Parallel Example: User Story 1
++
++```bash
++Task: "T010 [US1] Add TC-05 acceptance test in tests/acceptance/uc-02-login.test.js"
++Task: "T011 [US1] Add integration success-flow test in tests/integration/login-flow.test.js"
++Task: "T012 [US1] Add validation unit tests in tests/unit/auth-validation.test.js"
++Task: "T016 [US1] Implement login form fields in src/views/login.html"
++Task: "T017 [US1] Implement login form styles in src/views/login.css"
++```
++
++## Parallel Example: User Story 2
++
++```bash
++Task: "T019 [US2] Add invalid-password acceptance test in tests/acceptance/uc-02-login.test.js"
++Task: "T020 [US2] Add unknown-username acceptance test in tests/acceptance/uc-02-login.test.js"
++Task: "T021 [US2] Add integration failure-flow test in tests/integration/login-flow.test.js"
++Task: "T025 [US2] Implement login error-state styles in src/views/login.css"
++```
++
++---
++
++## Implementation Strategy
++
++### MVP First (User Story 1 Only)
++
++1. Complete Phase 1 and Phase 2
++2. Complete Phase 3 (US1)
++3. Validate US1 independently
++4. Demo/deploy MVP login flow
++
++### Incremental Delivery
++
++1. Deliver US1 (successful authentication and redirect)
++2. Deliver US2 (invalid credential recovery)
++3. Run polish and full regression gate
++
++### Team Parallel Strategy
++
++1. One developer handles model/service tasks while another handles view tasks
++2. Test authoring for acceptance/integration/unit can proceed in parallel before implementation
++3. Merge per phase after tests pass
++
++---
++
++## Notes
++
++- All tasks follow required checklist format: `- [ ] T### [P] [US#] Description with file path`
++- Setup/Foundational/Polish tasks intentionally omit story labels
++- User story tasks include required `[US1]` or `[US2]` labels
++- Each story has independent test criteria and runnable validation scope
+*** End Patch
+ thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:09:31.795156Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"SPECIFY_FEATURE=002-login-user .specify/scripts/bash/update-agent-context.sh codex","workdir":"/home/just7/444/444","yield_time_ms":120000} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:09:31.851118Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"SPECIFY_FEATURE=002-login-user .specify/scripts/bash/check-prerequisites.sh --json","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:09:31.851237Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"SPECIFY_FEATURE=002-login-user .specify/scripts/bash/check-prerequisites.sh --json --include-tasks","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:09:34.624457Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::stream_events_utils: ToolCall: exec_command {"cmd":"git status --short","workdir":"/home/just7/444/444"} thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756
+2026-02-27T10:10:10.879890Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::codex::handlers: Shutting down Codex instance
+2026-02-27T10:10:10.880483Z  INFO session_loop{thread_id=019c9e90-66f1-7f11-ac8c-91fd96d7d756}: codex_core::codex: close time.busy=514ms time.idle=221s
+2026-02-27T10:10:10.884293Z  WARN codex_core::file_watcher: failed to unwatch /home/just7/444/444/.codex/skills/.system: No watch was found. about ["/home/just7/444/444/.codex/skills/.system"]

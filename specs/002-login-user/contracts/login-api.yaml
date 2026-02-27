@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: CMS Login API
+  version: 1.0.0
+  description: Contract for UC-02 user login.
+paths:
+  /api/login:
+    post:
+      summary: Authenticate a registered user with username and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  minLength: 1
+                password:
+                  type: string
+                  minLength: 1
+      responses:
+        "200":
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - userId
+                  - role
+                  - homePath
+                properties:
+                  userId:
+                    type: string
+                  role:
+                    type: string
+                    enum: [author, editor, referee, attendee]
+                  homePath:
+                    type: string
+        "401":
+          description: Authentication failed
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum: [invalid_credentials]
+                  message:
+                    type: string
+        "422":
+          description: Required fields missing
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+                    enum: [validation_error]
