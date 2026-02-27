@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: CMS Manuscript Submission API
+  version: 1.0.0
+  description: Contract for UC-04 submit manuscript.
+paths:
+  /api/manuscripts:
+    post:
+      summary: Submit a new manuscript for an authenticated author
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - authors
+                - affiliation
+                - contactEmail
+                - abstract
+                - keywords
+                - manuscriptFile
+              properties:
+                authors:
+                  type: string
+                  description: Comma-separated author names
+                affiliation:
+                  type: string
+                contactEmail:
+                  type: string
+                  format: email
+                abstract:
+                  type: string
+                keywords:
+                  type: string
+                  description: Comma-separated keywords
+                manuscriptFile:
+                  type: string
+                  format: binary
+      responses:
+        "201":
+          description: Manuscript submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - submissionId
+                  - redirectTo
+                properties:
+                  status:
+                    type: string
+                    enum: [success]
+                  message:
+                    type: string
+                  submissionId:
+                    type: string
+                  redirectTo:
+                    type: string
+        "422":
+          description: Validation failure for metadata or uploaded file
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                  - message
+                properties:
+                  error:
+                    type: string
+                    enum:
+                      [validation_error, unsupported_file_format, file_too_large]
+                  message:
+                    type: string
+                  details:
+                    type: array
+                    items:
+                      type: string
+        "401":
+          description: User is not authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+                    enum: [unauthorized]

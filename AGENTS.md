@@ -13,6 +13,7 @@ Auto-generated from all feature plans. Last updated: 2026-02-09
 - JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST API via `fetch` (001-register-account)
 - Supabase Postgres (user metadata) (001-register-account)
 - Supabase Postgres (user metadata and credential checks) (002-login-user)
+- JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST/Storage APIs via `fetch` (004-submit-manuscript)
 
 - JavaScript (ES2020) + HTML5 + CSS3 + None (vanilla web stack only); Supabase REST/Storage APIs accessed via `fetch` (001-submit-manuscript)
 
@@ -32,9 +33,9 @@ npm test && npm run lint
 JavaScript (ES2020) + HTML5 + CSS3: Follow standard conventions
 
 ## Recent Changes
+- 004-submit-manuscript: Added JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST/Storage APIs via `fetch`
 - 003-change-password: Added JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST API via `fetch`
 - 002-login-user: Added JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST API via `fetch`
-- 001-register-account: Added JavaScript (ES2020), HTML5, CSS3 + Vanilla web stack only; Supabase REST API via `fetch`
 
 
 <!-- MANUAL ADDITIONS START -->
