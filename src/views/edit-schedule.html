@@ -109,8 +109,35 @@
 
     // Task: T016
     function listLatestDraftSchedule() {
-      const schedules = readJson(storageKeys.generatedSchedules, []);
-      return schedules[schedules.length - 1] || null;
+      const raw = readJson(storageKeys.generatedSchedules, []);
+      if (Array.isArray(raw)) {
+        return raw[raw.length - 1] || null;
+      }
+
+      // Backward compatibility: older UC-10 flows may persist a single object.
+      if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw.items)) {
+          return raw.items[raw.items.length - 1] || null;
+        }
+
+        if (raw.scheduleId && Array.isArray(raw.assignments)) {
+          return raw;
+        }
+      }
+
+      return null;
+    }
+
+    // Task: T016
+    function normalizeScheduleAssignments(assignments) {
+      if (!Array.isArray(assignments)) {
+        return [];
+      }
+
+      return assignments.map((entry, index) => ({
+        ...entry,
+        scheduleItemId: entry.scheduleItemId || `slot_${index + 1}`
+      }));
     }
 
     // Task: T016
@@ -347,9 +374,7 @@
       }
 
       state.schedule = schedule;
-      state.draftAssignments = Array.isArray(schedule.assignments)
-        ? schedule.assignments.map((entry) => ({ ...entry }))
-        : [];
+      state.draftAssignments = normalizeScheduleAssignments(schedule.assignments);
       state.editedAssignments = state.draftAssignments.map((entry) => ({ ...entry }));
 
       renderScheduleRows();

@@ -84,6 +84,7 @@
 
       assign(acceptedManuscripts) {
         return acceptedManuscripts.map((entry, index) => ({
+          scheduleItemId: `slot_${index + 1}`,
           timeslot: this.timeslots[Math.floor(index / this.rooms.length)],
           room: this.rooms[index % this.rooms.length],
           submissionId: entry.submissionId,
